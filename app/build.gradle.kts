@@ -13,8 +13,8 @@ android {
         applicationId = "com.turkce.kelimesolitaire"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -58,6 +58,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -89,6 +90,7 @@ dependencies {
 
     "bazaarImplementation"("io.appmetrica.analytics:analytics:8.5.1")
     "myketImplementation"("io.appmetrica.analytics:analytics:8.5.1")
+    "bazaarImplementation"("com.github.cafebazaar:bazaarUpdater:1.1.0")
     
     // Compose
     val composeBom = platform("androidx.compose:compose-bom:2023.10.01")

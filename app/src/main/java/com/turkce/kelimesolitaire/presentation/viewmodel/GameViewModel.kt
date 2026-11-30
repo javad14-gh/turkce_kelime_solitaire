@@ -34,6 +34,7 @@ import com.turkce.kelimesolitaire.data.billing.InAppBillingManager
 import com.turkce.kelimesolitaire.data.billing.MyketBillingConfig
 import android.util.Log
 import com.turkce.kelimesolitaire.presentation.util.GameSettingsManager
+import com.turkce.kelimesolitaire.update.PlatformUpdater
 
 sealed interface ScreenState {
     object Splash : ScreenState
@@ -54,6 +55,7 @@ enum class TutorialType {
 }
 
 data class GameUiState(
+    val showUpdateDialog: Boolean = false,
     val screenState: ScreenState = ScreenState.Splash,
     val previousScreenState: ScreenState = ScreenState.MainMenu,
     val levelNumber: Int = 1,
@@ -945,6 +947,7 @@ class GameViewModel : ViewModel() {
             return
         }
         adManager.showRewarded(activity) { _ ->
+            if (_uiState.value.isLevelRewardDoubled) return@showRewarded
             val prefs = activity.getSharedPreferences("kelime_solitaire_prefs", Context.MODE_PRIVATE)
             levelsSinceLastAd = 0
             prefs.edit().putInt("levels_since_last_ad", 0).apply()
@@ -1758,5 +1761,27 @@ class GameViewModel : ViewModel() {
         Analytics.log("out_of_moves_choice", mapOf("choice" to "giveup", "level" to _uiState.value.levelNumber))
         clearActiveSessionFromPrefs(context, _uiState.value.levelNumber)
         _uiState.update { it.copy(showOutofMovesDialog = false, screenState = ScreenState.MainMenu) }
+    }
+    private var updateChecked = false
+
+    fun checkForUpdate(context: Context) {
+        if (updateChecked) return
+        updateChecked = true
+        PlatformUpdater.checkForUpdate(context) { available ->
+            if (available) {
+                _uiState.update { it.copy(showUpdateDialog = true) }
+                Analytics.log("update_prompt_shown")
+            }
+        }
+    }
+
+    fun startUpdate(context: Context) {
+        Analytics.log("update_click")
+        _uiState.update { it.copy(showUpdateDialog = false) }
+        PlatformUpdater.startUpdate(context)
+    }
+
+    fun dismissUpdateDialog() {
+        _uiState.update { it.copy(showUpdateDialog = false) }
     }
 }

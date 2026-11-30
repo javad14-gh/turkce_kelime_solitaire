@@ -44,8 +44,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
-import io.appmetrica.analytics.impl.th
+import com.turkce.kelimesolitaire.presentation.ui.components.UpdateDialog
 
 class MainActivity : ComponentActivity() {
 
@@ -56,6 +55,7 @@ class MainActivity : ComponentActivity() {
         
         viewModel.initPreferences(this)
         viewModel.initDatabase(this)
+        viewModel.checkForUpdate(this)
         com.turkce.kelimesolitaire.presentation.ui.theme.GameThemeManager.init(this)
         InAppBillingManager.getInstance().initialize(this) { ownedSkus ->
             if (ownedSkus.contains(MyketBillingConfig.SKU_REMOVE_ADS) || ownedSkus.contains(MyketBillingConfig.SKU_STARTER_PACK)) {
@@ -341,6 +341,13 @@ class MainActivity : ComponentActivity() {
                                     },
                                     onRestartWithAd = { viewModel.confirmRestartWithAd(this@MainActivity) },
                                     onDismiss = { viewModel.dismissRestartDialog() }
+                                )
+                            }
+                            if (state.showUpdateDialog && state.screenState is ScreenState.MainMenu) {
+                                UpdateDialog(
+                                    isPersian = LocaleHelper.isPersian(this@MainActivity),
+                                    onUpdate = { viewModel.startUpdate(this@MainActivity) },
+                                    onDismiss = { viewModel.dismissUpdateDialog() }
                                 )
                             }
 

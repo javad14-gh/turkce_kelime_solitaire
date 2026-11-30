@@ -101,7 +101,6 @@ import com.turkce.kelimesolitaire.presentation.viewmodel.TutorialType
 import com.turkce.kelimesolitaire.presentation.ui.components.TutorialAction
 import com.turkce.kelimesolitaire.presentation.ui.components.TutorialSpotlightOverlay
 import com.turkce.kelimesolitaire.presentation.ui.components.computeLevel1Hint
-import com.turkce.kelimesolitaire.presentation.ui.theme.PopupTextPrimary
 import com.turkce.kelimesolitaire.presentation.ui.components.CoinCounter
 import com.turkce.kelimesolitaire.presentation.ui.components.TopBarIconButton
 import com.turkce.kelimesolitaire.presentation.ui.components.computeLevel2Hint
@@ -113,9 +112,9 @@ import com.turkce.kelimesolitaire.presentation.ui.components.SettingsDialog
 import com.turkce.kelimesolitaire.presentation.ui.components.ThemeDialog
 import com.turkce.kelimesolitaire.presentation.ui.components.MenuRedBack
 import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
-import com.turkce.kelimesolitaire.presentation.ui.theme.PopupTextSecondary
 import com.turkce.kelimesolitaire.presentation.ui.theme.badgeColor
-
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.font.FontFamily
 
 private fun findBestFoundationSlot(
     foundationSlots: List<FoundationSlot>,
@@ -223,27 +222,7 @@ fun GameScreen(
     var isAnimatingReturn by remember { mutableStateOf(false) }
 
     // Moves counter animated decrement flash and scale
-    var prevMoves by remember { mutableStateOf(movesRemaining) }
-    var triggerFlash by remember { mutableStateOf(false) }
 
-    LaunchedEffect(movesRemaining) {
-        if (movesRemaining < prevMoves) {
-            triggerFlash = true
-        }
-        prevMoves = movesRemaining
-    }
-
-
-    val movesScale by animateFloatAsState(
-        targetValue = if (triggerFlash) 1.25f else 1f,
-        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
-        finishedListener = { triggerFlash = false }
-    )
-
-    val movesColor by animateColorAsState(
-        targetValue = if (triggerFlash) badgeColor else MovesCountText,
-        animationSpec = tween(durationMillis = 200)
-    )
     var showExitConfirmDialog by remember { mutableStateOf(false) }
 
     BackHandler {
@@ -473,13 +452,10 @@ fun GameScreen(
                             modifier = Modifier.padding(top = 2.dp)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = LocaleHelper.formatNumber(movesRemaining, isPersian),
-                            color = movesColor,
-                            fontSize = 30.sp,
-                            fontWeight = FontWeight.Black,
-                            fontFamily = nunitoFont,
-                            modifier = Modifier.scale(movesScale)
+                        MovesCounter(
+                            movesRemaining = movesRemaining,
+                            isPersian = isPersian,
+                            fontFamily = nunitoFont
                         )
                     }
                 }
@@ -1588,5 +1564,34 @@ fun GameScreen(
             }
         }
     }
+}
+@Composable
+private fun MovesCounter(
+    movesRemaining: Int,
+    isPersian: Boolean,
+    fontFamily: FontFamily
+) {
+    val flash = remember { Animatable(0f) }
+    var prevMoves by remember { mutableStateOf(movesRemaining) }
+
+    LaunchedEffect(movesRemaining) {
+        val decreased = movesRemaining < prevMoves
+        prevMoves = movesRemaining                 // قبل از انیمیشن، تا کنسل شدن اثری نداشته باشه
+        if (decreased) flash.animateTo(1f, tween(100, easing = FastOutSlowInEasing))
+        flash.animateTo(0f, tween(200, easing = FastOutSlowInEasing))   // همیشه برمی‌گرده سفید
+    }
+
+    Text(
+        text = LocaleHelper.formatNumber(movesRemaining, isPersian),
+        color = lerp(MovesCountText, badgeColor, flash.value),
+        fontSize = 30.sp,
+        fontWeight = FontWeight.Black,
+        fontFamily = fontFamily,
+        modifier = Modifier.graphicsLayer {
+            val s = 1f + 0.25f * flash.value
+            scaleX = s
+            scaleY = s
+        }
+    )
 }
 

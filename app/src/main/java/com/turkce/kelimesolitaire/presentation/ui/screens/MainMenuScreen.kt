@@ -250,6 +250,7 @@ fun MainMenuScreen(
                     Box(
                         modifier = Modifier
                             .widthIn(min = 200.dp)
+                            .fillMaxWidth(0.55f)
                             .shadow(10.dp, outer)
                             .background(buttonOutline)
                             .candyGloss(24.dp, 5.dp)
@@ -283,7 +284,7 @@ fun MainMenuScreen(
                                     onStartGameClicked(lastUnsolvedLevel)
                                 }
                             }
-                            .padding(horizontal = 40.dp, vertical = 12.dp),
+                            .padding(vertical = 5.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         OutlinedText(
@@ -308,10 +309,10 @@ fun MainMenuScreen(
                         Box(
                             modifier = Modifier
                                 .offset(y = (-14).dp)
-                                .shadow(6.dp, RoundedCornerShape(12.dp))
-                                .clip(RoundedCornerShape(12.dp))
+                                .shadow(6.dp, RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(ribbonColor)
-                                .border(1.5.dp, Color.White, RoundedCornerShape(12.dp))
+                                .border(1.5.dp, Color.White, RoundedCornerShape(10.dp))
                                 .padding(horizontal = 23.dp, vertical = 3.dp)
                         ) {
                             Text(

@@ -68,12 +68,14 @@ import com.turkce.kelimesolitaire.presentation.ui.components.CandyButton
 import com.turkce.kelimesolitaire.presentation.ui.components.CoinIcon
 import com.turkce.kelimesolitaire.presentation.ui.components.ConfettiPartyPopper
 import com.turkce.kelimesolitaire.presentation.ui.components.MenuIcon
+import com.turkce.kelimesolitaire.presentation.ui.components.MenuRedBrush
 import com.turkce.kelimesolitaire.presentation.ui.components.MenuWideButton
 import com.turkce.kelimesolitaire.presentation.ui.components.OutlinedText
 import com.turkce.kelimesolitaire.presentation.ui.components.candyGloss
 import com.turkce.kelimesolitaire.presentation.ui.components.specularGlint
 import com.turkce.kelimesolitaire.presentation.ui.components.rememberNunitoFont
 import com.turkce.kelimesolitaire.presentation.ui.theme.DarkBg
+import com.turkce.kelimesolitaire.presentation.ui.theme.badgeColor
 import com.turkce.kelimesolitaire.presentation.ui.theme.mainBg
 import com.turkce.kelimesolitaire.presentation.util.GameSettingsManager
 import com.turkce.kelimesolitaire.presentation.util.LocaleHelper
@@ -635,13 +637,7 @@ fun LevelCompleteScreen(
                             .shadow(8.dp, CircleShape)
                             .clip(CircleShape)
                             .background(
-                                Brush.linearGradient(
-                                    listOf(
-                                        Color(0xFFFF3366),
-                                        Color(0xFFE11D48),
-                                        Color(0xFFBE123C)
-                                    )
-                                )
+                                badgeColor
                             )
                             .border(2.dp, Color.White, CircleShape)
                             .padding(8.dp),

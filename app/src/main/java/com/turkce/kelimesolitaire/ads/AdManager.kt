@@ -17,6 +17,8 @@ import ir.tapsell.mediation.Tapsell
 import ir.tapsell.mediation.ad.AdStateListener
 import ir.tapsell.mediation.ad.request.RequestResultListener
 import ir.tapsell.mediation.ad.show.AdShowCompletionState
+import java.util.concurrent.atomic.AtomicBoolean
+
 
 class AdManager private constructor() {
 
@@ -29,11 +31,14 @@ class AdManager private constructor() {
         const val TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
 
         // Tapsell IDs (For Cafe Bazaar / Persian build)
-        const val TAPSELL_APP_KEY = "jqfpqlgflojgicbkqnidhnmppgppjeoqedirholtnaffhkclhoaffepsaphecmrtmhtjnl"
+        const val TAPSELL_APP_KEY =
+            "jqfpqlgflojgicbkqnidhnmppgppjeoqedirholtnaffhkclhoaffepsaphecmrtmhtjnl"
         const val TAPSELL_BANNER_ZONE_ID = "6afe0d4c728e2256843b0c63"
+
         //const val TAPSELL_BANNER_ZONE_ID = "e3d5999c-5990-4e31-8ce9-642ce040a7f4"
         const val TAPSELL_INTERSTITIAL_ZONE_ID = "6afe11686cbc4169d6c38528"
         const val TAPSELL_REWARDED_ZONE_ID = "6afe11116cbc4169d6c38527"
+
         //const val TAPSELL_REWARDED_ZONE_ID = "1d710cc7-5e96-46ac-a3e9-8463300333e6"
         @Volatile
         private var instance: AdManager? = null
@@ -113,14 +118,15 @@ class AdManager private constructor() {
     }
 
     // --- INTERSTITIAL ADS ---
-    
+
     fun loadInterstitial(context: Context, adUnitId: String = TEST_INTERSTITIAL_ID) {
         if (LocaleHelper.isPersian(context)) {
             if (isTapsellConfigured()) {
                 try {
-                    val activity = generateSequence(context) { if (it is android.content.ContextWrapper) it.baseContext else null }
-                        .filterIsInstance<Activity>()
-                        .firstOrNull()
+                    val activity =
+                        generateSequence(context) { if (it is android.content.ContextWrapper) it.baseContext else null }
+                            .filterIsInstance<Activity>()
+                            .firstOrNull()
                     val listener = object : RequestResultListener {
                         override fun onSuccess(adId: String) {
                             tapsellInterstitialResponseId = adId
@@ -133,7 +139,11 @@ class AdManager private constructor() {
                         }
                     }
                     if (activity != null) {
-                        Tapsell.requestInterstitialAd(TAPSELL_INTERSTITIAL_ZONE_ID, activity, listener)
+                        Tapsell.requestInterstitialAd(
+                            TAPSELL_INTERSTITIAL_ZONE_ID,
+                            activity,
+                            listener
+                        )
                     } else {
                         Tapsell.requestInterstitialAd(TAPSELL_INTERSTITIAL_ZONE_ID, listener)
                     }
@@ -236,9 +246,10 @@ class AdManager private constructor() {
         if (LocaleHelper.isPersian(context)) {
             if (isTapsellConfigured()) {
                 try {
-                    val activity = generateSequence(context) { if (it is android.content.ContextWrapper) it.baseContext else null }
-                        .filterIsInstance<Activity>()
-                        .firstOrNull()
+                    val activity =
+                        generateSequence(context) { if (it is android.content.ContextWrapper) it.baseContext else null }
+                            .filterIsInstance<Activity>()
+                            .firstOrNull()
                     val listener = object : RequestResultListener {
                         override fun onSuccess(adId: String) {
                             tapsellRewardedResponseId = adId
@@ -350,24 +361,25 @@ class AdManager private constructor() {
         onRewardEarned: (amount: Int) -> Unit
     ) {
         try {
-            var rewarded = false
+            val granted = AtomicBoolean(false)
+            fun grantOnce() {
+                if (granted.compareAndSet(false, true)) onRewardEarned(50)
+            }
+
             Tapsell.showRewardedAd(
                 adId,
                 activity,
                 object : AdStateListener.Rewarded {
                     override fun onRewarded() {
                         Log.d(TAG, "Tapsell onRewarded")
-                        rewarded = true
-                        onRewardEarned(50)
+                        grantOnce()
                     }
 
                     override fun onAdClosed(completionState: AdShowCompletionState) {
                         Log.d(TAG, "Tapsell rewarded closed: ${completionState.name}")
                         tapsellRewardedResponseId = null
                         loadRewarded(activity)
-                        if (!rewarded && completionState == AdShowCompletionState.COMPLETED) {
-                            onRewardEarned(50)
-                        }
+                        if (completionState == AdShowCompletionState.COMPLETED) grantOnce()
                     }
 
                     override fun onAdImpression() {

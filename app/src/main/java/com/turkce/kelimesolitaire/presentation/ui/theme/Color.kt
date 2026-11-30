@@ -48,9 +48,9 @@ enum class ThemePreset(
         id = "ociean_blue",
         titlePersian = "آبی اقیانوس",
         titleTurkish = "Klasik",
-        c1 = Color(0xFFEBEEFF), // یاسی بسیار ملایم
-        c2 = Color(0xFF5271ff), // سرمه‌ای سلطنتی
-        c3 = Color(0xFF859BFF), // بنفش شاهانه
+        c1 = Color(0xFFE2F3FF), // یاسی بسیار ملایم
+        c2 = Color(0xFF004D83), // سرمه‌ای سلطنتی
+        c3 = Color(0xFF50B6FF), // بنفش شاهانه
         c4 = Color(0xFFFFCB70)  // طلایی گرم
     ),
     rose_twilight(
