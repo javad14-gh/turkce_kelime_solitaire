@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,6 +74,7 @@ fun Booster3DButton(
     enabled: Boolean,
     fontFamily: FontFamily?,
     onClick: () -> Unit,
+    size : Dp,
     icon: @Composable () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -109,7 +111,6 @@ fun Booster3DButton(
             Box(
                 modifier = Modifier
                     .offset(y = pressOffsetY)
-                    .size(80.dp)
                     .shadow(shadowElevation, shape)
                     .clip(shape)
                     .background(frameColor)

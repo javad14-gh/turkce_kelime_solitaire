@@ -150,10 +150,10 @@ fun CategoryDropZone(
             cardScale.snapTo(1f)
         }
     }
-
+    val dims = LocalGameDims.current
     Box(
         modifier = modifier
-            .size(width = 85.dp, height = 110.dp) // Playing card vertical proportions
+            .size(width = dims.cardW, height = dims.cardH) // Playing card vertical proportions
             .scale(scaleFactor * slotPulse.value)
             .onGloballyPositioned { coordinates ->
                 onBoundsPositioned(slot, coordinates.boundsInRoot())

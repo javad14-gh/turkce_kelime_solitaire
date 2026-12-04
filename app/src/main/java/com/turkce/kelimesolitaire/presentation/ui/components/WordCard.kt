@@ -70,6 +70,7 @@ import com.turkce.kelimesolitaire.presentation.ui.theme.CardSelectedBorder
 import com.turkce.kelimesolitaire.presentation.ui.theme.ErrorRed
 import kotlin.math.roundToInt
 
+
 @Composable
 fun WordCard(
     card: SolitaireCard,
@@ -333,7 +334,7 @@ fun WordCard(
     ) {
         Box(
             modifier = Modifier
-                .size(width = 85.dp, height = 110.dp)
+                .size(width = LocalGameDims.current.cardW, height = LocalGameDims.current.cardH)
                 .clip(RoundedCornerShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {

@@ -95,6 +95,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.turkce.kelimesolitaire.presentation.ui.components.ThemeIntroSheet
 import com.turkce.kelimesolitaire.presentation.util.GameSettingsManager
 import com.turkce.kelimesolitaire.presentation.viewmodel.TutorialType
@@ -115,6 +116,8 @@ import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
 import com.turkce.kelimesolitaire.presentation.ui.theme.badgeColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontFamily
+import com.turkce.kelimesolitaire.presentation.ui.components.GameDims
+import com.turkce.kelimesolitaire.presentation.ui.components.LocalGameDims
 
 private fun findBestFoundationSlot(
     foundationSlots: List<FoundationSlot>,
@@ -219,6 +222,7 @@ fun GameScreen(
     val isPersian = remember(context) { LocaleHelper.isPersian(context) }
     val nunitoFont = rememberNunitoFont()
     val density = LocalDensity.current
+    val dims = LocalGameDims.current
     var isAnimatingReturn by remember { mutableStateOf(false) }
 
     // Moves counter animated decrement flash and scale
@@ -359,6 +363,9 @@ fun GameScreen(
         }
     }
 
+    BoxWithConstraints(modifier.fillMaxSize().background(GameTableBg)) {
+        val s = minOf(maxHeight / 740.dp, maxWidth / 380.dp, 1f).coerceAtLeast(0.6f)
+        CompositionLocalProvider(LocalGameDims provides GameDims(s)) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -418,7 +425,7 @@ fun GameScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(115.dp)
+                    .height(dims.cardH + 5.dp)
                     .padding(horizontal = 16.dp)
                     .zIndex(if (isWasteDragging) 5f else 1f),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -426,13 +433,14 @@ fun GameScreen(
             ) {
                 val remainingInDeck = stockPile.size +
                         wastePile.count { it.categoryId != "joker_wildcard" }
+                val d = LocalDensity.current
+                fun fs(v: Float) = with(d) { (v * dims.s).dp.toSp() }
                 // Left Column: Moves Card
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MovesCardBg),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
-                        .width(110.dp)
-                        .height(68.dp)
+                        .width(110.dp * dims.s)
                         .border(1.dp, MovesCardBorder, RoundedCornerShape(12.dp))
                 ) {
                     Column(
@@ -445,7 +453,8 @@ fun GameScreen(
                         Text(
                             text = LocaleHelper.remainingMovesTitle(isPersian),
                             color = Color.White,
-                            fontSize = 11.sp,
+                            fontSize = fs(11f),
+                            maxLines = 1,
                             fontWeight = FontWeight.Bold,
                             fontFamily = nunitoFont,
                             letterSpacing = 0.5.sp,
@@ -634,7 +643,7 @@ fun GameScreen(
                     } else {
                         Box(
                             modifier = Modifier
-                                .size(width = 85.dp, height = 110.dp)
+                                .size(width = dims.cardW, height = dims.cardH)
                                 .border(
                                     width = 1.dp,
                                     color = Color.White.copy(alpha = 0.1f),
@@ -655,7 +664,7 @@ fun GameScreen(
                     if (stockPile.isNotEmpty()) {
                         Box(
                             modifier = Modifier
-                                .size(width = 85.dp, height = 110.dp)
+                                .size(width = dims.cardW, height = dims.cardH)
                                 .clickable(enabled = !isLevelWon && isDealingFinished && movesRemaining > 0 && !showOutofMovesDialog && !showThemeIntro && ((!isTutorialMode || tutorialHint == null || tutorialHint.action == TutorialAction.TAP_STOCK))) { onDrawFromStock() }
                                 .onGloballyPositioned { c ->
                                     val b = c.boundsInRoot()
@@ -668,7 +677,7 @@ fun GameScreen(
                                 Box(
                                     modifier = Modifier
                                         .offset(x = 3.dp, y = 3.dp)
-                                        .size(width = 85.dp, height = 110.dp)
+                                        .size(width = dims.cardW, height = dims.cardH)
                                         .shadow(elevation = 3.dp, shape = RoundedCornerShape(8.dp))
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(CardBackBg.copy(alpha = 0.75f))
@@ -684,7 +693,7 @@ fun GameScreen(
                                 Box(
                                     modifier = Modifier
                                         .offset(x = 1.5.dp, y = 1.5.dp)
-                                        .size(width = 85.dp, height = 110.dp)
+                                        .size(width = dims.cardW, height = dims.cardH)
                                         .shadow(elevation = 2.dp, shape = RoundedCornerShape(8.dp))
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(CardBackBg)
@@ -698,7 +707,7 @@ fun GameScreen(
                             // Top Layer (WordCard)
                             Box(
                                 modifier = Modifier
-                                    .size(width = 85.dp, height = 110.dp)
+                                    .size(width = dims.cardW, height = dims.cardH)
                                     .then(
                                         if (isStockHinted) Modifier.border(
                                             2.5.dp,
@@ -746,7 +755,7 @@ fun GameScreen(
                     } else {
                         Box(
                             modifier = Modifier
-                                .size(width = 85.dp, height = 110.dp)
+                                .size(width = dims.cardW, height = dims.cardH)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(StockRecycleBg)
                                 .border(
@@ -783,7 +792,7 @@ fun GameScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp*dims.s))
 
             // 2. MAIN SOLITAIRE TABLE BOARD
             Row(
@@ -802,7 +811,7 @@ fun GameScreen(
 
                     Column(
                         modifier = Modifier
-                            .width(85.dp)
+                            .width(dims.cardW)
                             .fillMaxHeight()
                             .zIndex(if (isColDragging) 10f else 1f)
                             .then(
@@ -880,7 +889,7 @@ fun GameScreen(
                             }
                         )
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp*dims.s))
 
                         // Cascading Tableau Stack
                         Box(
@@ -1262,7 +1271,7 @@ fun GameScreen(
                         .fillMaxWidth()
                         .padding(vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(
-                        28.dp,
+                        28.dp * dims.s,
                         Alignment.CenterHorizontally
                     ),
                     verticalAlignment = Alignment.CenterVertically
@@ -1271,6 +1280,7 @@ fun GameScreen(
 
                     Booster3DButton(
                         type = BoosterType.HINT,
+                        size = 80.dp * dims.s,
                         isUnlocked = isHintUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۸" else "🔒 8. Lvl",
                         hasFree = hasFreeHint,
@@ -1290,13 +1300,14 @@ fun GameScreen(
                             }
                         },
                         icon = {
-                            HintIcon(size = 56.dp)
+                            HintIcon(size = 56.dp * dims.s)
                         }
                     )
 
                     // 2. UNDO BUTTON (Cosmic Royal Violet)
                     Booster3DButton(
                         type = BoosterType.UNDO,
+                        size = 80.dp * dims.s,
                         isUnlocked = isUndoUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۴" else "🔒 4. Lvl",
                         hasFree = hasFreeUndo,
@@ -1316,13 +1327,14 @@ fun GameScreen(
                             }
                         },
                         icon = {
-                            UndoIcon(size = 48.dp)
+                            UndoIcon(size = 48.dp * dims.s)
                         }
                     )
 
                     // 3. JOKER BUTTON (24K Gold & Amber)
                     Booster3DButton(
                         type = BoosterType.JOKER,
+                        size = 80.dp * dims.s,
                         isUnlocked = isJokerUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۱۰" else "🔒 10. Lvl",
                         hasFree = hasFreeJoker,
@@ -1522,8 +1534,8 @@ fun GameScreen(
                         val last = tableauPiles[h.columnIdx].lastOrNull()
                         if (last != null) cardBounds[last.id]
                         else tableauBounds[h.columnIdx]?.let { b ->
-                            val w = with(density) { 85.dp.toPx() }
-                            val hgt = with(density) { 110.dp.toPx() }
+                            val w = with(density) { dims.cardW.toPx() }
+                            val hgt = with(density) { dims.cardH.toPx() }
                             Rect(b.center.x - w / 2, b.top, b.center.x + w / 2, b.top + hgt)
                         }
                     }
@@ -1563,7 +1575,7 @@ fun GameScreen(
                 )
             }
         }
-    }
+    }}}
 }
 @Composable
 private fun MovesCounter(
