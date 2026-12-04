@@ -48,9 +48,11 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import com.turkce.kelimesolitaire.data.billing.MyketBillingConfig
 import com.turkce.kelimesolitaire.data.dailyreward.DailyRewardManager
 import com.turkce.kelimesolitaire.data.dailyreward.DailyRewardState
@@ -93,6 +95,8 @@ fun MainMenuScreen(
     val nunitoFont = rememberNunitoFont()
     var isPlayClicked by remember { mutableStateOf(false) }
     var showStarterPackDialog by remember { mutableStateOf(false) }
+
+    val compact = LocalConfiguration.current.screenHeightDp < 680
 
     // Calculate last unsolved level dynamically
     val lastUnsolvedLevel = remember(completedLevels) {
@@ -205,7 +209,7 @@ fun MainMenuScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(30.dp))
+                Spacer(modifier = Modifier.height(if (compact) 12.dp else 30.dp))
 
                 // Line 2: Centered 7-Day Daily Reward Progress Bar
                 DailyReward7DayProgressBar(
@@ -217,16 +221,18 @@ fun MainMenuScreen(
             }
 
             // Central Game Branding
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.app_logo),
                     contentDescription = "App Logo",
                     modifier = Modifier
                         .fillMaxWidth(0.8f)
-                        .aspectRatio(1f),
+                        .fillMaxHeight(),
                     contentScale = ContentScale.Fit
                 )
             }
@@ -238,9 +244,8 @@ fun MainMenuScreen(
             ) {
                 Box(
                     contentAlignment = Alignment.TopCenter,
-                    modifier = Modifier.padding(top = 38.dp, bottom = 10.dp)
+                    modifier = Modifier.padding(top = if (compact) 26.dp else 38.dp, bottom = 6.dp)
                 ) {
-                    val buttonShape = RoundedCornerShape(18.dp)
                     val buttonOutline = when (difficulty) {
                         "Zor" -> Color(0xFFBD4900)
                         "CokZor" -> MenuRedBack
@@ -336,7 +341,7 @@ fun MainMenuScreen(
             {
                 AdBannerPlaceholder(isAdFree = isAdFree)
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(if (compact) 4.dp else 12.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

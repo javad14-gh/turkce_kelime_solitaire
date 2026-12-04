@@ -223,7 +223,6 @@ fun GameScreen(
     val isPersian = remember(context) { LocaleHelper.isPersian(context) }
     val nunitoFont = rememberNunitoFont()
     val density = LocalDensity.current
-    val dims = LocalGameDims.current
     var isAnimatingReturn by remember { mutableStateOf(false) }
 
     // Moves counter animated decrement flash and scale
@@ -235,8 +234,6 @@ fun GameScreen(
     }
 
     val coroutineScope = rememberCoroutineScope()
-
-
 
 
     // List of floating coins text (+2) to animate
@@ -332,8 +329,9 @@ fun GameScreen(
             else
                 computeLevel2Hint(foundationSlots, tableauPiles, wastePile, stockPile)
         } else null
-    val wrongMoveText = if (isPersian) "فقط کارت نشان‌داده‌شده را همان‌جایی که نشان داده شده بگذار 👆"
-    else "Sadece gösterilen kartı gösterilen yere koy 👆"
+    val wrongMoveText =
+        if (isPersian) "فقط کارت نشان‌داده‌شده را همان‌جایی که نشان داده شده بگذار 👆"
+        else "Sadece gösterilen kartı gösterilen yere koy 👆"
 
     val guardedCardDropped: (List<SolitaireCard>, FoundationSlot) -> Boolean = { cards, slot ->
         if (isTutorialMode && tutorialHint?.action == TutorialAction.DRAG_TO_COLUMN) {
@@ -364,706 +362,139 @@ fun GameScreen(
         }
     }
 
-    BoxWithConstraints(modifier.fillMaxSize().background(GameTableBg)) {
+    BoxWithConstraints(modifier
+        .fillMaxSize()
+        .background(GameTableBg)) {
         val s = minOf(maxHeight / 740.dp, maxWidth / 380.dp, 1f).coerceAtLeast(0.6f)
+        val dims = GameDims(s)
         CompositionLocalProvider(LocalGameDims provides GameDims(s)) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(GameTableBg)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-
-            // 1. TOP HEADER ROW (Menu, Level Title, Coins)
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Left: Coins Status Box (With border, no background)
-                    CoinCounter(
-                        coins,
-                        isPersian,
-                        onClick = { onOpenStore() }
-                    )
-                    // Center: Level Title
-                    OutlinedText(
-                        text = LocaleHelper.levelTitle(levelData.levelNumber, isPersian),
-                        textColor = LevelTitleText,
-                        outlineColor = LevelTitleOutline,
-                        outlineWidth = 15f,
-                        fontSize = 26.sp,
-                        fontWeight = FontWeight.Black
-                    )
-
-                    // Right: Settings Icon - 3D Button like Sound & Vibration
-                    TopBarIconButton(
-                        iconRes = R.drawable.setting,
-                        contentDescription = "Settings",
-                        onClick = {
-                            showHamburgerMenu = true
-                            GameSettingsManager.playButtonClickSound(
-                                context
-                            )
-                        }
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-
-
-            // 2. HUD & PILES ROW (Moves, Progress Bar, and Stock/Waste piles)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(dims.cardH + 5.dp)
-                    .padding(horizontal = 16.dp)
-                    .zIndex(if (isWasteDragging) 5f else 1f),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(GameTableBg)
             ) {
-                val remainingInDeck = stockPile.size +
-                        wastePile.count { it.categoryId != "joker_wildcard" }
-                val d = LocalDensity.current
-                fun fs(v: Float) = with(d) { (v * dims.s).dp.toSp() }
-                // Left Column: Moves Card
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MovesCardBg),
-                    shape = RoundedCornerShape(12.dp),
+                Column(
                     modifier = Modifier
-                        .width(110.dp * dims.s)
-                        .wrapContentHeight()
-                        .border(1.dp, MovesCardBorder, RoundedCornerShape(12.dp))
+                        .fillMaxSize()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(vertical = 6.dp * dims.s),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = LocaleHelper.remainingMovesTitle(isPersian),
-                            color = Color.White,
-                            fontSize = fs(11f),
-                            maxLines = 1,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = nunitoFont,
-                            letterSpacing = 0.5.sp,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        MovesCounter(
-                            movesRemaining = movesRemaining,
-                            isPersian = isPersian,
-                            fontFamily = nunitoFont
-                        )
-                    }
-                }
 
-                // Right Row: Piles (Waste & Stock)
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Waste card slot
-                    val topWaste = wastePile.lastOrNull()
-                    if (topWaste != null) {
-                        key(topWaste.id) {
-                            val isDragged = draggedCards.any { it.id == topWaste.id }
-
-                            val isWasteHinted = hintedCardId == topWaste.id
-                            WordCard(
-                                card = topWaste,
-                                isSelected = selectedCardId == topWaste.id || isDragged,
-                                isShaking = shakingCardId == topWaste.id,
-                                isShattering = shatteringJokerId == topWaste.id,
-                                isHinted = isWasteHinted,
-                                isDragged = isDragged,
-                                dragOffsetProvider = { dragOffset },
-                                isInteractionEnabled = !isLevelWon && isDealingFinished && (!isTutorialMode || tutorialHint?.cardId == topWaste.id) && movesRemaining > 0 && !showOutofMovesDialog && !isAnimatingReturn && (draggedCards.isEmpty() || isDragged) && !showThemeIntro,
-                                onTap = {},
-                                onDragStart = {
-                                    draggedCards = listOf(topWaste)
-                                    dragOffset = Offset.Zero
-                                },
-                                onDrag = { dragAmount ->
-                                    dragOffset = Offset(
-                                        dragOffset.x + dragAmount.x,
-                                        dragOffset.y + dragAmount.y
-                                    )
-                                },
-                                onDragEnd = { dropCenter ->
-                                    val finalGroup = draggedCards
-                                    if (finalGroup.isNotEmpty()) {
-                                        val testPoints = if (finalGroup.size > 1) {
-                                            listOf(
-                                                dropCenter,
-                                                Offset(
-                                                    dropCenter.x,
-                                                    dropCenter.y - ((finalGroup.size - 1) * 35f)
-                                                )
-                                            )
-                                        } else {
-                                            listOf(dropCenter)
-                                        }
-                                        val matchedSlot = findBestFoundationSlot(
-                                            foundationSlots,
-                                            dropZoneBounds,
-                                            testPoints
-                                        )
-                                        if (matchedSlot != null) {
-                                            val success = guardedCardDropped(finalGroup, matchedSlot)
-                                            if (success) {
-                                                draggedCards = emptyList()
-                                                if (isHapticEnabled) {
-                                                   GameSettingsManager.vibrateCardSnap(
-                                                        context
-                                                    )
-                                                }
-                                                if (isSoundEnabled) {
-                                                    GameSettingsManager.playCardSnapSound(
-                                                        context
-                                                    )
-                                                }
-                                            } else {
-                                                coroutineScope.launch {
-                                                    isAnimatingReturn = true
-                                                    val anim = Animatable(
-                                                        dragOffset,
-                                                        Offset.VectorConverter
-                                                    )
-                                                    anim.animateTo(
-                                                        Offset.Zero,
-                                                        spring(stiffness = Spring.StiffnessMedium)
-                                                    ) {
-                                                        dragOffset = this.value
-                                                    }
-                                                    draggedCards = emptyList()
-                                                    onCardSelected(null)
-                                                    isAnimatingReturn = false
-                                                }
-                                            }
-                                        } else {
-                                            val matchedColIdx =
-                                                findBestTableauColumn(tableauBounds, testPoints)
-                                            if (matchedColIdx != -1) {
-                                                val success =
-                                                    guardedCardStacked(finalGroup, matchedColIdx)
-                                                if (success) {
-                                                    draggedCards = emptyList()
-                                                    if (isHapticEnabled) {
-                                                        GameSettingsManager.vibrateCardSnap(
-                                                            context
-                                                        )
-                                                    }
-                                                    if (isSoundEnabled) {
-                                                        GameSettingsManager.playCardSnapSound(
-                                                            context
-                                                        )
-                                                    }
-                                                } else {
-                                                    coroutineScope.launch {
-                                                        isAnimatingReturn = true
-                                                        val anim = Animatable(
-                                                            dragOffset,
-                                                            Offset.VectorConverter
-                                                        )
-                                                        anim.animateTo(
-                                                            Offset.Zero,
-                                                            spring(stiffness = Spring.StiffnessMedium)
-                                                        ) {
-                                                            dragOffset = this.value
-                                                        }
-                                                        draggedCards = emptyList()
-                                                        onCardSelected(null)
-                                                        isAnimatingReturn = false
-                                                    }
-                                                }
-                                            } else {
-                                                coroutineScope.launch {
-                                                    isAnimatingReturn = true
-                                                    val anim = Animatable(
-                                                        dragOffset,
-                                                        Offset.VectorConverter
-                                                    )
-                                                    anim.animateTo(
-                                                        Offset.Zero,
-                                                        spring(stiffness = Spring.StiffnessMedium)
-                                                    ) {
-                                                        dragOffset = this.value
-                                                    }
-                                                    draggedCards = emptyList()
-                                                    onCardSelected(null)
-                                                    isAnimatingReturn = false
-                                                }
-                                            }
-                                        }
-                                    }
-                                },
-                                onDragCancel = {
-                                    coroutineScope.launch {
-                                        isAnimatingReturn = true
-                                        val anim = Animatable(dragOffset, Offset.VectorConverter)
-                                        anim.animateTo(
-                                            Offset.Zero,
-                                            spring(stiffness = Spring.StiffnessMedium)
-                                        ) {
-                                            dragOffset = this.value
-                                        }
-                                        draggedCards = emptyList()
-                                        isAnimatingReturn = false
-                                    }
-                                },
-                                modifier = Modifier
-                                    .zIndex(if (isDragged) 100f else 0f)
-                                    .onGloballyPositioned { c ->
-                                        val b = c.boundsInRoot()
-                                        if (cardBounds[topWaste.id] != b) cardBounds[topWaste.id] =
-                                            b
-                                    }
-                                    .then(
-                                        if (isWasteHinted) Modifier.border(
-                                            2.5.dp,
-                                            Color(0xFFF1C40F),
-                                            RoundedCornerShape(12.dp)
-                                        )
-                                        else Modifier
-                                    )
-                            )
-                        }
-                    } else {
-                        Box(
+                    // 1. TOP HEADER ROW (Menu, Level Title, Coins)
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
                             modifier = Modifier
-                                .size(width = dims.cardW, height = dims.cardH)
-                                .border(
-                                    width = 1.dp,
-                                    color = Color.White.copy(alpha = 0.1f),
-                                    shape = RoundedCornerShape(8.dp)
-                                ),
-                            contentAlignment = Alignment.Center
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = LocaleHelper.emptySlot(isPersian),
-                                color = Color.White.copy(alpha = 0.2f),
-                                fontSize = 10.sp
+                            // Left: Coins Status Box (With border, no background)
+                            CoinCounter(
+                                coins,
+                                isPersian,
+                                onClick = { onOpenStore() }
                             )
-                        }
-                    }
-
-                    // Stock card slot
-                    val isStockHinted = hintedCardId == "stock_pile"
-                    if (stockPile.isNotEmpty()) {
-                        Box(
-                            modifier = Modifier
-                                .size(width = dims.cardW, height = dims.cardH)
-                                .clickable(enabled = !isLevelWon && isDealingFinished && movesRemaining > 0 && !showOutofMovesDialog && !showThemeIntro && ((!isTutorialMode || tutorialHint == null || tutorialHint.action == TutorialAction.TAP_STOCK))) { onDrawFromStock() }
-                                .onGloballyPositioned { c ->
-                                    val b = c.boundsInRoot()
-                                    if (cardBounds["stock_pile"] != b) cardBounds["stock_pile"] = b
-                                },
-                            contentAlignment = Alignment.TopStart
-                        ) {
-                            // Layer 2 (Bottom layer for thick deck appearance if 3 or more cards)
-                            if (stockPile.size >= 3) {
-                                Box(
-                                    modifier = Modifier
-                                        .offset(x = 3.dp * dims.s, y = 3.dp * dims.s)
-                                        //.size(width = dims.cardW, height = dims.cardH)
-                                        .shadow(elevation = 3.dp, shape = RoundedCornerShape(8.dp))
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .background(CardBackBg.copy(alpha = 0.75f))
-                                        .border(
-                                            1.dp,
-                                            Color.White.copy(alpha = 0.5f),
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                )
-                            }
-                            // Layer 1 (Middle layer if 2 or more cards)
-                            if (stockPile.size >= 2) {
-                                Box(
-                                    modifier = Modifier
-                                        .offset(x = 1.5.dp * dims.s, y = 1.5.dp * dims.s)
-                                        //.size(width = dims.cardW, height = dims.cardH)
-                                        .shadow(elevation = 2.dp, shape = RoundedCornerShape(8.dp))
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .background(CardBackBg)
-                                        .border(
-                                            1.2.dp,
-                                            Color.White.copy(alpha = 0.7f),
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                )
-                            }
-                            // Top Layer (WordCard)
-                            Box(
-                                modifier = Modifier
-                                    .size(width = dims.cardW, height = dims.cardH)
-                                    .then(
-                                        if (isStockHinted) Modifier.border(
-                                            2.5.dp,
-                                            Color(0xFFF1C40F),
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                        else Modifier
-                                    )
-                            ) {
-                                WordCard(
-                                    card = SolitaireCard(
-                                        id = "stock_back",
-                                        text = "",
-                                        categoryId = "",
-                                        isCategory = false,
-                                        isFaceUp = false
-                                    ),
-                                    isSelected = false,
-                                    isShaking = false,
-                                    isHinted = isStockHinted,
-                                    isDragged = false,
-                                    dragOffsetProvider = { Offset.Zero },
-                                    isInteractionEnabled = false,
-                                    onTap = {},
-                                    onDragStart = {},
-                                    onDrag = {},
-                                    onDragEnd = {},
-                                    onDragCancel = {}
-                                )
-                            }
-                            // Remaining count (plain number, no circle)
-
+                            // Center: Level Title
                             OutlinedText(
-                                text = LocaleHelper.formatNumber(remainingInDeck, isPersian),
-                                textColor = Color.White,
-                                outlineColor = MenuBtnOutline,
-                                outlineWidth = 8f,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Black,
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 6.dp, bottom = 4.dp)
+                                text = LocaleHelper.levelTitle(levelData.levelNumber, isPersian),
+                                textColor = LevelTitleText,
+                                outlineColor = LevelTitleOutline,
+                                outlineWidth = 15f,
+                                fontSize = 26.sp,
+                                fontWeight = FontWeight.Black
+                            )
+
+                            // Right: Settings Icon - 3D Button like Sound & Vibration
+                            TopBarIconButton(
+                                iconRes = R.drawable.setting,
+                                contentDescription = "Settings",
+                                onClick = {
+                                    showHamburgerMenu = true
+                                    GameSettingsManager.playButtonClickSound(
+                                        context
+                                    )
+                                }
                             )
                         }
-                    } else {
-                        Box(
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+
+                    // 2. HUD & PILES ROW (Moves, Progress Bar, and Stock/Waste piles)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(dims.cardH + 5.dp)
+                            .padding(horizontal = 16.dp)
+                            .zIndex(if (isWasteDragging) 5f else 1f),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        val remainingInDeck = stockPile.size +
+                                wastePile.count { it.categoryId != "joker_wildcard" }
+                        val d = LocalDensity.current
+                        fun fs(v: Float) = with(d) { (v * dims.s).dp.toSp() }
+                        // Left Column: Moves Card
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = MovesCardBg),
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
-                                .size(width = dims.cardW, height = dims.cardH)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(StockRecycleBg)
-                                .border(
-                                    width = if (isStockHinted) 2.5.dp else 1.5.dp,
-                                    color = if (isStockHinted) Color(0xFFF1C40F) else StockRecycleBorder,
-                                    shape = RoundedCornerShape(8.dp)
-                                )
-                                .clickable(enabled = !isLevelWon && isDealingFinished && movesRemaining > 0 && !showOutofMovesDialog && !showThemeIntro && (!isTutorialMode || tutorialHint?.action == TutorialAction.TAP_STOCK)) { onDrawFromStock() }
-                                .onGloballyPositioned { c ->
-                                    val b = c.boundsInRoot()
-                                    if (cardBounds["stock_pile"] != b) cardBounds["stock_pile"] = b
-                                },
-                            contentAlignment = Alignment.Center
+                                .width(110.dp * dims.s)
+                                .wrapContentHeight()
+                                .border(1.dp, MovesCardBorder, RoundedCornerShape(12.dp))
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(vertical = 6.dp * dims.s),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
                                 Text(
-                                    text = if (isPersian) "♻️\nبر زدن" else "♻️\nYenile",
-                                    color = StockRecycleText,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Black,
+                                    text = LocaleHelper.remainingMovesTitle(isPersian),
+                                    color = Color.White,
+                                    fontSize = fs(11f),
+                                    maxLines = 1,
+                                    fontWeight = FontWeight.Bold,
                                     fontFamily = nunitoFont,
-                                    textAlign = TextAlign.Center
+                                    letterSpacing = 0.5.sp,
+                                    modifier = Modifier.padding(top = 2.dp)
                                 )
-                                Text(
-                                    text = LocaleHelper.formatNumber(remainingInDeck, isPersian),
-                                    color = StockRecycleText,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Black,
+                                Spacer(modifier = Modifier.height(2.dp))
+                                MovesCounter(
+                                    movesRemaining = movesRemaining,
+                                    isPersian = isPersian,
                                     fontFamily = nunitoFont
                                 )
                             }
                         }
-                    }
-                }
-            }
 
-            Spacer(modifier = Modifier.height(12.dp*dims.s))
-
-            // 2. MAIN SOLITAIRE TABLE BOARD
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .zIndex(if (!isWasteDragging && draggedCards.isNotEmpty()) 5f else 1f),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.Top
-            ) {
-                for (colIdx in 0..3) {
-                    val colList = tableauPiles[colIdx]
-                    val isColDragging =
-                        draggedCards.isNotEmpty() && colList.any { c -> draggedCards.any { it.id == c.id } }
-                    val isColHinted = hintedTargetId == "col_$colIdx"
-
-                    Column(
-                        modifier = Modifier
-                            .width(dims.cardW)
-                            .fillMaxHeight()
-                            .zIndex(if (isColDragging) 10f else 1f)
-                            .then(
-                                if (isColHinted) Modifier.border(
-                                    2.dp,
-                                    Color(0xFFF1C40F).copy(alpha = 0.5f),
-                                    RoundedCornerShape(12.dp)
-                                )
-                                else Modifier
-                            ),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Top
-                    ) {
-                        // Category Drop Zone Slot
-                        val slot = foundationSlots[colIdx]
-                        val totalWordsForSlot = if (slot.activeCategory != null) {
-                            levelData.targetWords.count { it.categoryId == slot.activeCategory.id }
-                        } else 0
-
-                        val isSlotHinted = hintedTargetId == "slot_${slot.id}"
-
-                        CategoryDropZone(
-                            slot = slot,
-                            totalWords = totalWordsForSlot,
-                            isHighlighted = isSlotHinted,
-                            onTap = {
-                                if (!isDealingFinished) return@CategoryDropZone
-                                selectedCardId?.let { cardId ->
-                                    val cardFromWaste =
-                                        wastePile.lastOrNull()?.takeIf { it.id == cardId }
-
-                                    var cardFromTableau: SolitaireCard? = null
-                                    var sourceColIdx = -1
-                                    var sourceRowIdx = -1
-
-                                    for (cI in 0..3) {
-                                        val cList = tableauPiles[cI]
-                                        val idx =
-                                            cList.indexOfFirst { it.id == cardId && it.isFaceUp }
-                                        if (idx != -1) {
-                                            cardFromTableau = cList[idx]
-                                            sourceColIdx = cI
-                                            sourceRowIdx = idx
-                                            break
-                                        }
-                                    }
-
-                                    val targetCard = cardFromTableau
-                                    if (cardFromWaste != null) {
-                                        guardedCardDropped(listOf(cardFromWaste), slot)
-                                    } else if (targetCard != null && sourceColIdx != -1) {
-                                        val sourceList = tableauPiles[sourceColIdx]
-                                        val targetCatId = targetCard.categoryId
-                                        var startIdx = sourceRowIdx
-                                        while (startIdx > 0) {
-                                            val prevCard = sourceList[startIdx - 1]
-                                            if (!prevCard.isFaceUp) break
-                                            val prevCatId = prevCard.categoryId
-                                            val matches = prevCatId == targetCatId ||
-                                                    prevCatId == "joker_wildcard" ||
-                                                    targetCatId == "joker_wildcard"
-                                            if (matches) {
-                                                startIdx--
-                                            } else {
-                                                break
-                                            }
-                                        }
-                                        val group = sourceList.subList(startIdx, sourceList.size)
-                                        guardedCardDropped(group, slot)
-                                    }
-                                }
-                            },
-                            onBoundsPositioned = { s, rect ->
-                                dropZoneBounds[s.id.toString()] = rect
-                            }
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp*dims.s))
-
-                        // Cascading Tableau Stack
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                                .onGloballyPositioned { coordinates ->
-                                    val boxBounds = coordinates.boundsInRoot()
-                                    val existing = tableauBounds[colIdx]
-                                    tableauBounds[colIdx] = if (existing != null) {
-                                        Rect(
-                                            left = boxBounds.left,
-                                            top = boxBounds.top,
-                                            right = boxBounds.right,
-                                            bottom = maxOf(boxBounds.bottom, existing.bottom)
-                                        )
-                                    } else {
-                                        boxBounds
-                                    }
-                                },
-                            contentAlignment = Alignment.TopCenter
+                        // Right Row: Piles (Waste & Stock)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (colList.isEmpty()) {
-                                // Empty Column Card Slot Placeholder
-                                Box(
-                                    modifier = Modifier
-                                        .size(width = 80.dp, height = 108.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(Color.Black.copy(alpha = 0.2f))
-                                        .border(
-                                            width = 1.5.dp,
-                                            brush = Brush.linearGradient(
-                                                listOf(
-                                                    Color.White.copy(alpha = 0.35f),
-                                                    Color.White.copy(alpha = 0.15f)
-                                                )
-                                            ),
-                                            shape = RoundedCornerShape(10.dp)
-                                        )
-                                        .clickable(enabled = isDealingFinished) {
-                                            selectedCardId?.let { cardId ->
-                                                val cardFromWaste = wastePile.lastOrNull()
-                                                    ?.takeIf { it.id == cardId }
-                                                var cardFromTableau: SolitaireCard? = null
-                                                var sourceColIdx = -1
-                                                var sourceRowIdx = -1
+                            // Waste card slot
+                            val topWaste = wastePile.lastOrNull()
+                            if (topWaste != null) {
+                                key(topWaste.id) {
+                                    val isDragged = draggedCards.any { it.id == topWaste.id }
 
-                                                for (cI in 0..3) {
-                                                    val cList = tableauPiles[cI]
-                                                    val idx =
-                                                        cList.indexOfFirst { it.id == cardId && it.isFaceUp }
-                                                    if (idx != -1) {
-                                                        cardFromTableau = cList[idx]
-                                                        sourceColIdx = cI
-                                                        sourceRowIdx = idx
-                                                        break
-                                                    }
-                                                }
-
-                                                val targetCard = cardFromTableau
-                                                if (cardFromWaste != null) {
-                                                    guardedCardStacked(
-                                                        listOf(cardFromWaste),
-                                                        colIdx
-                                                    )
-                                                } else if (targetCard != null && sourceColIdx != -1) {
-                                                    val sourceList = tableauPiles[sourceColIdx]
-                                                    val targetCatId = targetCard.categoryId
-                                                    var startIdx = sourceRowIdx
-                                                    while (startIdx > 0) {
-                                                        val prevCard = sourceList[startIdx - 1]
-                                                        if (!prevCard.isFaceUp) break
-                                                        val prevCatId = prevCard.categoryId
-                                                        val matches = prevCatId == targetCatId ||
-                                                                prevCatId == "joker_wildcard" ||
-                                                                targetCatId == "joker_wildcard"
-                                                        if (matches) {
-                                                            startIdx--
-                                                        } else {
-                                                            break
-                                                        }
-                                                    }
-                                                    val group = sourceList.subList(
-                                                        startIdx,
-                                                        sourceList.size
-                                                    )
-                                                    guardedCardStacked(group, colIdx)
-                                                }
-                                            }
-                                        }
-                                )
-                            }
-
-                            colList.forEachIndexed { rowIdx, card ->
-                                key(card.id) {
-                                    val dealIndex = rowIdx * 4 + colIdx
-                                    val totalTableauCards = remember(tableauPiles) {
-                                        tableauPiles.mapIndexed { cIdx, list -> list.indices.map { rIdx -> rIdx * 4 + cIdx } }
-                                            .flatten().maxOrNull() ?: 1
-                                    }
-                                    val cardStart =
-                                        if (totalTableauCards > 0) (dealIndex.toFloat() / (totalTableauCards + 2.5f)) * 0.56f else 0f
-                                    val cardDuration = 0.44f
-                                    val cardProgress =
-                                        if (isDealingFinished) 1f else ((dealAnimProgress.value - cardStart) / cardDuration).coerceIn(
-                                            0f,
-                                            1f
-                                        )
-                                    val eased = FastOutSlowInEasing.transform(cardProgress)
-
-                                    val currentAlpha =
-                                        if (isDealingFinished) 1f else if (cardProgress <= 0f) 0f else minOf(
-                                            1f,
-                                            cardProgress * 3.5f
-                                        )
-                                    val dirMultiplier = if (isRtl) -1f else 1f
-                                    val startOffsetX = dirMultiplier * ((3 - colIdx) * 88f + 16f)
-                                    val startOffsetY = -(210f + rowIdx * 25f)
-                                    val arcLiftY =
-                                        if (isDealingFinished) 0.dp else (kotlin.math.sin(
-                                            cardProgress * Math.PI
-                                        ).toFloat() * -24f).dp
-                                    val currentDealX =
-                                        if (isDealingFinished) 0.dp else (startOffsetX * (1f - eased)).dp
-                                    val currentDealY =
-                                        if (isDealingFinished) (rowIdx * 25).dp else (((rowIdx * 25f) + startOffsetY * (1f - eased)).dp + arcLiftY)
-                                    val startRotation =
-                                        dirMultiplier * (if (colIdx < 2) (-14f + colIdx * 4f) else (6f + (colIdx - 2) * 5f))
-                                    val currentRotation =
-                                        if (isDealingFinished) 0f else (startRotation * (1f - eased))
-                                    val currentScale =
-                                        if (isDealingFinished) 1f else (0.80f + (0.20f * eased))
-
-                                    val isDragged = draggedCards.any { it.id == card.id }
-                                    val dragGroupIdx =
-                                        if (isDragged) draggedCards.indexOfFirst { it.id == card.id } else -1
-                                    val compressionYOffset =
-                                        if (dragGroupIdx > 0) (-(dragGroupIdx * 18f * compressionFraction)).dp else 0.dp
-                                    val isCardHinted = hintedCardId == card.id
-
+                                    val isWasteHinted = hintedCardId == topWaste.id
                                     WordCard(
-                                        card = card,
-                                        isSelected = selectedCardId == card.id || isDragged,
-                                        isShaking = shakingCardId == card.id,
-                                        isShattering = shatteringJokerId == card.id,
-                                        isHinted = isCardHinted,
+                                        card = topWaste,
+                                        isSelected = selectedCardId == topWaste.id || isDragged,
+                                        isShaking = shakingCardId == topWaste.id,
+                                        isShattering = shatteringJokerId == topWaste.id,
+                                        isHinted = isWasteHinted,
                                         isDragged = isDragged,
-                                        dragZIndex = if (dragGroupIdx >= 0) dragGroupIdx.toFloat() else 0f,
                                         dragOffsetProvider = { dragOffset },
-                                        isInteractionEnabled = !isLevelWon && isDealingFinished && ((!isTutorialMode || tutorialHint == null || tutorialHint.cardId == card.id)) && movesRemaining > 0 && !showOutofMovesDialog && !isAnimatingReturn && (draggedCards.isEmpty() || isDragged) && !showThemeIntro,
+                                        isInteractionEnabled = !isLevelWon && isDealingFinished && (!isTutorialMode || tutorialHint?.cardId == topWaste.id) && movesRemaining > 0 && !showOutofMovesDialog && !isAnimatingReturn && (draggedCards.isEmpty() || isDragged) && !showThemeIntro,
                                         onTap = {},
                                         onDragStart = {
-                                            val targetCatId = card.categoryId
-                                            var startIdx = rowIdx
-                                            while (startIdx > 0) {
-                                                val prevCard = colList[startIdx - 1]
-                                                if (!prevCard.isFaceUp) break
-                                                val prevCatId = prevCard.categoryId
-                                                if (targetCatId != "joker_wildcard" && prevCatId == "joker_wildcard") {
-                                                    break
-                                                }
-                                                val matches = prevCatId == targetCatId ||
-                                                        prevCatId == "joker_wildcard" ||
-                                                        targetCatId == "joker_wildcard"
-                                                if (matches) {
-                                                    startIdx--
-                                                } else {
-                                                    break
-                                                }
-                                            }
-                                            val group = colList.subList(startIdx, colList.size)
-                                            draggedCards = group
+                                            draggedCards = listOf(topWaste)
                                             dragOffset = Offset.Zero
                                         },
                                         onDrag = { dragAmount ->
@@ -1075,30 +506,13 @@ fun GameScreen(
                                         onDragEnd = { dropCenter ->
                                             val finalGroup = draggedCards
                                             if (finalGroup.isNotEmpty()) {
-                                                val touchIndexInGroup =
-                                                    finalGroup.indexOfFirst { it.id == card.id }
-                                                        .coerceAtLeast(0)
-                                                val normalStepPx = with(density) { 25.dp.toPx() }
-                                                val compressedStepPx =
-                                                    with(density) { (25.dp - (18.dp * compressionFraction)).toPx() }
-                                                val topCardCenter = Offset(
-                                                    dropCenter.x,
-                                                    dropCenter.y - (touchIndexInGroup * normalStepPx)
-                                                )
-                                                val bottomCardCenter = Offset(
-                                                    dropCenter.x,
-                                                    topCardCenter.y + ((finalGroup.size - 1) * compressedStepPx)
-                                                )
-                                                val midCardCenter = Offset(
-                                                    dropCenter.x,
-                                                    (topCardCenter.y + bottomCardCenter.y) / 2f
-                                                )
                                                 val testPoints = if (finalGroup.size > 1) {
                                                     listOf(
                                                         dropCenter,
-                                                        topCardCenter,
-                                                        bottomCardCenter,
-                                                        midCardCenter
+                                                        Offset(
+                                                            dropCenter.x,
+                                                            dropCenter.y - ((finalGroup.size - 1) * 35f)
+                                                        )
                                                     )
                                                 } else {
                                                     listOf(dropCenter)
@@ -1114,7 +528,7 @@ fun GameScreen(
                                                     if (success) {
                                                         draggedCards = emptyList()
                                                         if (isHapticEnabled) {
-                                                           GameSettingsManager.vibrateCardSnap(
+                                                            GameSettingsManager.vibrateCardSnap(
                                                                 context
                                                             )
                                                         }
@@ -1142,13 +556,17 @@ fun GameScreen(
                                                         }
                                                     }
                                                 } else {
-                                                    val matchedColIdx = findBestTableauColumn(
-                                                        tableauBounds,
-                                                        testPoints
-                                                    )
+                                                    val matchedColIdx =
+                                                        findBestTableauColumn(
+                                                            tableauBounds,
+                                                            testPoints
+                                                        )
                                                     if (matchedColIdx != -1) {
                                                         val success =
-                                                            guardedCardStacked(finalGroup, matchedColIdx)
+                                                            guardedCardStacked(
+                                                                finalGroup,
+                                                                matchedColIdx
+                                                            )
                                                         if (success) {
                                                             draggedCards = emptyList()
                                                             if (isHapticEnabled) {
@@ -1216,42 +634,14 @@ fun GameScreen(
                                             }
                                         },
                                         modifier = Modifier
-                                            .offset(
-                                                x = currentDealX,
-                                                y = currentDealY + compressionYOffset
-                                            )
-                                            .graphicsLayer {
-                                                rotationZ = currentRotation
-                                                scaleX = currentScale
-                                                scaleY = currentScale
-                                                alpha = currentAlpha
-                                            }
-                                            .onGloballyPositioned { coordinates ->
-                                                if (isDealingFinished && rowIdx == colList.size - 1 && draggedCards.isEmpty()) {
-                                                    val cardBounds = coordinates.boundsInRoot()
-                                                    val boxBounds = tableauBounds[colIdx]
-                                                    tableauBounds[colIdx] = if (boxBounds != null) {
-                                                        Rect(
-                                                            left = boxBounds.left,
-                                                            top = boxBounds.top,
-                                                            right = boxBounds.right,
-                                                            bottom = maxOf(
-                                                                boxBounds.bottom,
-                                                                cardBounds.bottom + 50f
-                                                            )
-                                                        )
-                                                    } else {
-                                                        cardBounds
-                                                    }
-                                                }
-                                            }
+                                            .zIndex(if (isDragged) 100f else 0f)
                                             .onGloballyPositioned { c ->
                                                 val b = c.boundsInRoot()
-                                                if (cardBounds[card.id] != b) cardBounds[card.id] =
+                                                if (cardBounds[topWaste.id] != b) cardBounds[topWaste.id] =
                                                     b
                                             }
                                             .then(
-                                                if (isCardHinted) Modifier.border(
+                                                if (isWasteHinted) Modifier.border(
                                                     2.5.dp,
                                                     Color(0xFFF1C40F),
                                                     RoundedCornerShape(12.dp)
@@ -1260,325 +650,983 @@ fun GameScreen(
                                             )
                                     )
                                 }
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = dims.cardW, height = dims.cardH)
+                                        .border(
+                                            width = 1.dp,
+                                            color = Color.White.copy(alpha = 0.1f),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = LocaleHelper.emptySlot(isPersian),
+                                        color = Color.White.copy(alpha = 0.2f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+
+                            // Stock card slot
+                            val isStockHinted = hintedCardId == "stock_pile"
+                            if (stockPile.isNotEmpty()) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = dims.cardW, height = dims.cardH)
+                                        .clickable(enabled = !isLevelWon && isDealingFinished && movesRemaining > 0 && !showOutofMovesDialog && !showThemeIntro && ((!isTutorialMode || tutorialHint == null || tutorialHint.action == TutorialAction.TAP_STOCK))) { onDrawFromStock() }
+                                        .onGloballyPositioned { c ->
+                                            val b = c.boundsInRoot()
+                                            if (cardBounds["stock_pile"] != b) cardBounds["stock_pile"] =
+                                                b
+                                        },
+                                    contentAlignment = Alignment.TopStart
+                                ) {
+                                    // Layer 2 (Bottom layer for thick deck appearance if 3 or more cards)
+                                    if (stockPile.size >= 3) {
+                                        Box(
+                                            modifier = Modifier
+                                                .offset(x = 3.dp * dims.s, y = 3.dp * dims.s)
+                                                //.size(width = dims.cardW, height = dims.cardH)
+                                                .shadow(
+                                                    elevation = 3.dp,
+                                                    shape = RoundedCornerShape(8.dp)
+                                                )
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(CardBackBg.copy(alpha = 0.75f))
+                                                .border(
+                                                    1.dp,
+                                                    Color.White.copy(alpha = 0.5f),
+                                                    RoundedCornerShape(8.dp)
+                                                )
+                                        )
+                                    }
+                                    // Layer 1 (Middle layer if 2 or more cards)
+                                    if (stockPile.size >= 2) {
+                                        Box(
+                                            modifier = Modifier
+                                                .offset(x = 1.5.dp * dims.s, y = 1.5.dp * dims.s)
+                                                //.size(width = dims.cardW, height = dims.cardH)
+                                                .shadow(
+                                                    elevation = 2.dp,
+                                                    shape = RoundedCornerShape(8.dp)
+                                                )
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(CardBackBg)
+                                                .border(
+                                                    1.2.dp,
+                                                    Color.White.copy(alpha = 0.7f),
+                                                    RoundedCornerShape(8.dp)
+                                                )
+                                        )
+                                    }
+                                    // Top Layer (WordCard)
+                                    Box(
+                                        modifier = Modifier
+                                            .size(width = dims.cardW, height = dims.cardH)
+                                            .then(
+                                                if (isStockHinted) Modifier.border(
+                                                    2.5.dp,
+                                                    Color(0xFFF1C40F),
+                                                    RoundedCornerShape(8.dp)
+                                                )
+                                                else Modifier
+                                            )
+                                    ) {
+                                        WordCard(
+                                            card = SolitaireCard(
+                                                id = "stock_back",
+                                                text = "",
+                                                categoryId = "",
+                                                isCategory = false,
+                                                isFaceUp = false
+                                            ),
+                                            isSelected = false,
+                                            isShaking = false,
+                                            isHinted = isStockHinted,
+                                            isDragged = false,
+                                            dragOffsetProvider = { Offset.Zero },
+                                            isInteractionEnabled = false,
+                                            onTap = {},
+                                            onDragStart = {},
+                                            onDrag = {},
+                                            onDragEnd = {},
+                                            onDragCancel = {}
+                                        )
+                                    }
+                                    // Remaining count (plain number, no circle)
+
+                                    OutlinedText(
+                                        text = LocaleHelper.formatNumber(
+                                            remainingInDeck,
+                                            isPersian
+                                        ),
+                                        textColor = Color.White,
+                                        outlineColor = MenuBtnOutline,
+                                        outlineWidth = 8f,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Black,
+                                        modifier = Modifier
+                                            .align(Alignment.BottomEnd)
+                                            .padding(end = 6.dp, bottom = 4.dp)
+                                    )
+                                }
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = dims.cardW, height = dims.cardH)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(StockRecycleBg)
+                                        .border(
+                                            width = if (isStockHinted) 2.5.dp else 1.5.dp,
+                                            color = if (isStockHinted) Color(0xFFF1C40F) else StockRecycleBorder,
+                                            shape = RoundedCornerShape(8.dp)
+                                        )
+                                        .clickable(enabled = !isLevelWon && isDealingFinished && movesRemaining > 0 && !showOutofMovesDialog && !showThemeIntro && (!isTutorialMode || tutorialHint?.action == TutorialAction.TAP_STOCK)) { onDrawFromStock() }
+                                        .onGloballyPositioned { c ->
+                                            val b = c.boundsInRoot()
+                                            if (cardBounds["stock_pile"] != b) cardBounds["stock_pile"] =
+                                                b
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(
+                                            text = if (isPersian) "♻️\nبر زدن" else "♻️\nYenile",
+                                            color = StockRecycleText,
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.Black,
+                                            fontFamily = nunitoFont,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        Text(
+                                            text = LocaleHelper.formatNumber(
+                                                remainingInDeck,
+                                                isPersian
+                                            ),
+                                            color = StockRecycleText,
+                                            fontSize = 16.sp,
+                                            fontWeight = FontWeight.Black,
+                                            fontFamily = nunitoFont
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(12.dp * dims.s))
+
+                    // 2. MAIN SOLITAIRE TABLE BOARD
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .zIndex(if (!isWasteDragging && draggedCards.isNotEmpty()) 5f else 1f),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        for (colIdx in 0..3) {
+                            val colList = tableauPiles[colIdx]
+                            val isColDragging =
+                                draggedCards.isNotEmpty() && colList.any { c -> draggedCards.any { it.id == c.id } }
+                            val isColHinted = hintedTargetId == "col_$colIdx"
+
+                            Column(
+                                modifier = Modifier
+                                    .width(dims.cardW)
+                                    .fillMaxHeight()
+                                    .zIndex(if (isColDragging) 10f else 1f)
+                                    .then(
+                                        if (isColHinted) Modifier.border(
+                                            2.dp,
+                                            Color(0xFFF1C40F).copy(alpha = 0.5f),
+                                            RoundedCornerShape(12.dp)
+                                        )
+                                        else Modifier
+                                    ),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Top
+                            ) {
+                                // Category Drop Zone Slot
+                                val slot = foundationSlots[colIdx]
+                                val totalWordsForSlot = if (slot.activeCategory != null) {
+                                    levelData.targetWords.count { it.categoryId == slot.activeCategory.id }
+                                } else 0
+
+                                val isSlotHinted = hintedTargetId == "slot_${slot.id}"
+
+                                CategoryDropZone(
+                                    slot = slot,
+                                    totalWords = totalWordsForSlot,
+                                    isHighlighted = isSlotHinted,
+                                    onTap = {
+                                        if (!isDealingFinished) return@CategoryDropZone
+                                        selectedCardId?.let { cardId ->
+                                            val cardFromWaste =
+                                                wastePile.lastOrNull()?.takeIf { it.id == cardId }
+
+                                            var cardFromTableau: SolitaireCard? = null
+                                            var sourceColIdx = -1
+                                            var sourceRowIdx = -1
+
+                                            for (cI in 0..3) {
+                                                val cList = tableauPiles[cI]
+                                                val idx =
+                                                    cList.indexOfFirst { it.id == cardId && it.isFaceUp }
+                                                if (idx != -1) {
+                                                    cardFromTableau = cList[idx]
+                                                    sourceColIdx = cI
+                                                    sourceRowIdx = idx
+                                                    break
+                                                }
+                                            }
+
+                                            val targetCard = cardFromTableau
+                                            if (cardFromWaste != null) {
+                                                guardedCardDropped(listOf(cardFromWaste), slot)
+                                            } else if (targetCard != null && sourceColIdx != -1) {
+                                                val sourceList = tableauPiles[sourceColIdx]
+                                                val targetCatId = targetCard.categoryId
+                                                var startIdx = sourceRowIdx
+                                                while (startIdx > 0) {
+                                                    val prevCard = sourceList[startIdx - 1]
+                                                    if (!prevCard.isFaceUp) break
+                                                    val prevCatId = prevCard.categoryId
+                                                    val matches = prevCatId == targetCatId ||
+                                                            prevCatId == "joker_wildcard" ||
+                                                            targetCatId == "joker_wildcard"
+                                                    if (matches) {
+                                                        startIdx--
+                                                    } else {
+                                                        break
+                                                    }
+                                                }
+                                                val group =
+                                                    sourceList.subList(startIdx, sourceList.size)
+                                                guardedCardDropped(group, slot)
+                                            }
+                                        }
+                                    },
+                                    onBoundsPositioned = { s, rect ->
+                                        dropZoneBounds[s.id.toString()] = rect
+                                    }
+                                )
+
+                                Spacer(modifier = Modifier.height(16.dp * dims.s))
+
+                                // Cascading Tableau Stack
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f)
+                                        .onGloballyPositioned { coordinates ->
+                                            val boxBounds = coordinates.boundsInRoot()
+                                            val existing = tableauBounds[colIdx]
+                                            tableauBounds[colIdx] = if (existing != null) {
+                                                Rect(
+                                                    left = boxBounds.left,
+                                                    top = boxBounds.top,
+                                                    right = boxBounds.right,
+                                                    bottom = maxOf(
+                                                        boxBounds.bottom,
+                                                        existing.bottom
+                                                    )
+                                                )
+                                            } else {
+                                                boxBounds
+                                            }
+                                        },
+                                    contentAlignment = Alignment.TopCenter
+                                ) {
+                                    if (colList.isEmpty()) {
+                                        // Empty Column Card Slot Placeholder
+                                        Box(
+                                            modifier = Modifier
+                                                .size(width = 80.dp, height = 108.dp)
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .background(Color.Black.copy(alpha = 0.2f))
+                                                .border(
+                                                    width = 1.5.dp,
+                                                    brush = Brush.linearGradient(
+                                                        listOf(
+                                                            Color.White.copy(alpha = 0.35f),
+                                                            Color.White.copy(alpha = 0.15f)
+                                                        )
+                                                    ),
+                                                    shape = RoundedCornerShape(10.dp)
+                                                )
+                                                .clickable(enabled = isDealingFinished) {
+                                                    selectedCardId?.let { cardId ->
+                                                        val cardFromWaste = wastePile.lastOrNull()
+                                                            ?.takeIf { it.id == cardId }
+                                                        var cardFromTableau: SolitaireCard? = null
+                                                        var sourceColIdx = -1
+                                                        var sourceRowIdx = -1
+
+                                                        for (cI in 0..3) {
+                                                            val cList = tableauPiles[cI]
+                                                            val idx =
+                                                                cList.indexOfFirst { it.id == cardId && it.isFaceUp }
+                                                            if (idx != -1) {
+                                                                cardFromTableau = cList[idx]
+                                                                sourceColIdx = cI
+                                                                sourceRowIdx = idx
+                                                                break
+                                                            }
+                                                        }
+
+                                                        val targetCard = cardFromTableau
+                                                        if (cardFromWaste != null) {
+                                                            guardedCardStacked(
+                                                                listOf(cardFromWaste),
+                                                                colIdx
+                                                            )
+                                                        } else if (targetCard != null && sourceColIdx != -1) {
+                                                            val sourceList =
+                                                                tableauPiles[sourceColIdx]
+                                                            val targetCatId = targetCard.categoryId
+                                                            var startIdx = sourceRowIdx
+                                                            while (startIdx > 0) {
+                                                                val prevCard =
+                                                                    sourceList[startIdx - 1]
+                                                                if (!prevCard.isFaceUp) break
+                                                                val prevCatId = prevCard.categoryId
+                                                                val matches =
+                                                                    prevCatId == targetCatId ||
+                                                                            prevCatId == "joker_wildcard" ||
+                                                                            targetCatId == "joker_wildcard"
+                                                                if (matches) {
+                                                                    startIdx--
+                                                                } else {
+                                                                    break
+                                                                }
+                                                            }
+                                                            val group = sourceList.subList(
+                                                                startIdx,
+                                                                sourceList.size
+                                                            )
+                                                            guardedCardStacked(group, colIdx)
+                                                        }
+                                                    }
+                                                }
+                                        )
+                                    }
+
+                                    colList.forEachIndexed { rowIdx, card ->
+                                        key(card.id) {
+                                            val dealIndex = rowIdx * 4 + colIdx
+                                            val totalTableauCards = remember(tableauPiles) {
+                                                tableauPiles.mapIndexed { cIdx, list -> list.indices.map { rIdx -> rIdx * 4 + cIdx } }
+                                                    .flatten().maxOrNull() ?: 1
+                                            }
+                                            val cardStart =
+                                                if (totalTableauCards > 0) (dealIndex.toFloat() / (totalTableauCards + 2.5f)) * 0.56f else 0f
+                                            val cardDuration = 0.44f
+                                            val cardProgress =
+                                                if (isDealingFinished) 1f else ((dealAnimProgress.value - cardStart) / cardDuration).coerceIn(
+                                                    0f,
+                                                    1f
+                                                )
+                                            val eased = FastOutSlowInEasing.transform(cardProgress)
+
+                                            val currentAlpha =
+                                                if (isDealingFinished) 1f else if (cardProgress <= 0f) 0f else minOf(
+                                                    1f,
+                                                    cardProgress * 3.5f
+                                                )
+                                            val dirMultiplier = if (isRtl) -1f else 1f
+                                            val startOffsetX =
+                                                dirMultiplier * ((3 - colIdx) * 88f + 16f)
+                                            val startOffsetY = -(210f + rowIdx * 25f)
+                                            val arcLiftY =
+                                                if (isDealingFinished) 0.dp else (kotlin.math.sin(
+                                                    cardProgress * Math.PI
+                                                ).toFloat() * -24f).dp
+                                            val currentDealX =
+                                                if (isDealingFinished) 0.dp else (startOffsetX * (1f - eased)).dp
+                                            val currentDealY =
+                                                if (isDealingFinished) (rowIdx * 25).dp else (((rowIdx * 25f) + startOffsetY * (1f - eased)).dp + arcLiftY)
+                                            val startRotation =
+                                                dirMultiplier * (if (colIdx < 2) (-14f + colIdx * 4f) else (6f + (colIdx - 2) * 5f))
+                                            val currentRotation =
+                                                if (isDealingFinished) 0f else (startRotation * (1f - eased))
+                                            val currentScale =
+                                                if (isDealingFinished) 1f else (0.80f + (0.20f * eased))
+
+                                            val isDragged = draggedCards.any { it.id == card.id }
+                                            val dragGroupIdx =
+                                                if (isDragged) draggedCards.indexOfFirst { it.id == card.id } else -1
+                                            val compressionYOffset =
+                                                if (dragGroupIdx > 0) (-(dragGroupIdx * 18f * compressionFraction)).dp else 0.dp
+                                            val isCardHinted = hintedCardId == card.id
+
+                                            WordCard(
+                                                card = card,
+                                                isSelected = selectedCardId == card.id || isDragged,
+                                                isShaking = shakingCardId == card.id,
+                                                isShattering = shatteringJokerId == card.id,
+                                                isHinted = isCardHinted,
+                                                isDragged = isDragged,
+                                                dragZIndex = if (dragGroupIdx >= 0) dragGroupIdx.toFloat() else 0f,
+                                                dragOffsetProvider = { dragOffset },
+                                                isInteractionEnabled = !isLevelWon && isDealingFinished && ((!isTutorialMode || tutorialHint == null || tutorialHint.cardId == card.id)) && movesRemaining > 0 && !showOutofMovesDialog && !isAnimatingReturn && (draggedCards.isEmpty() || isDragged) && !showThemeIntro,
+                                                onTap = {},
+                                                onDragStart = {
+                                                    val targetCatId = card.categoryId
+                                                    var startIdx = rowIdx
+                                                    while (startIdx > 0) {
+                                                        val prevCard = colList[startIdx - 1]
+                                                        if (!prevCard.isFaceUp) break
+                                                        val prevCatId = prevCard.categoryId
+                                                        if (targetCatId != "joker_wildcard" && prevCatId == "joker_wildcard") {
+                                                            break
+                                                        }
+                                                        val matches = prevCatId == targetCatId ||
+                                                                prevCatId == "joker_wildcard" ||
+                                                                targetCatId == "joker_wildcard"
+                                                        if (matches) {
+                                                            startIdx--
+                                                        } else {
+                                                            break
+                                                        }
+                                                    }
+                                                    val group =
+                                                        colList.subList(startIdx, colList.size)
+                                                    draggedCards = group
+                                                    dragOffset = Offset.Zero
+                                                },
+                                                onDrag = { dragAmount ->
+                                                    dragOffset = Offset(
+                                                        dragOffset.x + dragAmount.x,
+                                                        dragOffset.y + dragAmount.y
+                                                    )
+                                                },
+                                                onDragEnd = { dropCenter ->
+                                                    val finalGroup = draggedCards
+                                                    if (finalGroup.isNotEmpty()) {
+                                                        val touchIndexInGroup =
+                                                            finalGroup.indexOfFirst { it.id == card.id }
+                                                                .coerceAtLeast(0)
+                                                        val normalStepPx =
+                                                            with(density) { 25.dp.toPx() }
+                                                        val compressedStepPx =
+                                                            with(density) { (25.dp - (18.dp * compressionFraction)).toPx() }
+                                                        val topCardCenter = Offset(
+                                                            dropCenter.x,
+                                                            dropCenter.y - (touchIndexInGroup * normalStepPx)
+                                                        )
+                                                        val bottomCardCenter = Offset(
+                                                            dropCenter.x,
+                                                            topCardCenter.y + ((finalGroup.size - 1) * compressedStepPx)
+                                                        )
+                                                        val midCardCenter = Offset(
+                                                            dropCenter.x,
+                                                            (topCardCenter.y + bottomCardCenter.y) / 2f
+                                                        )
+                                                        val testPoints = if (finalGroup.size > 1) {
+                                                            listOf(
+                                                                dropCenter,
+                                                                topCardCenter,
+                                                                bottomCardCenter,
+                                                                midCardCenter
+                                                            )
+                                                        } else {
+                                                            listOf(dropCenter)
+                                                        }
+                                                        val matchedSlot = findBestFoundationSlot(
+                                                            foundationSlots,
+                                                            dropZoneBounds,
+                                                            testPoints
+                                                        )
+                                                        if (matchedSlot != null) {
+                                                            val success =
+                                                                guardedCardDropped(
+                                                                    finalGroup,
+                                                                    matchedSlot
+                                                                )
+                                                            if (success) {
+                                                                draggedCards = emptyList()
+                                                                if (isHapticEnabled) {
+                                                                    GameSettingsManager.vibrateCardSnap(
+                                                                        context
+                                                                    )
+                                                                }
+                                                                if (isSoundEnabled) {
+                                                                    GameSettingsManager.playCardSnapSound(
+                                                                        context
+                                                                    )
+                                                                }
+                                                            } else {
+                                                                coroutineScope.launch {
+                                                                    isAnimatingReturn = true
+                                                                    val anim = Animatable(
+                                                                        dragOffset,
+                                                                        Offset.VectorConverter
+                                                                    )
+                                                                    anim.animateTo(
+                                                                        Offset.Zero,
+                                                                        spring(stiffness = Spring.StiffnessMedium)
+                                                                    ) {
+                                                                        dragOffset = this.value
+                                                                    }
+                                                                    draggedCards = emptyList()
+                                                                    onCardSelected(null)
+                                                                    isAnimatingReturn = false
+                                                                }
+                                                            }
+                                                        } else {
+                                                            val matchedColIdx =
+                                                                findBestTableauColumn(
+                                                                    tableauBounds,
+                                                                    testPoints
+                                                                )
+                                                            if (matchedColIdx != -1) {
+                                                                val success =
+                                                                    guardedCardStacked(
+                                                                        finalGroup,
+                                                                        matchedColIdx
+                                                                    )
+                                                                if (success) {
+                                                                    draggedCards = emptyList()
+                                                                    if (isHapticEnabled) {
+                                                                        GameSettingsManager.vibrateCardSnap(
+                                                                            context
+                                                                        )
+                                                                    }
+                                                                    if (isSoundEnabled) {
+                                                                        GameSettingsManager.playCardSnapSound(
+                                                                            context
+                                                                        )
+                                                                    }
+                                                                } else {
+                                                                    coroutineScope.launch {
+                                                                        isAnimatingReturn = true
+                                                                        val anim = Animatable(
+                                                                            dragOffset,
+                                                                            Offset.VectorConverter
+                                                                        )
+                                                                        anim.animateTo(
+                                                                            Offset.Zero,
+                                                                            spring(stiffness = Spring.StiffnessMedium)
+                                                                        ) {
+                                                                            dragOffset = this.value
+                                                                        }
+                                                                        draggedCards = emptyList()
+                                                                        onCardSelected(null)
+                                                                        isAnimatingReturn = false
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                coroutineScope.launch {
+                                                                    isAnimatingReturn = true
+                                                                    val anim = Animatable(
+                                                                        dragOffset,
+                                                                        Offset.VectorConverter
+                                                                    )
+                                                                    anim.animateTo(
+                                                                        Offset.Zero,
+                                                                        spring(stiffness = Spring.StiffnessMedium)
+                                                                    ) {
+                                                                        dragOffset = this.value
+                                                                    }
+                                                                    draggedCards = emptyList()
+                                                                    onCardSelected(null)
+                                                                    isAnimatingReturn = false
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                onDragCancel = {
+                                                    coroutineScope.launch {
+                                                        isAnimatingReturn = true
+                                                        val anim =
+                                                            Animatable(
+                                                                dragOffset,
+                                                                Offset.VectorConverter
+                                                            )
+                                                        anim.animateTo(
+                                                            Offset.Zero,
+                                                            spring(stiffness = Spring.StiffnessMedium)
+                                                        ) {
+                                                            dragOffset = this.value
+                                                        }
+                                                        draggedCards = emptyList()
+                                                        isAnimatingReturn = false
+                                                    }
+                                                },
+                                                modifier = Modifier
+                                                    .offset(
+                                                        x = currentDealX,
+                                                        y = currentDealY + compressionYOffset
+                                                    )
+                                                    .graphicsLayer {
+                                                        rotationZ = currentRotation
+                                                        scaleX = currentScale
+                                                        scaleY = currentScale
+                                                        alpha = currentAlpha
+                                                    }
+                                                    .onGloballyPositioned { coordinates ->
+                                                        if (isDealingFinished && rowIdx == colList.size - 1 && draggedCards.isEmpty()) {
+                                                            val cardBounds =
+                                                                coordinates.boundsInRoot()
+                                                            val boxBounds = tableauBounds[colIdx]
+                                                            tableauBounds[colIdx] =
+                                                                if (boxBounds != null) {
+                                                                    Rect(
+                                                                        left = boxBounds.left,
+                                                                        top = boxBounds.top,
+                                                                        right = boxBounds.right,
+                                                                        bottom = maxOf(
+                                                                            boxBounds.bottom,
+                                                                            cardBounds.bottom + 50f
+                                                                        )
+                                                                    )
+                                                                } else {
+                                                                    cardBounds
+                                                                }
+                                                        }
+                                                    }
+                                                    .onGloballyPositioned { c ->
+                                                        val b = c.boundsInRoot()
+                                                        if (cardBounds[card.id] != b) cardBounds[card.id] =
+                                                            b
+                                                    }
+                                                    .then(
+                                                        if (isCardHinted) Modifier.border(
+                                                            2.5.dp,
+                                                            Color(0xFFF1C40F),
+                                                            RoundedCornerShape(12.dp)
+                                                        )
+                                                        else Modifier
+                                                    )
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 3. BOTTOM UTILITY TOOLS
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(
+                                28.dp * dims.s,
+                                Alignment.CenterHorizontally
+                            ),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            // 1. HINT BUTTON (Electric Cyan)
+
+                            Booster3DButton(
+                                type = BoosterType.HINT,
+                                size = 80.dp * s,
+                                isUnlocked = isHintUnlocked,
+                                lockText = if (isPersian) "🔒 مرحله ۸" else "🔒 8. Lvl",
+                                hasFree = hasFreeHint,
+                                freeCount = freeHintCount,
+                                coinCost = 50,
+                                isPersian = isPersian,
+                                enabled = !isLevelWon && isDealingFinished,
+                                fontFamily = nunitoFont,
+                                onClick = {
+                                    if (!isHintUnlocked) {
+                                        onShowMessage(
+                                            if (isPersian) "قابلیت راهنما در مرحله ۸ (سخت) باز می‌شود! 🔒" else "İpucu özelliği 8. seviyede açılır! 🔒",
+                                            MessageType.WARNING
+                                        )
+                                    } else {
+                                        onShowHint()
+                                    }
+                                },
+                                icon = {
+                                    HintIcon(size = 48.dp * s)
+                                }
+                            )
+
+                            // 2. UNDO BUTTON (Cosmic Royal Violet)
+                            Booster3DButton(
+                                type = BoosterType.UNDO,
+                                size = 80.dp * s,
+                                isUnlocked = isUndoUnlocked,
+                                lockText = if (isPersian) "🔒 مرحله ۴" else "🔒 4. Lvl",
+                                hasFree = hasFreeUndo,
+                                freeCount = freeUndoCount,
+                                coinCost = 50,
+                                isPersian = isPersian,
+                                enabled = !isLevelWon && isDealingFinished,
+                                fontFamily = nunitoFont,
+                                onClick = {
+                                    if (!isUndoUnlocked) {
+                                        onShowMessage(
+                                            if (isPersian) "قابلیت بازگشت در مرحله ۴ باز می‌شود! 🔒" else "Geri Al özelliği 4. seviyede açılır! 🔒",
+                                            MessageType.WARNING
+                                        )
+                                    } else {
+                                        onUndoLastMove()
+                                    }
+                                },
+                                icon = {
+                                    UndoIcon(size = 48.dp * s)
+                                }
+                            )
+
+                            // 3. JOKER BUTTON (24K Gold & Amber)
+                            Booster3DButton(
+                                type = BoosterType.JOKER,
+                                size = 80.dp * s,
+                                isUnlocked = isJokerUnlocked,
+                                lockText = if (isPersian) "🔒 مرحله ۱۰" else "🔒 10. Lvl",
+                                hasFree = hasFreeJoker,
+                                freeCount = freeJokerCount,
+                                coinCost = 200,
+                                isPersian = isPersian,
+                                enabled = !isLevelWon && isDealingFinished,
+                                fontFamily = nunitoFont,
+                                onClick = {
+                                    if (!isJokerUnlocked) {
+                                        onShowMessage(
+                                            if (isPersian) "کارت جوکر در مرحله ۱۰ (خیلی سخت) باز می‌شود! 🔒" else "Joker kartı 10. seviyede açılır! 🔒",
+                                            MessageType.WARNING
+                                        )
+                                    } else {
+                                        onUseJoker()
+                                    }
+                                },
+                                icon = {
+                                    JokerIcon(size = 48.dp * s)
+                                }
+                            )
+                        }
+                    }
                 }
-            }
-
-            // 3. BOTTOM UTILITY TOOLS
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        28.dp * dims.s,
-                        Alignment.CenterHorizontally
-                    ),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // 1. HINT BUTTON (Electric Cyan)
-
-                    Booster3DButton(
-                        type = BoosterType.HINT,
-                        size = 80.dp * s,
-                        isUnlocked = isHintUnlocked,
-                        lockText = if (isPersian) "🔒 مرحله ۸" else "🔒 8. Lvl",
-                        hasFree = hasFreeHint,
-                        freeCount = freeHintCount,
-                        coinCost = 50,
-                        isPersian = isPersian,
-                        enabled = !isLevelWon && isDealingFinished,
-                        fontFamily = nunitoFont,
-                        onClick = {
-                            if (!isHintUnlocked) {
-                                onShowMessage(
-                                    if (isPersian) "قابلیت راهنما در مرحله ۸ (سخت) باز می‌شود! 🔒" else "İpucu özelliği 8. seviyede açılır! 🔒",
-                                    MessageType.WARNING
-                                )
-                            } else {
-                                onShowHint()
-                            }
-                        },
-                        icon = {
-                            HintIcon(size = 48.dp * s)
-                        }
-                    )
-
-                    // 2. UNDO BUTTON (Cosmic Royal Violet)
-                    Booster3DButton(
-                        type = BoosterType.UNDO,
-                        size = 80.dp * s,
-                        isUnlocked = isUndoUnlocked,
-                        lockText = if (isPersian) "🔒 مرحله ۴" else "🔒 4. Lvl",
-                        hasFree = hasFreeUndo,
-                        freeCount = freeUndoCount,
-                        coinCost = 50,
-                        isPersian = isPersian,
-                        enabled = !isLevelWon && isDealingFinished,
-                        fontFamily = nunitoFont,
-                        onClick = {
-                            if (!isUndoUnlocked) {
-                                onShowMessage(
-                                    if (isPersian) "قابلیت بازگشت در مرحله ۴ باز می‌شود! 🔒" else "Geri Al özelliği 4. seviyede açılır! 🔒",
-                                    MessageType.WARNING
-                                )
-                            } else {
-                                onUndoLastMove()
-                            }
-                        },
-                        icon = {
-                            UndoIcon(size = 48.dp * s)
-                        }
-                    )
-
-                    // 3. JOKER BUTTON (24K Gold & Amber)
-                    Booster3DButton(
-                        type = BoosterType.JOKER,
-                        size = 80.dp * s,
-                        isUnlocked = isJokerUnlocked,
-                        lockText = if (isPersian) "🔒 مرحله ۱۰" else "🔒 10. Lvl",
-                        hasFree = hasFreeJoker,
-                        freeCount = freeJokerCount,
-                        coinCost = 200,
-                        isPersian = isPersian,
-                        enabled = !isLevelWon && isDealingFinished,
-                        fontFamily = nunitoFont,
-                        onClick = {
-                            if (!isJokerUnlocked) {
-                                onShowMessage(
-                                    if (isPersian) "کارت جوکر در مرحله ۱۰ (خیلی سخت) باز می‌شود! 🔒" else "Joker kartı 10. seviyede açılır! 🔒",
-                                    MessageType.WARNING
-                                )
-                            } else {
-                                onUseJoker()
-                            }
-                        },
-                        icon = {
-                            JokerIcon(size = 48.dp * s)
-                        }
-                    )
-                }
-            }
-        }
 // 4. OUT OF MOVES
-        if (showOutofMovesDialog) {
-            val extraMoves = GameViewModel.EXTRA_MOVES_FOR_COINS
-            val cost = GameViewModel.EXTRA_MOVES_COIN_COST
+                if (showOutofMovesDialog) {
+                    val extraMoves = GameViewModel.EXTRA_MOVES_FOR_COINS
+                    val cost = GameViewModel.EXTRA_MOVES_COIN_COST
 
-            PopupFrame(
-                title = LocaleHelper.outOfMovesTitle(isPersian),
-                titleSize = 25.sp
-            ) {
-                Text(
-                    text = LocaleHelper.outOfMovesPrompt(isPersian),
-                    color = DarkMain,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = nunitoFont,
-                    textAlign = TextAlign.Center,
-                    lineHeight = 24.sp
-                )
+                    PopupFrame(
+                        title = LocaleHelper.outOfMovesTitle(isPersian),
+                        titleSize = 25.sp
+                    ) {
+                        Text(
+                            text = LocaleHelper.outOfMovesPrompt(isPersian),
+                            color = DarkMain,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = nunitoFont,
+                            textAlign = TextAlign.Center,
+                            lineHeight = 24.sp
+                        )
 
-                Spacer(modifier = Modifier.height(20.dp))
-                MenuWideButton(
-                  text =   if (isPersian)
-                      "${LocaleHelper.formatNumber(cost, true)} سکه"
-                  else "$cost Altın (+$extraMoves Hamle)",
-                    isPersian = isPersian,
-                    onClick = onBuyExtraMoves,
-                    icon = {MenuIcon(R.drawable.coin,"coin")}
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                MenuWideButton(
-                    text = if (isPersian)
-                        "ویدیو"
-                    else "Video İzle",
-                    isPersian = isPersian,
-                    onClick = onWatchAdForMoves,
-                    icon = {MenuIcon(R.drawable.tv,"tv")}
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                MenuWideButton(
-                    text = LocaleHelper.giveUp(isPersian),
-                    isPersian = isPersian,
-                    onClick = onAcceptDefeat,
-                    back = MenuRedBack,
-                    face = MenuRedBrush,
-                    outline = MenuRedBack,
-                    icon = { MenuIcon(R.drawable.exit, "Main Menu") }
-                )
-            }
-        }
+                        Spacer(modifier = Modifier.height(20.dp))
+                        MenuWideButton(
+                            text = if (isPersian)
+                                "${LocaleHelper.formatNumber(cost, true)} سکه"
+                            else "$cost Altın (+$extraMoves Hamle)",
+                            isPersian = isPersian,
+                            onClick = onBuyExtraMoves,
+                            icon = { MenuIcon(R.drawable.coin, "coin") }
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        MenuWideButton(
+                            text = if (isPersian)
+                                "ویدیو"
+                            else "Video İzle",
+                            isPersian = isPersian,
+                            onClick = onWatchAdForMoves,
+                            icon = { MenuIcon(R.drawable.tv, "tv") }
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        MenuWideButton(
+                            text = LocaleHelper.giveUp(isPersian),
+                            isPersian = isPersian,
+                            onClick = onAcceptDefeat,
+                            back = MenuRedBack,
+                            face = MenuRedBrush,
+                            outline = MenuRedBack,
+                            icon = { MenuIcon(R.drawable.exit, "Main Menu") }
+                        )
+                    }
+                }
 
 // 5. EXIT CONFIRMATION
-        if (showExitConfirmDialog) {
-            PopupFrame(
-                title = LocaleHelper.exitDialogTitle(isPersian),
-                onDismiss = { showExitConfirmDialog = false },
-                titleSize = 30.sp
-            ) {
-                Text(
-                    text = LocaleHelper.exitDialogPrompt(isPersian),
-                    color = DarkMain,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = nunitoFont,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = LocaleHelper.exitDialogDesc(isPersian),
-                    color = DarkMain,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = nunitoFont,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(16.dp))
+                if (showExitConfirmDialog) {
+                    PopupFrame(
+                        title = LocaleHelper.exitDialogTitle(isPersian),
+                        onDismiss = { showExitConfirmDialog = false },
+                        titleSize = 30.sp
+                    ) {
+                        Text(
+                            text = LocaleHelper.exitDialogPrompt(isPersian),
+                            color = DarkMain,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = nunitoFont,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = LocaleHelper.exitDialogDesc(isPersian),
+                            color = DarkMain,
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontFamily = nunitoFont,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                MenuWideButton(
-                    text = LocaleHelper.exitStayBtn(isPersian),
-                    isPersian = isPersian,
-                    onClick = {
-                        showExitConfirmDialog = false
-                        GameSettingsManager.playButtonClickSound(context)
-                    },
-                    icon = { MenuIcon(R.drawable.play, "Stay") }
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                MenuWideButton(
-                    text = LocaleHelper.exitLeaveBtn(isPersian),
-                    isPersian = isPersian,
-                    onClick = {
-                        showExitConfirmDialog = false
-                        onBackToMenu()
-                    },
-                    face = MenuRedBrush,
-                    back = MenuRedBack,
-                    outline = MenuRedBack,
-                    icon = { MenuIcon(R.drawable.exit, "Exit to Menu") }
-                )
-            }
-        }
+                        MenuWideButton(
+                            text = LocaleHelper.exitStayBtn(isPersian),
+                            isPersian = isPersian,
+                            onClick = {
+                                showExitConfirmDialog = false
+                                GameSettingsManager.playButtonClickSound(context)
+                            },
+                            icon = { MenuIcon(R.drawable.play, "Stay") }
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        MenuWideButton(
+                            text = LocaleHelper.exitLeaveBtn(isPersian),
+                            isPersian = isPersian,
+                            onClick = {
+                                showExitConfirmDialog = false
+                                onBackToMenu()
+                            },
+                            face = MenuRedBrush,
+                            back = MenuRedBack,
+                            outline = MenuRedBack,
+                            icon = { MenuIcon(R.drawable.exit, "Exit to Menu") }
+                        )
+                    }
+                }
 
 // 6. SETTINGS + THEME
-        if (showHamburgerMenu) {
-            SettingsDialog(
-                isPersian = isPersian,
-                soundEnabled = isSoundEnabled,
-                hapticEnabled = isHapticEnabled,
-                onSoundChange = {
-                    isSoundEnabled = it
-                    GameSettingsManager.setSoundEnabled(context, it)
-                },
-                onHapticChange = {
-                    isHapticEnabled = it
-                    GameSettingsManager.setHapticEnabled(context, it)
-                },
-                onDismiss = { showHamburgerMenu = false },
-                onOpenTheme = { showThemeDialog = true },
-                onOpenStore = {
-                    showHamburgerMenu = false
-                    onOpenStore()
-                },
-                onRestart = {
-                    showHamburgerMenu = false
-                    onRestartLevel()
-                },
-                onMainMenu = {
-                    showHamburgerMenu = false
-                    onBackToMenu()
+                if (showHamburgerMenu) {
+                    SettingsDialog(
+                        isPersian = isPersian,
+                        soundEnabled = isSoundEnabled,
+                        hapticEnabled = isHapticEnabled,
+                        onSoundChange = {
+                            isSoundEnabled = it
+                            GameSettingsManager.setSoundEnabled(context, it)
+                        },
+                        onHapticChange = {
+                            isHapticEnabled = it
+                            GameSettingsManager.setHapticEnabled(context, it)
+                        },
+                        onDismiss = { showHamburgerMenu = false },
+                        onOpenTheme = { showThemeDialog = true },
+                        onOpenStore = {
+                            showHamburgerMenu = false
+                            onOpenStore()
+                        },
+                        onRestart = {
+                            showHamburgerMenu = false
+                            onRestartLevel()
+                        },
+                        onMainMenu = {
+                            showHamburgerMenu = false
+                            onBackToMenu()
+                        }
+                    )
                 }
-            )
-        }
 
-        if (showThemeDialog) {
-            ThemeDialog(
-                isPersian = isPersian,
-                onDismiss = { showThemeDialog = false },
-                onThemeSelected = {
-                    showThemeDialog = false
-                    showHamburgerMenu = false
+                if (showThemeDialog) {
+                    ThemeDialog(
+                        isPersian = isPersian,
+                        onDismiss = { showThemeDialog = false },
+                        onThemeSelected = {
+                            showThemeDialog = false
+                            showHamburgerMenu = false
+                        }
+                    )
                 }
-            )
-        }
-        // THEME INTRO BOTTOM SHEET (no dark scrim, board stays visible)
-        AnimatedVisibility(
-            visible = showThemeIntro,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .zIndex(400f),
-            enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-            exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
-        ) {
-            ThemeIntroSheet(
-                rewardCoins = GameSettingsManager.THEME_REWARD_COINS,
-                onDismiss = { showThemeIntro = false },
-                onConfirm = {
-                    showThemeIntro = false
-                    onClaimThemeReward(GameSettingsManager.THEME_REWARD_COINS)
+                // THEME INTRO BOTTOM SHEET (no dark scrim, board stays visible)
+                AnimatedVisibility(
+                    visible = showThemeIntro,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .zIndex(400f),
+                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+                ) {
+                    ThemeIntroSheet(
+                        rewardCoins = GameSettingsManager.THEME_REWARD_COINS,
+                        onDismiss = { showThemeIntro = false },
+                        onConfirm = {
+                            showThemeIntro = false
+                            onClaimThemeReward(GameSettingsManager.THEME_REWARD_COINS)
+                        }
+                    )
                 }
-            )
-        }
 
-        // TUTORIAL SPOTLIGHT + FINGER
-        if (isTutorialMode && !showHamburgerMenu && !showExitConfirmDialog) {
-            val srcBounds = tutorialHint?.let {
-                if (it.action == TutorialAction.TAP_STOCK) cardBounds["stock_pile"]
-                else it.cardId?.let { id -> cardBounds[id] }
-            }
-            val dstBounds = tutorialHint?.let { h ->
-                when {
-                    h.slotId != null -> dropZoneBounds[h.slotId.toString()]
-                    h.columnIdx != null -> {
-                        val last = tableauPiles[h.columnIdx].lastOrNull()
-                        if (last != null) cardBounds[last.id]
-                        else tableauBounds[h.columnIdx]?.let { b ->
-                            val w = with(density) { dims.cardW.toPx() }
-                            val hgt = with(density) { dims.cardH.toPx() }
-                            Rect(b.center.x - w / 2, b.top, b.center.x + w / 2, b.top + hgt)
+                // TUTORIAL SPOTLIGHT + FINGER
+                if (isTutorialMode && !showHamburgerMenu && !showExitConfirmDialog) {
+                    val srcBounds = tutorialHint?.let {
+                        if (it.action == TutorialAction.TAP_STOCK) cardBounds["stock_pile"]
+                        else it.cardId?.let { id -> cardBounds[id] }
+                    }
+                    val dstBounds = tutorialHint?.let { h ->
+                        when {
+                            h.slotId != null -> dropZoneBounds[h.slotId.toString()]
+                            h.columnIdx != null -> {
+                                val last = tableauPiles[h.columnIdx].lastOrNull()
+                                if (last != null) cardBounds[last.id]
+                                else tableauBounds[h.columnIdx]?.let { b ->
+                                    val w = with(density) { dims.cardW.toPx() }
+                                    val hgt = with(density) { dims.cardH.toPx() }
+                                    Rect(b.center.x - w / 2, b.top, b.center.x + w / 2, b.top + hgt)
+                                }
+                            }
+
+                            else -> null
                         }
                     }
-                    else -> null
+                    TutorialSpotlightOverlay(
+                        hint = tutorialHint,
+                        sourceBounds = srcBounds,
+                        targetBounds = dstBounds,
+                        isDragging = draggedCards.isNotEmpty(),
+                        isPersian = isPersian,
+                        fontFamily = nunitoFont,
+                        onSkip = onDismissTutorial,
+                        modifier = Modifier.zIndex(300f)
+                    )
+                }
+
+
+                // 6. BOOSTER UNLOCK SPOTLIGHT MODAL
+                if (activeTutorial != null && !isTutorialMode && isDealingFinished) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .zIndex(500f)
+                    ) {
+                        com.turkce.kelimesolitaire.presentation.ui.components.BoosterUnlockDialog(
+                            tutorialType = activeTutorial,
+                            isPersian = isPersian,
+                            fontFamily = nunitoFont,
+                            giftCount = when (activeTutorial) {
+                                TutorialType.UNDO_UNLOCK -> freeUndoCount
+                                TutorialType.HINT_UNLOCK -> freeHintCount
+                                else -> freeJokerCount
+                            }.coerceAtLeast(1),
+                            onDismiss = onDismissTutorial
+                        )
+                    }
                 }
             }
-            TutorialSpotlightOverlay(
-                hint = tutorialHint,
-                sourceBounds = srcBounds,
-                targetBounds = dstBounds,
-                isDragging = draggedCards.isNotEmpty(),
-                isPersian = isPersian,
-                fontFamily = nunitoFont,
-                onSkip = onDismissTutorial,
-                modifier = Modifier.zIndex(300f)
-            )
         }
-
-
-        // 6. BOOSTER UNLOCK SPOTLIGHT MODAL
-        if (activeTutorial != null && !isTutorialMode && isDealingFinished) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .zIndex(500f)
-            ) {
-                com.turkce.kelimesolitaire.presentation.ui.components.BoosterUnlockDialog(
-                    tutorialType = activeTutorial,
-                    isPersian = isPersian,
-                    fontFamily = nunitoFont,
-                    giftCount = when (activeTutorial) {
-                        TutorialType.UNDO_UNLOCK -> freeUndoCount
-                        TutorialType.HINT_UNLOCK -> freeHintCount
-                        else -> freeJokerCount
-                    }.coerceAtLeast(1),
-                    onDismiss = onDismissTutorial
-                )
-            }
-        }
-    }}}
+    }
 }
+
 @Composable
 private fun MovesCounter(
     movesRemaining: Int,

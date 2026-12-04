@@ -88,6 +88,8 @@ fun CategoryDropZone(
     var comboTrigger by remember { mutableIntStateOf(0) }
     var lastCategoryId by remember { mutableStateOf(slot.activeCategory?.id) }
 
+    val fs = rememberFs()
+
 // 1) New matched word(s) -> pulse + sparkles (+ combo when 2 or more arrive at once)
     LaunchedEffect(matchedWords.size) {
         val added = matchedWords.size - lastCount
@@ -227,7 +229,7 @@ fun CategoryDropZone(
                 Text(
                     text = if (isPersian) "کارت دسته" else "Kat. Eşle",
                     color = CategorySlotContent,
-                    fontSize = if (isPersian) 10.sp else 9.sp,
+                    fontSize = if (isPersian) fs(10f) else fs(9f),
                     fontWeight = FontWeight.W800,
                     fontFamily = nunitoFont,
                     textAlign = TextAlign.Center
@@ -271,15 +273,13 @@ fun CategoryDropZone(
                             .background(CategoryActiveBannerBg),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
+                        FitText(
                             text = activeCategory.name,
                             color = CardFaceText,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.W800,
-                            fontFamily = nunitoFont,
+                            maxFont = fs(9f),
+                            minFont = fs(6f),
                             maxLines = 2,
-                            lineHeight = 10.sp,
-                            textAlign = TextAlign.Center
+                            fontFamily = nunitoFont,
                         )
                     }
 
@@ -294,7 +294,7 @@ fun CategoryDropZone(
                         Text(
                             text = "${LocaleHelper.formatNumber(matchedWords.size, isPersian)}/${LocaleHelper.formatNumber(totalWords, isPersian)}",
                             color = CardFaceText.copy(alpha = 0.75f),
-                            fontSize = 9.sp,
+                            fontSize = fs(9f),
                             fontWeight = FontWeight.W800,
                             fontFamily = nunitoFont,
                             modifier = Modifier.align(Alignment.TopEnd)
@@ -328,16 +328,13 @@ fun CategoryDropZone(
                                     length >= 10 -> (-0.5).sp
                                     else -> 0.sp
                                 }
-                                Text(
+                                FitText(
                                     text = lastWord.wordText,
                                     color = CardFaceText,
-                                    fontSize = dropZoneFontSize,
-                                    fontWeight = FontWeight.W800,
-                                    fontFamily = nunitoFont,
+                                    maxFont = fs(12f),
+                                    minFont = fs(7f),
                                     maxLines = 1,
-                                    softWrap = false,
-                                    letterSpacing = dropZoneLetterSpacing,
-                                    textAlign = TextAlign.Center
+                                    fontFamily = nunitoFont
                                 )
                             } else {
                                 Image(

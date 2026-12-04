@@ -48,6 +48,8 @@ fun BoosterUnlockDialog(
 
     val context = LocalContext.current
 
+    val fs = rememberFs()
+
     val title = when (tutorialType) {
         TutorialType.UNDO_UNLOCK ->
             if (isPersian) "قابلیت بازگشت باز شد!" else "Geri Al Açıldı!"
@@ -133,7 +135,7 @@ fun BoosterUnlockDialog(
                 textColor = Color.White,
                 outlineColor = DarkMain,
                 outlineWidth = 6f,
-                fontSize = 18.sp,
+                fontSize = fs(18f),
                 fontWeight = FontWeight.Black,
                 shadowColor = DarkMain.copy(alpha = 0.6f),
                 shadowOffsetY = 3f
@@ -145,8 +147,8 @@ fun BoosterUnlockDialog(
 @Preview(
     showBackground = true,
     backgroundColor = 0xFF303030,
-    widthDp = 400,
-    heightDp = 800
+    widthDp = 360,
+    heightDp = 640
 )
 @Composable
 private fun BoosterUnlockDialogPreview() {

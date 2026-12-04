@@ -79,6 +79,7 @@ fun Booster3DButton(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    val dims = LocalGameDims.current
 
     // انیمیشن فشردن دکمه
     val pressOffsetY by animateDpAsState(
@@ -100,11 +101,12 @@ fun Booster3DButton(
         Brush.verticalGradient(listOf(CategorySlotBg, CategorySlotContent))
     }
 
-    val shape = RoundedCornerShape(24.dp)
-    val innerShape = RoundedCornerShape(19.dp)
+    val shape = RoundedCornerShape(24.dp * dims.s)
+    val innerShape = RoundedCornerShape(19.dp * dims.s)
 
     // همیشه LTR تا بج دقیقاً پایین-راست بیفته
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+
         Box(contentAlignment = Alignment.BottomEnd) {
 
             // خود دکمه (همان ساختار SquareMenuButton)
@@ -114,15 +116,15 @@ fun Booster3DButton(
                     .shadow(shadowElevation, shape)
                     .clip(shape)
                     .background(frameColor)
-                    .candyGloss(corner = 24.dp, inset = 5.dp)
-                    .padding(8.dp)
+                    .candyGloss(corner = 24.dp * dims.s, inset = 5.dp * dims.s)
+                    .padding(8.dp * dims.s)
                     .clip(innerShape)
                     .background(faceBrush)
                     .clickable(
                         interactionSource = interactionSource,
                         indication = null
                     ) { onClick() }
-                    .padding(2.dp),
+                    .padding(2.dp * dims.s),
                 contentAlignment = Alignment.Center
             ) {
                 Box(
