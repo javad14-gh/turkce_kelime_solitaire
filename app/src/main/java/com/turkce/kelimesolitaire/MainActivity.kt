@@ -44,6 +44,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import com.turkce.kelimesolitaire.presentation.ui.components.UpdateDialog
 
 class MainActivity : ComponentActivity() {
@@ -71,7 +73,10 @@ class MainActivity : ComponentActivity() {
             )
         )
         setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr ,
+                    LocalDensity provides Density(d.density, fontScale = d.fontScale.coerceAtMost(1.0f))
+            ){
                 TurkceKelimeSolitaireTheme {
                     Surface(
                         modifier = Modifier.fillMaxSize(),

@@ -96,6 +96,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.wrapContentHeight
 import com.turkce.kelimesolitaire.presentation.ui.components.ThemeIntroSheet
 import com.turkce.kelimesolitaire.presentation.util.GameSettingsManager
 import com.turkce.kelimesolitaire.presentation.viewmodel.TutorialType
@@ -441,12 +442,13 @@ fun GameScreen(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .width(110.dp * dims.s)
+                        .wrapContentHeight()
                         .border(1.dp, MovesCardBorder, RoundedCornerShape(12.dp))
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(top = 4.dp),
+                            .padding(vertical = 6.dp * dims.s),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
@@ -676,8 +678,8 @@ fun GameScreen(
                             if (stockPile.size >= 3) {
                                 Box(
                                     modifier = Modifier
-                                        .offset(x = 3.dp, y = 3.dp)
-                                        .size(width = dims.cardW, height = dims.cardH)
+                                        .offset(x = 3.dp * dims.s, y = 3.dp * dims.s)
+                                        //.size(width = dims.cardW, height = dims.cardH)
                                         .shadow(elevation = 3.dp, shape = RoundedCornerShape(8.dp))
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(CardBackBg.copy(alpha = 0.75f))
@@ -692,8 +694,8 @@ fun GameScreen(
                             if (stockPile.size >= 2) {
                                 Box(
                                     modifier = Modifier
-                                        .offset(x = 1.5.dp, y = 1.5.dp)
-                                        .size(width = dims.cardW, height = dims.cardH)
+                                        .offset(x = 1.5.dp * dims.s, y = 1.5.dp * dims.s)
+                                        //.size(width = dims.cardW, height = dims.cardH)
                                         .shadow(elevation = 2.dp, shape = RoundedCornerShape(8.dp))
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(CardBackBg)
@@ -1280,7 +1282,7 @@ fun GameScreen(
 
                     Booster3DButton(
                         type = BoosterType.HINT,
-                        size = 80.dp * dims.s,
+                        size = 80.dp * s,
                         isUnlocked = isHintUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۸" else "🔒 8. Lvl",
                         hasFree = hasFreeHint,
@@ -1300,14 +1302,14 @@ fun GameScreen(
                             }
                         },
                         icon = {
-                            HintIcon(size = 56.dp * dims.s)
+                            HintIcon(size = 48.dp * s)
                         }
                     )
 
                     // 2. UNDO BUTTON (Cosmic Royal Violet)
                     Booster3DButton(
                         type = BoosterType.UNDO,
-                        size = 80.dp * dims.s,
+                        size = 80.dp * s,
                         isUnlocked = isUndoUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۴" else "🔒 4. Lvl",
                         hasFree = hasFreeUndo,
@@ -1327,14 +1329,14 @@ fun GameScreen(
                             }
                         },
                         icon = {
-                            UndoIcon(size = 48.dp * dims.s)
+                            UndoIcon(size = 48.dp * s)
                         }
                     )
 
                     // 3. JOKER BUTTON (24K Gold & Amber)
                     Booster3DButton(
                         type = BoosterType.JOKER,
-                        size = 80.dp * dims.s,
+                        size = 80.dp * s,
                         isUnlocked = isJokerUnlocked,
                         lockText = if (isPersian) "🔒 مرحله ۱۰" else "🔒 10. Lvl",
                         hasFree = hasFreeJoker,
@@ -1354,7 +1356,7 @@ fun GameScreen(
                             }
                         },
                         icon = {
-                            JokerIcon(size = 48.dp)
+                            JokerIcon(size = 48.dp * s)
                         }
                     )
                 }
