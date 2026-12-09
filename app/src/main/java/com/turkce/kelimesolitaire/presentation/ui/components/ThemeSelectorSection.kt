@@ -51,6 +51,7 @@ fun ThemeSelectorSection(
 ) {
     val context = LocalContext.current
     val currentTheme = GameThemeManager.currentTheme
+    val fs = rememberFs()
 
     Box(
         modifier = modifier
@@ -143,7 +144,7 @@ fun ThemeSelectorSection(
                         Text(
                             text = if (isPersian) preset.titlePersian else preset.titleTurkish,
                             color = if (isSelected) com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain else com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain.copy(alpha = 0.7f),
-                            fontSize = 13.sp,
+                            fontSize = fs(13f),
                             fontWeight = if (isSelected) FontWeight.Black else FontWeight.Bold,
                             fontFamily = fontFamily,
                             textAlign = TextAlign.Center

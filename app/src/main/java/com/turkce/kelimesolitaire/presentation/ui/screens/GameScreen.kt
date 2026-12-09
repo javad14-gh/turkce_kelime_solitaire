@@ -1,7 +1,6 @@
 package com.turkce.kelimesolitaire.presentation.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -45,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -96,7 +94,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.wrapContentHeight
 import com.turkce.kelimesolitaire.presentation.ui.components.ThemeIntroSheet
 import com.turkce.kelimesolitaire.presentation.util.GameSettingsManager
 import com.turkce.kelimesolitaire.presentation.viewmodel.TutorialType
@@ -119,6 +116,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontFamily
 import com.turkce.kelimesolitaire.presentation.ui.components.GameDims
 import com.turkce.kelimesolitaire.presentation.ui.components.LocalGameDims
+import com.turkce.kelimesolitaire.presentation.ui.components.rememberFs
 
 private fun findBestFoundationSlot(
     foundationSlots: List<FoundationSlot>,
@@ -224,6 +222,7 @@ fun GameScreen(
     val nunitoFont = rememberNunitoFont()
     val density = LocalDensity.current
     var isAnimatingReturn by remember { mutableStateOf(false) }
+    val k = density.density / 2f
 
     // Moves counter animated decrement flash and scale
 
@@ -362,11 +361,14 @@ fun GameScreen(
         }
     }
 
-    BoxWithConstraints(modifier
-        .fillMaxSize()
-        .background(GameTableBg)) {
+    BoxWithConstraints(
+        modifier
+            .fillMaxSize()
+            .background(GameTableBg)
+    ) {
         val s = minOf(maxHeight / 740.dp, maxWidth / 380.dp, 1f).coerceAtLeast(0.6f)
         val dims = GameDims(s)
+        val FSs = rememberFs()
         CompositionLocalProvider(LocalGameDims provides GameDims(s)) {
             Box(
                 modifier = modifier
@@ -401,7 +403,7 @@ fun GameScreen(
                                 textColor = LevelTitleText,
                                 outlineColor = LevelTitleOutline,
                                 outlineWidth = 15f,
-                                fontSize = 26.sp,
+                                fontSize = FSs(26f),
                                 fontWeight = FontWeight.Black
                             )
 
@@ -442,7 +444,7 @@ fun GameScreen(
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .width(110.dp * dims.s)
-                                .wrapContentHeight()
+                                .fillMaxHeight(0.75f)
                                 .border(1.dp, MovesCardBorder, RoundedCornerShape(12.dp))
                         ) {
                             Column(
@@ -460,9 +462,9 @@ fun GameScreen(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = nunitoFont,
                                     letterSpacing = 0.5.sp,
-                                    modifier = Modifier.padding(top = 2.dp)
+                                    modifier = Modifier.padding(top = 2.dp * dims.s)
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                Spacer(modifier = Modifier.height(2.dp * dims.s))
                                 MovesCounter(
                                     movesRemaining = movesRemaining,
                                     isPersian = isPersian,
@@ -917,7 +919,7 @@ fun GameScreen(
                                 Spacer(modifier = Modifier.height(16.dp * dims.s))
 
                                 // Cascading Tableau Stack
-                                Box(
+                                BoxWithConstraints(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .weight(1f)
@@ -940,11 +942,15 @@ fun GameScreen(
                                         },
                                     contentAlignment = Alignment.TopCenter
                                 ) {
+                                    val layout = remember(colList, maxHeight, dims.s) {
+                                        columnLayout(colList, (maxHeight - dims.cardH).value.coerceAtLeast(0f), dims.s)
+                                    }
+
                                     if (colList.isEmpty()) {
                                         // Empty Column Card Slot Placeholder
                                         Box(
                                             modifier = Modifier
-                                                .size(width = 80.dp, height = 108.dp)
+                                                .size(width = dims.cardW, height = dims.cardH)
                                                 .clip(RoundedCornerShape(10.dp))
                                                 .background(Color.Black.copy(alpha = 0.2f))
                                                 .border(
@@ -1038,8 +1044,9 @@ fun GameScreen(
                                                 )
                                             val dirMultiplier = if (isRtl) -1f else 1f
                                             val startOffsetX =
-                                                dirMultiplier * ((3 - colIdx) * 88f + 16f)
-                                            val startOffsetY = -(210f + rowIdx * 25f)
+                                                dirMultiplier * ((3 - colIdx) * 88f + 16f) * dims.s
+                                            val baseY = layout.ys.getOrElse(rowIdx) { rowIdx * 25f * dims.s }
+                                            val startOffsetY = -(210f + baseY)
                                             val arcLiftY =
                                                 if (isDealingFinished) 0.dp else (kotlin.math.sin(
                                                     cardProgress * Math.PI
@@ -1047,7 +1054,7 @@ fun GameScreen(
                                             val currentDealX =
                                                 if (isDealingFinished) 0.dp else (startOffsetX * (1f - eased)).dp
                                             val currentDealY =
-                                                if (isDealingFinished) (rowIdx * 25).dp else (((rowIdx * 25f) + startOffsetY * (1f - eased)).dp + arcLiftY)
+                                                if (isDealingFinished) baseY.dp else ((baseY + startOffsetY * (1f - eased)).dp + arcLiftY)
                                             val startRotation =
                                                 dirMultiplier * (if (colIdx < 2) (-14f + colIdx * 4f) else (6f + (colIdx - 2) * 5f))
                                             val currentRotation =
@@ -1059,7 +1066,7 @@ fun GameScreen(
                                             val dragGroupIdx =
                                                 if (isDragged) draggedCards.indexOfFirst { it.id == card.id } else -1
                                             val compressionYOffset =
-                                                if (dragGroupIdx > 0) (-(dragGroupIdx * 18f * compressionFraction)).dp else 0.dp
+                                                if (dragGroupIdx > 0) (-(dragGroupIdx * layout.upStep * 0.72f * compressionFraction)).dp else 0.dp
                                             val isCardHinted = hintedCardId == card.id
 
                                             WordCard(
@@ -1109,10 +1116,8 @@ fun GameScreen(
                                                         val touchIndexInGroup =
                                                             finalGroup.indexOfFirst { it.id == card.id }
                                                                 .coerceAtLeast(0)
-                                                        val normalStepPx =
-                                                            with(density) { 25.dp.toPx() }
-                                                        val compressedStepPx =
-                                                            with(density) { (25.dp - (18.dp * compressionFraction)).toPx() }
+                                                        val normalStepPx = with(density) { layout.upStep.dp.toPx() }
+                                                        val compressedStepPx = with(density) { (layout.upStep * (1f - 0.72f * compressionFraction)).dp.toPx() }
                                                         val topCardCenter = Offset(
                                                             dropCenter.x,
                                                             dropCenter.y - (touchIndexInGroup * normalStepPx)
@@ -1635,6 +1640,7 @@ private fun MovesCounter(
 ) {
     val flash = remember { Animatable(0f) }
     var prevMoves by remember { mutableStateOf(movesRemaining) }
+    val fs = rememberFs()
 
     LaunchedEffect(movesRemaining) {
         val decreased = movesRemaining < prevMoves
@@ -1646,7 +1652,7 @@ private fun MovesCounter(
     Text(
         text = LocaleHelper.formatNumber(movesRemaining, isPersian),
         color = lerp(MovesCountText, badgeColor, flash.value),
-        fontSize = 30.sp,
+        fontSize = fs(30f),
         fontWeight = FontWeight.Black,
         fontFamily = fontFamily,
         modifier = Modifier.graphicsLayer {
@@ -1655,5 +1661,38 @@ private fun MovesCounter(
             scaleY = s
         }
     )
+}
+
+private class ColumnLayout(val ys: List<Float>, val upStep: Float)
+
+/** offset عمودی هر کارت (به dp) + گام بین کارت‌های رو، بسته به فضای موجود */
+private fun columnLayout(cards: List<SolitaireCard>, availDp: Float, s: Float): ColumnLayout {
+    val up = 28f * s        // گام کارت‌های رو
+    val down = 12f * s      // گام کارت‌های پشت‌رو
+    val minUp = 14f * s
+    val minDown = 5f * s
+    val n = cards.size
+    if (n == 0) return ColumnLayout(emptyList(), up)
+
+    // گام بعد از آخرین کارت لازم نیست، پس n-1 تا
+    val upCount = (0 until n - 1).count { cards[it].isFaceUp }
+    val downCount = (n - 1) - upCount
+
+    var u = up
+    var d = down
+    // اول کارت‌های پشت‌رو فشرده میشن
+    if (u * upCount + d * downCount > availDp) d = minDown
+    // اگه باز هم جا نشد، کارت‌های رو (ولی نه کمتر از minUp که متن بالای کارت دیده بشه)
+    if (u * upCount + d * downCount > availDp && upCount > 0) {
+        u = ((availDp - d * downCount) / upCount).coerceAtLeast(minUp)
+    }
+
+    var acc = 0f
+    val ys = List(n) { i ->
+        val y = acc
+        acc += if (cards[i].isFaceUp) u else d
+        y
+    }
+    return ColumnLayout(ys, u)
 }
 

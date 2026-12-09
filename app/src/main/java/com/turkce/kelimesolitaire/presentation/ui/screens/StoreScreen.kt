@@ -37,7 +37,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.turkce.kelimesolitaire.R
-import com.turkce.kelimesolitaire.presentation.ui.components.CoinIcon
 import com.turkce.kelimesolitaire.presentation.ui.components.rememberNunitoFont
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -45,9 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.turkce.kelimesolitaire.presentation.util.LocaleHelper
-import com.turkce.kelimesolitaire.presentation.ui.theme.AccentGold
 import com.turkce.kelimesolitaire.presentation.ui.components.candyGloss
-import com.turkce.kelimesolitaire.presentation.ui.components.specularGlint
 import com.turkce.kelimesolitaire.presentation.ui.components.darker
 import com.turkce.kelimesolitaire.presentation.ui.components.OutlinedText
 import com.turkce.kelimesolitaire.data.billing.MyketBillingConfig
@@ -55,8 +52,8 @@ import com.turkce.kelimesolitaire.presentation.ui.components.CoinCounter
 import com.turkce.kelimesolitaire.presentation.ui.theme.mainBg
 import com.turkce.kelimesolitaire.presentation.ui.components.TopBarIconButton
 import com.turkce.kelimesolitaire.presentation.ui.components.CandyButton
+import com.turkce.kelimesolitaire.presentation.ui.components.rememberFs
 import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
-import com.turkce.kelimesolitaire.presentation.ui.theme.badgeColor
 
 val inner = RoundedCornerShape(19.dp)
 val outer = RoundedCornerShape(24.dp)
@@ -76,6 +73,7 @@ fun StoreScreen(
     val context = LocalContext.current
     val isPersian = remember(context) { LocaleHelper.isPersian(context) }
     val nunitoFont = rememberNunitoFont()
+    val fs = rememberFs()
 
     Box(
         modifier = Modifier
@@ -464,20 +462,20 @@ fun StoreScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable { onRestorePurchases() }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    contentAlignment = Alignment.Center) {
-                    Text(
-                        text = if (isPersian) "🔄 بازیابی خریدهای قبلی" else "🔄 Satın Alımları Geri Yükle",
-                        color = DarkMain,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = nunitoFont
-                    )
-                }
+//                Box(
+//                    modifier = Modifier
+//                        .clip(RoundedCornerShape(12.dp))
+//                        .clickable { onRestorePurchases() }
+//                        .padding(horizontal = 16.dp, vertical = 8.dp),
+//                    contentAlignment = Alignment.Center) {
+//                    Text(
+//                        text = if (isPersian) "🔄 بازیابی خریدهای قبلی" else "🔄 Satın Alımları Geri Yükle",
+//                        color = DarkMain,
+//                        fontSize = fs(13f),
+//                        fontWeight = FontWeight.SemiBold,
+//                        fontFamily = nunitoFont
+//                    )
+//                }
 
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -522,6 +520,8 @@ private fun ComboPackCard(
 ) {
     val nunitoFont = rememberNunitoFont()
     val panelShape = RoundedCornerShape(16.dp)
+    val fs = rememberFs()
+
     Box(
         contentAlignment = Alignment.TopCenter,
         modifier = Modifier.padding(top = if (badge != null) 6.dp else 0.dp)
@@ -606,12 +606,10 @@ private fun ComboPackCard(
                         text = title,
                         textColor = lightColor,
                         outlineColor = packColor,
-                        //shadowColor = packColor.darker().copy(alpha = 0.6f),
                         shadowOffsetY = 1f,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Black,
                         outlineWidth = 7f,
-                        //fontFamily = nunitoFont,
                         textAlign = TextAlign.Center
                     )
 
@@ -658,7 +656,7 @@ private fun ComboPackCard(
                 Text(
                     text = badge,
                     color = Color.White,
-                    fontSize = 13.sp,
+                    fontSize = fs(13f),
                     fontWeight = FontWeight.Black,
                     fontFamily = nunitoFont,
                     textAlign = TextAlign.Center
@@ -678,6 +676,7 @@ private fun CoinPackRow(
 ) {
 
     val packColor = Color(0xFF0094E9)
+    val fs = rememberFs()
 
     Box(
         contentAlignment = Alignment.TopCenter,
@@ -793,7 +792,7 @@ private fun CoinPackRow(
                 Text(
                     text = badgeText,
                     color = Color.White,
-                    fontSize = 13.sp,
+                    fontSize = fs(13f),
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center
                 )

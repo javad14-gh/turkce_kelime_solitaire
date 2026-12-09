@@ -80,6 +80,7 @@ fun StarterPackDialog(
         if (isPersian) toman(STARTER_FAKE_OLD_PRICE_TOMANS) else STARTER_TRY_OLD_PRICE
 
     val pulse = rememberInfiniteTransition(label = "starterPulse")
+    val fs = rememberFs()
     val buttonScale by pulse.animateFloat(
         initialValue = 1f,
         targetValue = 1.035f,
@@ -121,7 +122,7 @@ fun StarterPackDialog(
                         } تخفیف ویژه (فقط یک‌بار)"
                     else "%$STARTER_DISCOUNT_PERCENT ÖZEL İNDİRİM (TEK SEFERLİK)",
                     color = Color.White,
-                    fontSize = 13.sp,
+                    fontSize = fs(13f),
                     fontWeight = FontWeight.Black,
                     fontFamily = font
                 )
@@ -133,7 +134,7 @@ fun StarterPackDialog(
                 text = if (isPersian) "با این بسته مراحل را راحت‌تر پشت سر بگذار!"
                 else "Bu paketle seviyeleri çok daha kolay tamamlayın!",
                 color = DarkMain,
-                fontSize = 15.sp,
+                fontSize = fs(15f),
                 fontWeight = FontWeight.Bold,
                 fontFamily = font,
                 textAlign = TextAlign.Center,
@@ -172,7 +173,7 @@ fun StarterPackDialog(
             Text(
                 text = (if (isPersian) "ارزش واقعی: " else "Değeri: ") + oldPriceText,
                 color = PopupTextSecondary.copy(alpha = 0.7f),
-                fontSize = 13.sp,
+                fontSize = fs(13f),
                 fontWeight = FontWeight.Bold,
                 textDecoration = TextDecoration.LineThrough,
                 fontFamily = font
@@ -227,6 +228,7 @@ private fun StarterItemRow(
 ) {
     val font = rememberNunitoFont()
     val shape = RoundedCornerShape(12.dp)
+    val fs = rememberFs()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -249,7 +251,7 @@ private fun StarterItemRow(
         Text(
             text = title,
             color = DarkMain,
-            fontSize = 14.sp,
+            fontSize = fs(14f),
             fontWeight = FontWeight.Bold,
             fontFamily = font,
             modifier = Modifier.weight(1f)
@@ -265,7 +267,7 @@ private fun StarterItemRow(
                 Text(
                     badge,
                     color = Color.White,
-                    fontSize = 11.sp,
+                    fontSize = fs(11f),
                     fontWeight = FontWeight.Black,
                     fontFamily = font
                 )

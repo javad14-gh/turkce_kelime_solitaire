@@ -63,6 +63,7 @@ fun RestartLevelDialog(
             )
         )
     }
+    val fs = rememberFs()
     LaunchedEffect(Unit) {
         while (remainingMs > 0) {
             delay(1000)
@@ -79,7 +80,7 @@ fun RestartLevelDialog(
             Text(
                 text = LocaleHelper.restartNextFreeIn(formatMmSs(remainingMs), isPersian),
                 color = badgeColor,
-                fontSize = 13.sp,
+                fontSize = fs(13f),
                 fontWeight = FontWeight.Bold,
                 fontFamily = appFont
             )
@@ -92,7 +93,7 @@ fun RestartLevelDialog(
                 else -> LocaleHelper.restartDialogPrompt(isPersian)
             },
             color = DarkMain,
-            fontSize = 15.sp,
+            fontSize = fs(15f),
             fontWeight = FontWeight.Bold,
             fontFamily = appFont,
             textAlign = TextAlign.Center,

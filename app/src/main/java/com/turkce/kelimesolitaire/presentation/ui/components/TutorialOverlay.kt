@@ -106,7 +106,7 @@ fun BoosterUnlockDialog(
         Text(
             text = description,
             color = DarkMain,
-            fontSize = 15.sp,
+            fontSize = fs(15f),
             fontWeight = FontWeight.Bold,
             fontFamily = fontFamily,
             textAlign = TextAlign.Center,

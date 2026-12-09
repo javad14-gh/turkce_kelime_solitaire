@@ -63,25 +63,6 @@ fun IconLabelRow(
     }
 }
 
-/** White outlined label used inside candy buttons. */
-@Composable
-fun PopupButtonLabel(
-    text: String,
-    outline: Color,
-    fontSize: TextUnit = 16.sp
-) {
-    OutlinedText(
-        text = text,
-        textColor = Color.White,
-        outlineColor = outline,
-        outlineWidth = 6f,
-        fontSize = fontSize,
-        fontWeight = FontWeight.Black,
-        textAlign = TextAlign.Center,
-        shadowColor = outline.copy(alpha = 0.6f),
-        shadowOffsetY = 3f
-    )
-}
 
 /** Wide menu button (theme / store / restart / exit ...). */
 @Composable
@@ -98,8 +79,10 @@ fun MenuWideButton(
     icon: @Composable () -> Unit,
     contentAlignment: Alignment = Alignment.CenterEnd
 ) {
-    val outerShape = RoundedCornerShape(24.dp)
-    val innerShape = RoundedCornerShape(19.dp)
+    val dims = LocalGameDims.current
+
+    val outerShape = RoundedCornerShape(24.dp * dims.s)
+    val innerShape = RoundedCornerShape(19.dp * dims.s)
     Box(
         modifier = modifier
             .widthIn(max = maxWidth)
@@ -108,7 +91,7 @@ fun MenuWideButton(
             .shadow(10.dp, outerShape)
             .clip(outerShape)
             .background(back)
-            .candyGloss(corner = 24.dp, inset = 5.dp)
+            .candyGloss(corner = 24.dp * dims.s, inset = 5.dp * dims.s)
             .padding(8.dp)
             .clip(innerShape)
             .background(face)

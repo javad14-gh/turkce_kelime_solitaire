@@ -79,6 +79,7 @@ fun ThemeIntroSheet(
     )
 
     val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    val fs = rememberFs()
 
     Column(
         modifier = modifier
@@ -125,7 +126,7 @@ fun ThemeIntroSheet(
                 else
                     "Bir renge dokun ve masadaki, kartlardaki değişimi hemen gör!",
                 color = DarkMain,
-                fontSize = 15.sp,
+                fontSize = fs(15f),
                 fontWeight = FontWeight.Bold,
                 fontFamily = font,
                 textAlign = TextAlign.Center,
@@ -190,7 +191,7 @@ fun ThemeIntroSheet(
                             if (isPersian) "👆 یکی رو انتخاب کن" else "👆 Birini seç"
                         },
                         color = DarkMain,
-                        fontSize = 14.sp,
+                        fontSize = fs(14f),
                         fontWeight = FontWeight.Black,
                         fontFamily = font
                     )
@@ -201,7 +202,7 @@ fun ThemeIntroSheet(
                         Text(
                             text = if (isPersian) "هدیه بگیر" else "Hediye Kazan",
                             color = DarkMain,
-                            fontSize = 14.sp,
+                            fontSize = fs(14f),
                             fontWeight = FontWeight.Black,
                             fontFamily = font
                         )
@@ -214,7 +215,7 @@ fun ThemeIntroSheet(
             Text(
                 text = if (isPersian) "بعداً" else "Sonra",
                 color = DarkMain,
-                fontSize = 13.sp,
+                fontSize = fs(13f),
                 fontWeight = FontWeight.Bold,
                 fontFamily = font,
                 modifier = Modifier

@@ -317,17 +317,6 @@ fun CategoryDropZone(
                         ) {
                             val lastWord = matchedWords.lastOrNull()
                             if (lastWord != null) {
-                                val length = lastWord.wordText.length
-                                val dropZoneFontSize = when {
-                                    length >= 12 -> 8.5.sp
-                                    length >= 10 -> 9.5.sp
-                                    length >= 8 -> 10.5.sp
-                                    else -> 12.sp
-                                }
-                                val dropZoneLetterSpacing = when {
-                                    length >= 10 -> (-0.5).sp
-                                    else -> 0.sp
-                                }
                                 FitText(
                                     text = lastWord.wordText,
                                     color = CardFaceText,

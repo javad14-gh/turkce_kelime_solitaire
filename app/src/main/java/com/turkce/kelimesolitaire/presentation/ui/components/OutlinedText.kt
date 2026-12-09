@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -42,6 +43,15 @@ fun OutlinedText(
     textDirection: TextDirection = TextDirection.ContentOrRtl,
 ) {
     val nunitoFont = rememberNunitoFont()
+    val fs = rememberFs()
+    val scaledFontSize = if (fontSize.isSp) {
+        fs(fontSize.value)
+    } else {
+        fontSize
+    }
+    val density = LocalDensity.current
+    val s = LocalGameDims.current.s
+    val k = density.density / 2f * s
 
     Box(
         modifier = modifier,
@@ -51,22 +61,21 @@ fun OutlinedText(
         Text(
             text = text,
             color = outlineColor,
-            fontSize = fontSize,
+            fontSize = scaledFontSize,
             fontWeight = fontWeight,
             fontFamily = nunitoFont,
             textAlign = textAlign,
             lineHeight = lineHeight,
             letterSpacing = letterSpacing,
             style = TextStyle(
-                drawStyle = Stroke(
-                    width = outlineWidth,
-                    join = StrokeJoin.Round
-                ),
-                shadow = Shadow(
-                    color = shadowColor,
-                    offset = Offset(0f, shadowOffsetY),
-                    blurRadius = 6f
-                ),
+                drawStyle = Stroke(width = outlineWidth * k, join = StrokeJoin.Round),
+                shadow =
+                    Shadow(
+                        color = shadowColor,
+                        offset = Offset(0f, shadowOffsetY * k),
+                        blurRadius = 6f * k
+                    ),
+
                 textDirection = textDirection
             )
         )
@@ -74,7 +83,7 @@ fun OutlinedText(
         Text(
             text = text,
             color = textColor,
-            fontSize = fontSize,
+            fontSize = scaledFontSize,
             fontWeight = fontWeight,
             fontFamily = nunitoFont,
             textAlign = textAlign,

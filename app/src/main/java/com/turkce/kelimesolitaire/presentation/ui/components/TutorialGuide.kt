@@ -256,6 +256,7 @@ fun TutorialBubble(
             if (isPersian) "👏  آفرین!" else "👏  Aferin!"
     }
     val skipText = if (isPersian) "رد کردن" else "Atla"
+    val fs = rememberFs()
 
     Box(
         modifier = Modifier
@@ -284,7 +285,7 @@ fun TutorialBubble(
         ) {
             Text(
                 text = text,
-                fontSize = 15.sp,
+                fontSize = fs(15f),
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontFamily = fontFamily,
@@ -292,16 +293,6 @@ fun TutorialBubble(
                 modifier = Modifier.weight(1f)
             )
             Spacer(modifier = Modifier.width(8.dp))
-//            Text(
-//                text = skipText,
-//                fontSize = 12.sp,
-//                color = Color.White,
-//                fontFamily = fontFamily,
-//                modifier = Modifier
-//                    .clip(RoundedCornerShape(8.dp))
-//                    .clickable { onSkip() }
-//                    .padding(horizontal = 6.dp, vertical = 4.dp)
-//            )
         }
     }
 }
@@ -425,10 +416,11 @@ fun TutorialSpotlightOverlay(
                 }
             }
             // Instruction bubble: drawn above the dim layer, in the empty area below the columns
+            val dims = LocalGameDims.current
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 190.dp)   // پایین‌تر از ستون‌ها؛ در صورت نیاز تنظیم کن
+                    .padding(bottom = 120.dp * dims.s)   // پایین‌تر از ستون‌ها؛ در صورت نیاز تنظیم کن
                     .padding(horizontal = 8.dp)
             ) {
                 TutorialBubble(

@@ -41,6 +41,7 @@ fun CoinCounter(
     onClick: (() -> Unit)? = null
 ) {
     val coinScale = remember { Animatable(1f) }
+    val fs = rememberFs()
     LaunchedEffect(coins) {
         if (coins > 0) { // Animate on coin changes
             coinScale.animateTo(
@@ -83,7 +84,7 @@ fun CoinCounter(
             Text(
                 text = LocaleHelper.formatNumber(coins, isPersian),
                 color = DarkMain,
-                fontSize = 17.sp,
+                fontSize = fs(17f),
                 fontWeight = FontWeight.Black,
                 fontFamily = nunitoFont
             )
