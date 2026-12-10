@@ -78,9 +78,8 @@ fun StoreScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                mainBg
-            )
+            .background(mainBg)
+            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp),
     ) {
         Column(
             modifier = Modifier

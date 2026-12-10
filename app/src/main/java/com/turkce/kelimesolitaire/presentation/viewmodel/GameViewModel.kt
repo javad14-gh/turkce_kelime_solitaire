@@ -63,7 +63,7 @@ data class GameUiState(
     val coins: Int = 50,
     val levelData: LevelData? = null,
     val completedLevels: Set<Int> = emptySet(),
-    
+    val coinShortageCost: Int? = null,
     // Solitaire board state
     val foundationSlots: List<FoundationSlot> = listOf(
         FoundationSlot(0), FoundationSlot(1), FoundationSlot(2), FoundationSlot(3)
@@ -137,6 +137,14 @@ class GameViewModel : ViewModel() {
             "restarts" to s.restartCountInLevel,
             "duration_sec" to ((System.currentTimeMillis() - levelStartMs) / 1000)
         ))
+    }
+    private fun showCoinShortage(cost: Int) {
+        Analytics.log("no_coins_popup", mapOf("cost" to cost, "level" to _uiState.value.levelNumber))
+        _uiState.update { it.copy(coinShortageCost = cost) }
+    }
+
+    fun dismissCoinShortage() {
+        _uiState.update { it.copy(coinShortageCost = null) }
     }
 
     private val wordRepository = WordRepository()
@@ -810,12 +818,7 @@ class GameViewModel : ViewModel() {
             Analytics.log("out_of_moves_choice", mapOf("choice" to "coins", "level" to _uiState.value.levelNumber))
             resumeWithExtraMoves(activity, EXTRA_MOVES_FOR_COINS)
         } else {
-            val isPersian = LocaleHelper.isPersian(activity)
-            showUserMessage(
-                if (isPersian) "سکه کافی نیست! می‌توانی با تماشای ویدیو ادامه بدهی.\u200F"
-                else "Yetersiz altın! Video izleyerek devam edebilirsiniz.",
-                MessageType.WARNING
-            )
+            showCoinShortage(EXTRA_MOVES_COIN_COST)
         }
     }
 
@@ -862,11 +865,7 @@ class GameViewModel : ViewModel() {
     fun confirmRestartWithCoins(activity: Activity, onShowToast: (String) -> Unit = {}) {
         val cost = 15
         if (_uiState.value.coins < cost) {
-            val isPersian = LocaleHelper.isPersian(activity)
-            val msg = if (isPersian) "سکه ناکافی! می‌توانید با تماشای ویدیو ریستارت کنید.\u200F" else "Yetersiz altın! Reklam izleyerek yeniden başlatabilirsiniz."
-            showUserMessage(msg, MessageType.WARNING)
-            onShowToast(msg)
-            return
+            showCoinShortage(cost) ; return
         }
         _uiState.update {
             it.copy(
@@ -1042,7 +1041,14 @@ class GameViewModel : ViewModel() {
     fun openStore() {
         val current = _uiState.value.screenState
         val prev = if (current is ScreenState.Store) _uiState.value.previousScreenState else current
-        _uiState.update { it.copy(previousScreenState = prev, screenState = ScreenState.Store) }
+        _uiState.update {
+            it.copy(
+                previousScreenState = prev,
+                screenState = ScreenState.Store,
+                shouldAnimateDeal = false,
+                showRestartDialog = false
+            )
+        }
     }
 
     fun closeStore() {
@@ -1457,8 +1463,7 @@ class GameViewModel : ViewModel() {
         val state = _uiState.value
         val isFree = state.hasFreeUndo && state.freeUndoCount > 0
         if (!isFree && state.coins < 50) {
-            onShowToast(if (isPersian) "سکه ناکافی! (۵۰ 🪙 نیاز است)\u200F" else "Yetersiz altın! (50 🪙 gerekli)")
-            return
+            showCoinShortage(50) ; return
         }
         val prevSession = undoStack.removeAt(undoStack.size - 1)
         val newCoins = if (isFree) state.coins else maxOf(0, state.coins - 50)
@@ -1512,8 +1517,7 @@ class GameViewModel : ViewModel() {
         val state = _uiState.value
         val isFree = state.hasFreeHint && state.freeHintCount > 0
         if (!isFree && state.coins < 50) {
-            onShowToast(if (isPersian) "سکه ناکافی! (۵۰ 🪙 نیاز است)\u200F" else "Yetersiz altın! (50 🪙 gerekli)")
-            return
+            showCoinShortage(50) ; return
         }
 
         val hint = findPossibleMove()
@@ -1572,8 +1576,7 @@ class GameViewModel : ViewModel() {
         val state = _uiState.value
         val isFree = state.hasFreeJoker && state.freeJokerCount > 0
         if (!isFree && state.coins < 200) {
-            onShowToast(if (isPersian) "سکه ناکافی! (۲۰۰ 🪙 نیاز است)\u200F" else "Yetersiz altın! (200 🪙 gerekli)")
-            return
+            showCoinShortage(200) ; return
         }
 
         pushToUndoStack()

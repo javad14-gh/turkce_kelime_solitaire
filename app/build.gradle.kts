@@ -52,6 +52,10 @@ android {
 
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"      // com.persian.kelimesolitaire.debug
+            versionNameSuffix = "-debug"
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(

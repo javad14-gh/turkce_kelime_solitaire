@@ -121,12 +121,13 @@ import com.turkce.kelimesolitaire.presentation.ui.components.rememberFs
 private fun findBestFoundationSlot(
     foundationSlots: List<FoundationSlot>,
     dropZoneBounds: Map<String, Rect>,
-    testPoints: List<Offset>
+    testPoints: List<Offset>,
+    k : Float
 ): FoundationSlot? {
     return foundationSlots
         .mapNotNull { slot ->
             val bounds = dropZoneBounds[slot.id.toString()] ?: return@mapNotNull null
-            val inflated = bounds.inflate(65f)
+            val inflated = bounds.inflate(65f * k)
             val matchedPoint = testPoints.find { inflated.contains(it) }
             if (matchedPoint != null) {
                 val dx = bounds.center.x - matchedPoint.x
@@ -140,16 +141,17 @@ private fun findBestFoundationSlot(
 
 private fun findBestTableauColumn(
     tableauBounds: Map<Int, Rect>,
-    testPoints: List<Offset>
+    testPoints: List<Offset>,
+    k : Float
 ): Int {
     return (0..3)
         .mapNotNull { cIdx ->
             val bounds = tableauBounds[cIdx] ?: return@mapNotNull null
             val inflated = Rect(
-                left = bounds.left - 35f,
-                top = bounds.top - 40f,
-                right = bounds.right + 35f,
-                bottom = maxOf(bounds.bottom + 220f, bounds.top + 600f)
+                left = bounds.left - 35f * k,
+                top = bounds.top - 40f * k,
+                right = bounds.right + 35f * k,
+                bottom = maxOf(bounds.bottom + 220f * k, bounds.top + 600f * k)
             )
             val matchedPoint = testPoints.find { inflated.contains(it) }
             if (matchedPoint != null) {
@@ -387,7 +389,7 @@ fun GameScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 6.dp),
+                                .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -513,7 +515,7 @@ fun GameScreen(
                                                         dropCenter,
                                                         Offset(
                                                             dropCenter.x,
-                                                            dropCenter.y - ((finalGroup.size - 1) * 35f)
+                                                            dropCenter.y - ((finalGroup.size - 1) * 35f * k)
                                                         )
                                                     )
                                                 } else {
@@ -522,7 +524,8 @@ fun GameScreen(
                                                 val matchedSlot = findBestFoundationSlot(
                                                     foundationSlots,
                                                     dropZoneBounds,
-                                                    testPoints
+                                                    testPoints,
+                                                    k
                                                 )
                                                 if (matchedSlot != null) {
                                                     val success =
@@ -561,7 +564,8 @@ fun GameScreen(
                                                     val matchedColIdx =
                                                         findBestTableauColumn(
                                                             tableauBounds,
-                                                            testPoints
+                                                            testPoints,
+                                                            k
                                                         )
                                                     if (matchedColIdx != -1) {
                                                         val success =
@@ -1143,7 +1147,8 @@ fun GameScreen(
                                                         val matchedSlot = findBestFoundationSlot(
                                                             foundationSlots,
                                                             dropZoneBounds,
-                                                            testPoints
+                                                            testPoints,
+                                                            k
                                                         )
                                                         if (matchedSlot != null) {
                                                             val success =
@@ -1185,7 +1190,8 @@ fun GameScreen(
                                                             val matchedColIdx =
                                                                 findBestTableauColumn(
                                                                     tableauBounds,
-                                                                    testPoints
+                                                                    testPoints,
+                                                                    k
                                                                 )
                                                             if (matchedColIdx != -1) {
                                                                 val success =
@@ -1286,7 +1292,7 @@ fun GameScreen(
                                                                         right = boxBounds.right,
                                                                         bottom = maxOf(
                                                                             boxBounds.bottom,
-                                                                            cardBounds.bottom + 50f
+                                                                            cardBounds.bottom + 50f * k
                                                                         )
                                                                     )
                                                                 } else {
