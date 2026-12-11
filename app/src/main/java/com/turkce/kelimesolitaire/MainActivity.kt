@@ -48,10 +48,33 @@ import com.turkce.kelimesolitaire.presentation.ui.components.InsufficientCoinsDi
 import com.turkce.kelimesolitaire.presentation.ui.components.LocalGameDims
 import com.turkce.kelimesolitaire.presentation.ui.components.UpdateDialog
 import com.turkce.kelimesolitaire.presentation.viewmodel.CoinPurpose
+import android.Manifest
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
+import com.turkce.kelimesolitaire.notifications.ReminderScheduler
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel: GameViewModel by viewModels()
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private fun askNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ReminderScheduler.cancel(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        ReminderScheduler.schedule(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -161,6 +184,8 @@ class MainActivity : ComponentActivity() {
                                                                 msg,
                                                                 MessageType.SUCCESS
                                                             )
+                                                            askNotificationPermission()
+
                                                         }
                                                     } else {
                                                         val msg =
