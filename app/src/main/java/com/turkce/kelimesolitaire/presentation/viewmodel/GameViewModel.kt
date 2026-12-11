@@ -857,16 +857,8 @@ class GameViewModel : ViewModel() {
     }
 
     fun confirmFreeRestart(activity: Activity) {
-        val isFirstFree = _uiState.value.restartCountInLevel == 0
-        val type: String
-        if (isFirstFree) {
-            type = "free_first"                      // per-level free restart, does not touch the hourly timer
-        } else {
-            if (GameSettingsManager.getFreeRestartRemainingMs(activity) > 0) return   // guard
-            GameSettingsManager.markFreeRestartUsed(activity)
-            type = "free_hourly"
-        }
-        Analytics.log("restart", mapOf("type" to type, "level" to _uiState.value.levelNumber))
+        if (_uiState.value.restartCountInLevel > 0) return
+        Analytics.log("restart", mapOf("type" to "free_first", "level" to _uiState.value.levelNumber))
         _uiState.update {
             it.copy(showRestartDialog = false, restartCountInLevel = it.restartCountInLevel + 1)
         }

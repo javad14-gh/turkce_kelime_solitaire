@@ -47,8 +47,6 @@ object LocaleHelper {
         if (isPersian) toPersianDigits(text) else text
 
     // Localized Strings
-    fun playButton(isPersian: Boolean): String =
-        if (isPersian) "شروع بازی" else "OYNA"
 
     fun levelTitle(level: Int, isPersian: Boolean): String =
         if (isPersian) "مرحله ${formatNumber(level, true)}" else "SEVİYE $level"
@@ -81,12 +79,8 @@ object LocaleHelper {
     fun removeAdsTitle(isPersian: Boolean): String =
         if (isPersian) "حذف دائمی تبلیغات" else "REKLAMLARI KALDIR"
 
-    fun restartHourlyPrompt(isPersian: Boolean): String =
-        if (isPersian) "ریست رایگان ساعتی‌ات آماده‌ست! بعد از استفاده باید یک ساعت صبر کنی یا سکه بدی یا ویدیو ببینی."
-        else "Saatlik ücretsiz yeniden başlatma hakkın hazır! Kullandıktan sonra 1 saat beklemen veya altın/video kullanman gerekir."
 
-    fun restartNextFreeIn(time: String, isPersian: Boolean): String =
-        if (isPersian) "ریست رایگان بعدی: ${formatNumber(time, true)}" else "Sonraki ücretsiz hak: $time"
+
 
     // Gameplay Dialogs
     fun outOfMovesTitle(isPersian: Boolean): String =
