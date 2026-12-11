@@ -103,14 +103,9 @@ fun LevelLoadingScreen(
     val title = if (levelNumber > 0) {
         LocaleHelper.levelTitle(levelNumber, isPersian)
     } else {
-        if (isPersian) "پاسور کلمات" else "Kelime Solitaire"
+        if (isPersian) "کــارت‌چیــن" else "Kelime Solitaire"
     }
 
-    val subtitle = if (isPersian) {
-        "در حال چیدمان و بر زدن کارت‌ها..."
-    } else {
-        "Kartlar diziliyor ve karıştırılıyor..."
-    }
 
     Box(
         modifier = modifier
@@ -134,7 +129,7 @@ fun LevelLoadingScreen(
                     .scale(cardScale)
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(35.dp))
 
             // Level Title
             OutlinedText(
@@ -146,6 +141,19 @@ fun LevelLoadingScreen(
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp
             )
+            if (levelNumber <= 0){
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedText(
+                    text = "پازل کلمات",
+                    textColor = Color.White,
+                    outlineColor = Color(0xFF734A2A),
+                    outlineWidth = 15f,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp
+                )
+            }
+
 
 
             Spacer(modifier = Modifier.height(35.dp))

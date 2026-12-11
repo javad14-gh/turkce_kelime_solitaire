@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +56,7 @@ fun PopupFrame(
     content: @Composable ColumnScope.() -> Unit
 ) {
     BackHandler { onDismiss?.invoke() }
-
+    CompositionLocalProvider(LocalGameDims provides GameDims(1f)) {
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
@@ -67,6 +68,7 @@ fun PopupFrame(
             ) { onDismiss?.invoke() },
         contentAlignment = Alignment.Center
     ) {
+        val trayMax = minOf(trayMaxHeight, maxHeight - 72.dp - 30.dp - 32.dp)
         val outerShape = RoundedCornerShape(24.dp)
         Box(
             modifier = Modifier
@@ -114,13 +116,20 @@ fun PopupFrame(
                     modifier = Modifier
                         .padding(all = 15.dp)
                         .clip(RoundedCornerShape(19.dp))
-                        .background(Brush.verticalGradient(listOf(Color(0xFFFFF6E6), Color(0xFFEADFC8))))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color(0xFFFFF6E6),
+                                    Color(0xFFEADFC8)
+                                )
+                            )
+                        )
 
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(max = trayMaxHeight)
+                            .heightIn(max = trayMax)
                             .verticalScroll(rememberScrollState())
                             .padding(vertical = 16.dp, horizontal = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -129,5 +138,6 @@ fun PopupFrame(
                 }
             }
         }
+    }
     }
 }

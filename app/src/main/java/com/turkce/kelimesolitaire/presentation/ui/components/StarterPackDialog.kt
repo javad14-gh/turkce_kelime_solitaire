@@ -1,5 +1,6 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -58,6 +59,7 @@ private const val STARTER_FAKE_OLD_PRICE_TOMANS = 330_000
 private const val STARTER_TRY_PRICE = "₺99.99"
 private const val STARTER_TRY_OLD_PRICE = "₺330"
 
+@SuppressLint("SuspiciousIndentation")
 @Composable
 fun StarterPackDialog(
     onDismiss: () -> Unit,
@@ -131,7 +133,7 @@ fun StarterPackDialog(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = if (isPersian) "با خریداری این بسته، میتوانید مراحل را راحتتر پشت سر بگذارید"
+                text = if (isPersian) "با خریداری این بسته، می‌توانید مراحل را راحت‌تر پشت سر بگذارید"
                 else "Bu paketle seviyeleri çok daha kolay tamamlayın!",
                 color = DarkMain,
                 fontSize = fs(15f),

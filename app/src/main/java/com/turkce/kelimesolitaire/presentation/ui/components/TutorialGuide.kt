@@ -241,7 +241,7 @@ fun TutorialBubble(
             if (isPersian) "🃏  حرکتی نداری؟ روی دسته کارت بزن. حرکت‌ها محدودند، با دقت بچین!"
             else "🃏  Hamle yok mu? Desteye dokun. Hamleler sınırlı, dikkatli oyna!"
         TutorialMessage.STACK_ON_SAME ->
-            if (isPersian) "🔄  ۴. کارت را روی کارت هم دسته در ستون دیگر بگذار تا بتوانی پشت کارت زیری‌اش را ببینی"
+            if (isPersian) "🔄  کارت را روی کارت هم دسته در ستون دیگر بگذار تا بتوانی پشت کارت زیری‌اش را ببینی"
             else "🔄  Kartı başka sütundaki aynı kategorili kartın üstüne koy, altındaki kapalı kart açılsın"
         TutorialMessage.USE_EMPTY_COLUMN ->
             if (isPersian) "📥  ستون خالی داری! کارت را روی آن بگذار تا پشت کارت زیری‌اش را ببینی"

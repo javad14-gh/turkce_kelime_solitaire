@@ -243,7 +243,7 @@ fun ThemeIntroSheetPreview() {
         contentAlignment = Alignment.BottomCenter
     ) {
         ThemeIntroSheet(
-            rewardCoins = 100,
+            rewardCoins = 30,
             onDismiss = {},
             onConfirm = {}
         )

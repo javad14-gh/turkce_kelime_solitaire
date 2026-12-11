@@ -111,7 +111,7 @@ object LocaleHelper {
     fun continueBtn(isPersian: Boolean): String =
         if (isPersian) "برگشت به بازی" else "Oyuna Devam Et"
     fun restartDialogPrompt(isPersian: Boolean): String =
-        if (isPersian) "شروع مجدد اول رایگان بود! برای شروع دوباره این مرحله یکی از روش‌های زیر را انتخاب کنید:" else "İlk yeniden başlatma ücretsizdi! Bu seviyeyi tekrar başlatmak için bir yöntem seçin:"
+        if (isPersian) "شروع مجدد اول رایگان بود! برای شروع مجدد این مرحله یکی از روش‌های زیر را انتخاب کنید:" else "İlk yeniden başlatma ücretsizdi! Bu seviyeyi tekrar başlatmak için bir yöntem seçin:"
 
 
     fun exitDialogTitle(isPersian: Boolean): String =
