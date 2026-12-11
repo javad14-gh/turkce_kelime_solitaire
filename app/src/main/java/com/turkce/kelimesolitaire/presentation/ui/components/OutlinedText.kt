@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
+
 import com.turkce.kelimesolitaire.presentation.util.rememberAppFont
 
 @Composable

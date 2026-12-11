@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -279,4 +280,18 @@ private fun StarterItemRow(
         }
     }
 
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF303030,
+    widthDp = 400,
+    heightDp = 800
+)
+@Composable
+private fun StarterPackDialogPreview() {
+    StarterPackDialog(
+        onDismiss = {},
+        onBuy = {}
+    )
 }

@@ -39,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.res.painterResource
 import com.turkce.kelimesolitaire.R
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.ui.draw.clip
 import com.turkce.kelimesolitaire.presentation.ui.theme.mainBg
 
@@ -124,7 +125,8 @@ fun LevelLoadingScreen(
                 painter = painterResource(id = R.drawable.app_logo),
                 contentDescription = "App Logo",
                 modifier = Modifier
-                    .size(360.dp)
+                    .weight(1f, fill = false)
+                    .sizeIn(maxWidth = 360.dp, maxHeight = 360.dp)
                     .rotate(cardRotation)
                     .scale(cardScale)
             )
@@ -156,7 +158,7 @@ fun LevelLoadingScreen(
 
 
 
-            Spacer(modifier = Modifier.height(35.dp))
+            Spacer(modifier = Modifier.height(45.dp))
 
             // Chunky 3D progress bar (button-style: gold rim + bottom bevel + glossy fill)
             Box(

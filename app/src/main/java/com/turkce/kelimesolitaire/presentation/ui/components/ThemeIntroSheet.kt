@@ -122,7 +122,12 @@ fun ThemeIntroSheet(
         ) {
             Text(
                 text = if (isPersian)
-                    "یکی از رنگ‌ها رو بزن و تغییرش رو روی میز و کارت‌ها ببین!"
+                    "یکی از رنگ‌ها رو انتخاب کن و ${
+                        LocaleHelper.formatNumber(
+                            rewardCoins,
+                            true
+                        )
+                    } سکه هدیه بگیر\nتغییرات رو روی میز و کارت‌ها می‌تونی ببینی!"
                 else
                     "Bir renge dokun ve masadaki, kartlardaki değişimi hemen gör!",
                 color = DarkMain,
@@ -143,87 +148,58 @@ fun ThemeIntroSheet(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (hasPicked) {
-                CandyButton(
-                    onClick = {
-                        GameSettingsManager.playButtonClickSound(context)
-                        onConfirm()
-                    },
-                    modifier = Modifier
-                        .scale(btnScale)
-                        .heightIn(min = 60.dp)
-                        .fillMaxWidth(0.50f),
-                    corner = 16.dp
-                ) {
-                    val outline = DarkMain
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+
+                if (hasPicked) {
+                    CandyButton(
+                        onClick = {
+                            GameSettingsManager.playButtonClickSound(context)
+                            onConfirm()
+                        },
+                        modifier = Modifier
+                            .scale(btnScale)
+                            .heightIn(min = 60.dp)
+                            .fillMaxWidth(0.50f),
+                        corner = 16.dp
                     ) {
-                        OutlinedText(
-                            text = if (rewardCoins > 0) {
-                                if (isPersian) "تأیید و دریافت ${LocaleHelper.formatNumber(rewardCoins, true)}"
-                                else "Onayla ve $rewardCoins Al"
-                            } else {
-                                if (isPersian) "تأیید" else "Onayla"
-                            },
-                            textColor = Color.White,
-                            outlineColor = outline,
-                            outlineWidth = 6f,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Black,
-                            shadowColor = outline.copy(alpha = 0.6f),
-                            shadowOffsetY = 3f
-                        )
-                        if (rewardCoins > 0) {
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CoinIcon(size = 26.dp)
+                        val outline = DarkMain
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            OutlinedText(
+                                text = if (rewardCoins > 0) {
+                                    if (isPersian) "تأیید و دریافت هدیه"
+                                    else "Onayla ve $rewardCoins Al"
+                                } else {
+                                    if (isPersian) "تأیید" else "Onayla"
+                                },
+                                textColor = Color.White,
+                                outlineColor = outline,
+                                outlineWidth = 6f,
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.Black,
+                                shadowColor = outline.copy(alpha = 0.6f),
+                                shadowOffsetY = 3f
+                            )
                         }
                     }
                 }
-            } else {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = if (rewardCoins > 0) {
-                            if (isPersian) "👆 انتخاب کن و ${LocaleHelper.formatNumber(rewardCoins, true)}"
-                            else "👆 Seç ve $rewardCoins"
-                        } else {
-                            if (isPersian) "👆 یکی رو انتخاب کن" else "👆 Birini seç"
-                        },
-                        color = DarkMain,
-                        fontSize = fs(14f),
-                        fontWeight = FontWeight.Black,
-                        fontFamily = font
-                    )
-                    if (rewardCoins > 0) {
-                        Spacer(modifier = Modifier.width(4.dp))
-                        CoinIcon(size = 20.dp)
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = if (isPersian) "هدیه بگیر" else "Hediye Kazan",
-                            color = DarkMain,
-                            fontSize = fs(14f),
-                            fontWeight = FontWeight.Black,
-                            fontFamily = font
-                        )
-                    }
-                }
-            }
 
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = if (isPersian) "بعداً" else "Sonra",
-                color = DarkMain,
-                fontSize = fs(13f),
-                fontWeight = FontWeight.Bold,
-                fontFamily = font,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable { onDismiss() }
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
-            )
         }
+
+
+
+        Text(
+            text = if (isPersian) "بعداً" else "Sonra",
+            color = DarkMain,
+            fontSize = fs(13f),
+            fontWeight = FontWeight.Bold,
+            fontFamily = font,
+            modifier = Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { onDismiss() }
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+        )
     }
 }
 

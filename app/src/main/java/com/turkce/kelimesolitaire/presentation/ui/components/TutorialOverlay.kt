@@ -87,7 +87,7 @@ fun BoosterUnlockDialog(
     PopupFrame(
         title = title,
         onDismiss = onDismiss,
-        titleSize = if (isPersian) 24.sp else 22.sp
+        titleSize = if (isPersian) fs(22f) else 22.sp
     ) {
         Box(
             modifier = Modifier
@@ -135,10 +135,11 @@ fun BoosterUnlockDialog(
                 textColor = Color.White,
                 outlineColor = DarkMain,
                 outlineWidth = 6f,
-                fontSize = fs(18f),
+                fontSize = fs(16f),
                 fontWeight = FontWeight.Black,
                 shadowColor = DarkMain.copy(alpha = 0.6f),
-                shadowOffsetY = 3f
+                shadowOffsetY = 3f,
+
             )
 
         }
