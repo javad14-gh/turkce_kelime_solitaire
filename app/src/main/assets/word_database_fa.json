@@ -56,7 +56,13 @@
     },
     {
       "id": "cat_shahrha",
-      "name": "شهرها",
+      "name": "شهرهای ایران",
+      "difficulty": "Orta",
+      "group": "joghrafia_siyasi"
+    },
+    {
+      "id": "cat_paytakhtha",
+      "name": "پایتخت‌های جهان",
       "difficulty": "Orta",
       "group": "joghrafia_siyasi"
     },
@@ -605,6 +611,12 @@
       "name": "واحدهای اندازه‌گیری",
       "difficulty": "Orta",
       "group": "danesh_tabii"
+    },
+    {
+      "id": "cat_seyfijat",
+      "name": "صیفی‌جات",
+      "difficulty": "Kolay",
+      "group": "khoraki_miveh_sabzi"
     }
   ],
   "words": [
@@ -832,13 +844,13 @@
     },
     {
       "id": "w_32",
-      "categoryId": "cat_sabzijat",
+      "categoryId": "cat_seyfijat",
       "wordText": "خیار",
       "difficulty": "Kolay"
     },
     {
       "id": "w_33",
-      "categoryId": "cat_sabzijat",
+      "categoryId": "cat_seyfijat",
       "wordText": "گوجه",
       "difficulty": "Kolay"
     },
@@ -868,13 +880,13 @@
     },
     {
       "id": "w_38",
-      "categoryId": "cat_sabzijat",
+      "categoryId": "cat_seyfijat",
       "wordText": "بادمجان",
       "difficulty": "Kolay"
     },
     {
       "id": "w_39",
-      "categoryId": "cat_sabzijat",
+      "categoryId": "cat_seyfijat",
       "wordText": "کدو",
       "difficulty": "Kolay"
     },
@@ -896,6 +908,180 @@
       "wordText": "شلغم",
       "difficulty": "Kolay"
     },
+    {
+      "id": "w_1209",
+      "categoryId": "cat_sabzijat",
+      "wordText": "تربچه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1210",
+      "categoryId": "cat_sabzijat",
+      "wordText": "کرفس",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1211",
+      "categoryId": "cat_sabzijat",
+      "wordText": "چغندر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1212",
+      "categoryId": "cat_sabzijat",
+      "wordText": "جعفری",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1213",
+      "categoryId": "cat_seyfijat",
+      "wordText": "بامیه",
+      "difficulty": "Kolay"
+    },
+
+
+
+
+    {
+      "id": "w_1214",
+      "categoryId": "cat_seyfijat",
+      "wordText": "فلفل دلمه‌ای",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1215",
+      "categoryId": "cat_seyfijat",
+      "wordText": "فلفل تند",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1216",
+      "categoryId": "cat_seyfijat",
+      "wordText": "خربزه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1217",
+      "categoryId": "cat_seyfijat",
+      "wordText": "هندوانه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1218",
+      "categoryId": "cat_seyfijat",
+      "wordText": "طالبی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1219",
+      "categoryId": "cat_seyfijat",
+      "wordText": "کدو حلوایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1220",
+      "categoryId": "cat_seyfijat",
+      "wordText": "لوبیا سبز",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1221",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "پاریس",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1222",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "لندن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1223",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "رم",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1224",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "برلین",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1225",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "مادرید",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1226",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "توکیو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1227",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "پکن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1228",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "سئول",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1229",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "مسکو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1230",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "آنکارا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1231",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "فاهره",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1232",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "ریاض",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1233",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "ابوظبی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1234",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "بانکوک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1235",
+      "categoryId": "cat_paytakhtha",
+      "wordText": "دهلی‌نو",
+      "difficulty": "Kolay"
+    },
+
+
+
+
+
+
+
+
     {
       "id": "w_41",
       "categoryId": "cat_ghaza",
@@ -2495,25 +2681,25 @@
     {
       "id": "w_263",
       "categoryId": "cat_cinema",
-      "wordText": "دوربین",
+      "wordText": "تصویربردار",
       "difficulty": "Orta"
     },
     {
       "id": "w_264",
       "categoryId": "cat_cinema",
-      "wordText": "فیلمنامه",
+      "wordText": "فیلمنامه‌نویس",
       "difficulty": "Orta"
     },
     {
       "id": "w_265",
       "categoryId": "cat_cinema",
-      "wordText": "گریم",
+      "wordText": "طراح گریم",
       "difficulty": "Orta"
     },
     {
       "id": "w_266",
       "categoryId": "cat_cinema",
-      "wordText": "تدوین",
+      "wordText": "تدوینگر",
       "difficulty": "Orta"
     },
     {
@@ -2531,25 +2717,25 @@
     {
       "id": "w_269",
       "categoryId": "cat_cinema",
-      "wordText": "صحنه",
+      "wordText": "طراح صحنه",
       "difficulty": "Orta"
     },
     {
       "id": "w_270",
       "categoryId": "cat_cinema",
-      "wordText": "دیالوگ",
+      "wordText": "بازیگردان",
       "difficulty": "Orta"
     },
     {
       "id": "w_613",
       "categoryId": "cat_cinema",
-      "wordText": "فیلم‌بردار",
+      "wordText": "طراح لباس",
       "difficulty": "Orta"
     },
     {
       "id": "w_614",
       "categoryId": "cat_cinema",
-      "wordText": "فیلمنامه‌نویس",
+      "wordText": "صدابردار",
       "difficulty": "Orta"
     },
     {
@@ -2693,7 +2879,7 @@
     {
       "id": "w_618",
       "categoryId": "cat_shoghl_sonnati",
-      "wordText": "مسگری‌کاری",
+      "wordText": "لحاف‌دوز",
       "difficulty": "Orta"
     },
     {
@@ -2843,7 +3029,7 @@
     {
       "id": "w_311",
       "categoryId": "cat_estelahat",
-      "wordText": "زاغ سیاه",
+      "wordText": "دبه کردن",
       "difficulty": "Zor"
     },
     {
@@ -2855,7 +3041,7 @@
     {
       "id": "w_313",
       "categoryId": "cat_estelahat",
-      "wordText": "دست‌گرمی",
+      "wordText": "دست به سر کردن",
       "difficulty": "Zor"
     },
     {
@@ -2867,7 +3053,7 @@
     {
       "id": "w_315",
       "categoryId": "cat_estelahat",
-      "wordText": "پیازداغ",
+      "wordText": "خالی بندی",
       "difficulty": "Zor"
     },
     {
@@ -2891,19 +3077,19 @@
     {
       "id": "w_319",
       "categoryId": "cat_estelahat",
-      "wordText": "دست‌انداز",
+      "wordText": "پیچوندن",
       "difficulty": "Zor"
     },
     {
       "id": "w_320",
       "categoryId": "cat_estelahat",
-      "wordText": "کاسه‌کوزه",
+      "wordText": "جوگیر",
       "difficulty": "Zor"
     },
     {
       "id": "w_623",
       "categoryId": "cat_estelahat",
-      "wordText": "خالی‌بندی",
+      "wordText": "دودره بازی",
       "difficulty": "Zor"
     },
     {
@@ -3521,7 +3707,7 @@
     {
       "id": "w_406",
       "categoryId": "cat_nanha",
-      "wordText": "روغنی",
+      "wordText": "نان روغنی",
       "difficulty": "Kolay"
     },
     {
@@ -3545,7 +3731,7 @@
     {
       "id": "w_410",
       "categoryId": "cat_nanha",
-      "wordText": "تست",
+      "wordText": "نان تست",
       "difficulty": "Kolay"
     },
     {
@@ -4775,7 +4961,7 @@
     {
       "id": "w_1039",
       "categoryId": "cat_khezandegan",
-      "wordText": "کبری",
+      "wordText": "مار کبری",
       "difficulty": "Orta"
     },
     {
@@ -5639,7 +5825,7 @@
     {
       "id": "w_1087",
       "categoryId": "cat_software",
-      "wordText": "مدیر دانلود",
+      "wordText": "دانلود منیجر",
       "difficulty": "Orta"
     },
     {
@@ -5681,7 +5867,7 @@
     {
       "id": "w_790",
       "categoryId": "cat_mobile_apps",
-      "wordText": "پادکست",
+      "wordText": "پادکست پلیر",
       "difficulty": "Orta"
     },
     {
