@@ -77,38 +77,10 @@ object LocaleHelper {
     fun storeTitle(isPersian: Boolean): String =
         if (isPersian) "فروشگاه" else "Mağaza"
 
-    fun storeHeader(isPersian: Boolean): String =
-        if (isPersian) "فروشگاه و جوایز" else "MAĞAZA & ÖDÜLLER"
 
     fun removeAdsTitle(isPersian: Boolean): String =
         if (isPersian) "حذف دائمی تبلیغات" else "REKLAMLARI KALDIR"
 
-    fun removeAdsDesc(isPersian: Boolean): String =
-        if (isPersian) "حذف دائمی تمام تبلیغات درون بازی!\u200F" else "Tüm zorunlu ve geçiş reklamlarını sonsuza dek kaldır!"
-
-    fun removeAdsPrice(isPersian: Boolean): String =
-        if (isPersian) "۳۹,۰۰۰ تومان" else "₺39.99"
-
-    fun activeStatus(isPersian: Boolean): String =
-        if (isPersian) "فعال" else "AKTİF"
-
-    fun coinPacksTitle(isPersian: Boolean): String =
-        if (isPersian) "بسته‌های سکه" else "ALTIN PAKETLERİ"
-
-    fun freeCoinsTitle(isPersian: Boolean): String =
-        if (isPersian) "سکه رایگان" else "ÜCRETSİZ ALTIN"
-
-    fun freeCoinsDesc(isPersian: Boolean): String =
-        if (isPersian) "با تماشای ویدیوی کوتاه ۵۰ سکه هدیه بگیرید!\u200F" else "Kısa bir video izle ve hemen 50 Altın kazan!"
-
-    fun watchAndEarn(isPersian: Boolean): String =
-        if (isPersian) "تماشا و دریافت" else "İZLE VE KAZAN"
-
-    fun freeBadge(isPersian: Boolean): String =
-        if (isPersian) "رایگان" else "Ücretsiz"
-
-    fun freeCoinsRewardText(isPersian: Boolean): String =
-        if (isPersian) "+۵۰ سکه" else "+50 Altın"
     fun restartHourlyPrompt(isPersian: Boolean): String =
         if (isPersian) "ریست رایگان ساعتی‌ات آماده‌ست! بعد از استفاده باید یک ساعت صبر کنی یا سکه بدی یا ویدیو ببینی."
         else "Saatlik ücretsiz yeniden başlatma hakkın hazır! Kullandıktan sonra 1 saat beklemen veya altın/video kullanman gerekir."
@@ -121,16 +93,10 @@ object LocaleHelper {
         if (isPersian) "فرصتی دوباره!\u200F" else "Hamleler Bitti!"
 
     fun outOfMovesPrompt(isPersian: Boolean): String =
-        if (isPersian) "${formatNumber(GameViewModel.EXTRA_MOVES_FOR_COINS,true)} حرکت اضافه با دیدن ویدیو یا پرداخت سکه "
+        if (isPersian) "با دیدن ویدیو یا پرداخت سکه، ${formatNumber(GameViewModel.EXTRA_MOVES_FOR_COINS,true)} حرکت دریافت کنید."
         else "${GameViewModel.EXTRA_MOVES_COIN_COST} Altın harcayarak ${GameViewModel.EXTRA_MOVES_FOR_COINS} ek hamle almak ister misiniz?"
     fun giveUp(isPersian: Boolean): String =
         if (isPersian) "انصراف" else "Pes Et"
-
-    fun categoryCompleted(isPersian: Boolean): String =
-        if (isPersian) "دسته تکمیل شد!\u200F" else "Kategori Tamamlandı!"
-
-    fun retry(isPersian: Boolean): String =
-        if (isPersian) "تلاش مجدد" else "Tekrar Oyna"
 
     fun mainMenu(isPersian: Boolean): String =
         if (isPersian) "منوی اصلی" else "Ana Menü"
@@ -138,56 +104,11 @@ object LocaleHelper {
     fun victoryTitle(isPersian: Boolean): String =
         if (isPersian) "عالی بود!\u200F" else "Tebrikler!"
 
-    fun victorySubtitle(level: Int, isPersian: Boolean): String =
-        if (isPersian) "مرحله ${formatNumber(level, true)} تکمیل شد\u200F" else "Seviye $level Tamamlandı"
-
-    fun defeatTitle(isPersian: Boolean): String =
-        if (isPersian) "فرصت‌ها تمام شد!\u200F" else "Hamleler Bitti!"
-
-    fun defeatSubtitle(level: Int, isPersian: Boolean): String =
-        if (isPersian) "فرصت‌های شما در مرحله ${formatNumber(level, true)} به پایان رسید.\u200F" else "Seviye $level içinde hamleniz bitti."
-
-    fun continueForCoins(isPersian: Boolean): String =
-        if (isPersian) "ادامه بازی (+${formatNumber(GameViewModel.EXTRA_MOVES_FOR_COINS,true)} فرصت)" else "Oyuna Devam Et (+${GameViewModel.EXTRA_MOVES_FOR_COINS} Hamle)"
-
-    fun dailyRewardTitle(isPersian: Boolean): String =
-        if (isPersian) "جایزه ورود روزانه" else "Günlük Giriş Ödülü"
-
-    fun dailyRewardSubtitle(cycle: Int, day: Int, isPersian: Boolean): String =
-        if (isPersian) "دوره ${formatNumber(cycle, true)} • روز ${formatNumber(day, true)} از ۷" else "Döngü $cycle • $day / 7. Gün"
-
-    fun claim(isPersian: Boolean): String =
-        if (isPersian) "دریافت هدیه" else "Ödülü Al"
-
-    fun claim2x(isPersian: Boolean): String =
-        if (isPersian) "۲ برابر با ویدیو 🎬" else "2 Katı Al 🎬"
-
-    fun comeBackTomorrow(isPersian: Boolean): String =
-        if (isPersian) "فردا بازگردید!" else "Yarın Tekrar Gel!"
-
-    fun dayLabel(day: Int, isPersian: Boolean): String =
-        if (isPersian) "روز ${formatNumber(day, true)}" else "${day}. Gün"
-
-    fun milestoneChestLabel(isPersian: Boolean): String =
-        if (isPersian) "صندوقچه هدیه" else "Özel Sandık"
-
-    fun claimedText(isPersian: Boolean): String =
-        if (isPersian) "دریافت شد" else "Alındı"
-
-    fun doubleReward(isPersian: Boolean): String =
-        if (isPersian) "۲ برابر کردن پاداش" else "Ödülü 2 Katına Çıkar"
-
-    fun rewardDoubled(isPersian: Boolean): String =
-        if (isPersian) "✓ پاداش ۲ برابر دریافت شد" else "✓ Ödül 2 Katına Çıktı"
-
     fun restartDialogTitle(isPersian: Boolean): String =
         if (isPersian) "شروع مجدد مرحله" else "Seviyeyi Yeniden Başlat"
 
-    fun restartFreeTitle(isPersian: Boolean): String =
-        if (isPersian) "شروع مجدد مرحله" else "Seviyeyi Yeniden Başlat"
-
     fun restartFreePrompt(isPersian: Boolean): String =
-        if (isPersian) "اولین شروع مجدد در هر مرحله رایگان است. دفعات بعد باید سکه بپردازی یا ویدیو ببینی."
+        if (isPersian) "استفاده از شروع مجدد برای بار اول در هر مرحله رایگان است."
         else "Her seviyede ilk yeniden başlatma ücretsizdir. Sonrakiler için altın ödemeniz veya video izlemeniz gerekir."
 
     fun restartFreeBtn(isPersian: Boolean): String =
@@ -198,14 +119,6 @@ object LocaleHelper {
     fun restartDialogPrompt(isPersian: Boolean): String =
         if (isPersian) "شروع مجدد اول رایگان بود! برای شروع دوباره این مرحله یکی از روش‌های زیر را انتخاب کنید:" else "İlk yeniden başlatma ücretsizdi! Bu seviyeyi tekrar başlatmak için bir yöntem seçin:"
 
-    fun restartWithCoinsBtn(cost: Int, isPersian: Boolean): String =
-        if (isPersian) "پرداخت ${formatNumber(cost, true)} سکه 🪙" else "${cost} Altın Öde 🪙"
-
-    fun restartWithAdBtn(isPersian: Boolean): String =
-        if (isPersian) "تماشای ویدیو 🎬 (رایگان)" else "Video İzle 🎬 (Ücretsiz)"
-
-    fun continuePlayingBtn(isPersian: Boolean): String =
-        if (isPersian) "ادامه بازی" else "Oyuna Devam Et"
 
     fun exitDialogTitle(isPersian: Boolean): String =
         if (isPersian) "خروج از مرحله" else "Seviyeden Çık"

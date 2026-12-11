@@ -4,8 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.animation.Crossfade
@@ -42,9 +40,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -52,6 +47,7 @@ import com.turkce.kelimesolitaire.presentation.ui.components.GameDims
 import com.turkce.kelimesolitaire.presentation.ui.components.InsufficientCoinsDialog
 import com.turkce.kelimesolitaire.presentation.ui.components.LocalGameDims
 import com.turkce.kelimesolitaire.presentation.ui.components.UpdateDialog
+import com.turkce.kelimesolitaire.presentation.viewmodel.CoinPurpose
 
 class MainActivity : ComponentActivity() {
 
@@ -381,11 +377,21 @@ class MainActivity : ComponentActivity() {
                                         onDismiss = { viewModel.dismissUpdateDialog() }
                                     )
                                 }
-                                state.coinShortageCost?.let { cost ->
+                                state.coinShortage?.let { purpose ->
+                                    val isPersian = LocaleHelper.isPersian(this@MainActivity)
+                                    val forText = when (purpose) {
+                                        CoinPurpose.JOKER -> if (isPersian) "استفاده از کارت جوکر" else "Joker kullanmak"
+                                        CoinPurpose.UNDO -> if (isPersian) "استفاده از بازگشت حرکت" else "Geri almak"
+                                        CoinPurpose.HINT -> if (isPersian) "استفاده از راهنما" else "İpucu kullanmak"
+                                        CoinPurpose.RESTART -> if (isPersian) "شروع مجدد" else "Yeniden başlatmak"
+                                        CoinPurpose.EXTRA_MOVES -> if (isPersian) "دریافت حرکت اضافه" else "Ek hamle almak"
+                                    }
+
                                     InsufficientCoinsDialog(
-                                        cost = cost,
+                                        forText = forText,
+                                        cost = purpose.cost,
                                         coins = state.coins,
-                                        isPersian = LocaleHelper.isPersian(this@MainActivity),
+                                        isPersian = isPersian,
                                         onWatchAd = {
                                             viewModel.dismissCoinShortage()
                                             viewModel.watchRewardedAdForCoins(this@MainActivity)

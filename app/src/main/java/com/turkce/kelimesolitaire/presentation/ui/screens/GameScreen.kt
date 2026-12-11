@@ -1349,7 +1349,7 @@ fun GameScreen(
                                 onClick = {
                                     if (!isHintUnlocked) {
                                         onShowMessage(
-                                            if (isPersian) "قابلیت راهنما در مرحله ۸ (سخت) باز می‌شود! 🔒" else "İpucu özelliği 8. seviyede açılır! 🔒",
+                                            if (isPersian) "قابلیت راهنما در مرحله ۸ باز می‌شود! 🔒" else "İpucu özelliği 8. seviyede açılır! 🔒",
                                             MessageType.WARNING
                                         )
                                     } else {
@@ -1403,7 +1403,7 @@ fun GameScreen(
                                 onClick = {
                                     if (!isJokerUnlocked) {
                                         onShowMessage(
-                                            if (isPersian) "کارت جوکر در مرحله ۱۰ (خیلی سخت) باز می‌شود! 🔒" else "Joker kartı 10. seviyede açılır! 🔒",
+                                            if (isPersian) "کارت جوکر در مرحله ۱۰ باز می‌شود! 🔒" else "Joker kartı 10. seviyede açılır! 🔒",
                                             MessageType.WARNING
                                         )
                                     } else {
@@ -1439,7 +1439,7 @@ fun GameScreen(
                         Spacer(modifier = Modifier.height(20.dp))
                         MenuWideButton(
                             text = if (isPersian)
-                                "${LocaleHelper.formatNumber(cost, true)} سکه"
+                                "${LocaleHelper.formatNumber(cost, true)} سکه "
                             else "$cost Altın (+$extraMoves Hamle)",
                             isPersian = isPersian,
                             onClick = onBuyExtraMoves,
@@ -1448,7 +1448,7 @@ fun GameScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         MenuWideButton(
                             text = if (isPersian)
-                                "ویدیو"
+                                "تماشای ویدیو"
                             else "Video İzle",
                             isPersian = isPersian,
                             onClick = onWatchAdForMoves,

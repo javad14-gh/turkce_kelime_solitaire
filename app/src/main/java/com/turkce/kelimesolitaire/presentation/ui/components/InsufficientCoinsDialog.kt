@@ -19,6 +19,7 @@ import com.turkce.kelimesolitaire.presentation.util.LocaleHelper
 fun InsufficientCoinsDialog(
     cost: Int,
     coins: Int,
+    forText: String,
     isPersian: Boolean,
     onWatchAd: () -> Unit,
     onOpenStore: () -> Unit,
@@ -36,9 +37,9 @@ fun InsufficientCoinsDialog(
     ) {
         Text(
             text = if (isPersian)
-                "برای این کار $costText سکه لازم داری و الان $coinsText سکه داری.\u200F"
+                "$coinsText سکه دارید، برای $forText $costText سکه نیاز است. "
             else
-                "Bunun için $costText Altın gerekiyor, şu an $coinsText Altının var.",
+                "$forText için $costText Altın gerekiyor, şu an $coinsText Altının var.",
             color = DarkMain,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
@@ -48,7 +49,7 @@ fun InsufficientCoinsDialog(
         )
         Spacer(modifier = Modifier.height(18.dp))
         MenuWideButton(
-            text = if (isPersian) "ویدیوی جایزه‌ای" else "Video İzle",
+            text = if (isPersian) "تماشای ویدیو (+۵۰ سکه)" else "Video İzle",
             isPersian = isPersian,
             onClick = {
                 GameSettingsManager.playButtonClickSound(context)
@@ -58,7 +59,7 @@ fun InsufficientCoinsDialog(
         )
         Spacer(modifier = Modifier.height(12.dp))
         MenuWideButton(
-            text = LocaleHelper.storeTitle(isPersian),
+            text = if (isPersian) "خرید بسته‌های موجود" else "",
             isPersian = isPersian,
             onClick = {
                 GameSettingsManager.playButtonClickSound(context)

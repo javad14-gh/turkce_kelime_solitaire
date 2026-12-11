@@ -65,8 +65,7 @@ class LevelGenerator {
         val allowedDifficulties = when (difficultyLevel) {
             "Kolay" -> listOf("Kolay")
             "Orta" -> listOf("Kolay", "Orta")
-            "Zor" -> listOf("Orta", "Zor")
-            else -> listOf("Kolay", "Orta", "Zor") // CokZor uses any difficulty but with maximum size
+            else -> listOf("Kolay", "Orta", "Zor") // Zor and CokZor uses any difficulty but with maximum size
         }
 
         // Filter and choose categories based on constraints
@@ -105,10 +104,15 @@ class LevelGenerator {
 
             // Fallback if we couldn't satisfy uniqueness of groups
             if (currentSelectedCats.size < numCategories) {
-                currentSelectedCats.clear()
-                currentSelectedCats.addAll(shuffledCats.take(numCategories))
+                val remaining = shuffledCats.filter { it !in currentSelectedCats }.toMutableList()
+                while (currentSelectedCats.size < numCategories && remaining.isNotEmpty()) {
+                    val best = remaining.minByOrNull { c ->
+                        currentSelectedCats.count { it.group == c.group }
+                    }!!
+                    currentSelectedCats.add(best)
+                    remaining.remove(best)
+                }
             }
-
             val targetWords = mutableListOf<Word>()
 
             for (category in currentSelectedCats) {
@@ -120,6 +124,7 @@ class LevelGenerator {
                 }
                 targetWords.addAll(sampledWords)
             }
+
 
             // Create initial deck of cards
             val cards = mutableListOf<SolitaireCard>()

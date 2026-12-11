@@ -131,7 +131,7 @@ fun StarterPackDialog(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = if (isPersian) "با این بسته مراحل را راحت‌تر پشت سر بگذار!"
+                text = if (isPersian) "با خریداری این بسته، میتوانید مراحل را راحتتر پشت سر بگذارید"
                 else "Bu paketle seviyeleri çok daha kolay tamamlayın!",
                 color = DarkMain,
                 fontSize = fs(15f),
@@ -269,7 +269,9 @@ private fun StarterItemRow(
                     color = Color.White,
                     fontSize = fs(11f),
                     fontWeight = FontWeight.Black,
-                    fontFamily = font
+                    fontFamily = font,
+                    maxLines = 1,
+                    softWrap = false
                 )
             }
         }

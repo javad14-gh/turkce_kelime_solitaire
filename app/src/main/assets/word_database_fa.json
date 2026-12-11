@@ -4,344 +4,614 @@
       "id": "cat_hayvanlar",
       "name": "حیوانات",
       "difficulty": "Kolay",
-      "group": "jandar"
+      "group": "jandar_zamini"
     },
     {
       "id": "cat_parandegan",
       "name": "پرندگان",
       "difficulty": "Kolay",
-      "group": "jandar"
+      "group": "jandar_parande"
     },
     {
       "id": "cat_miveha",
       "name": "میوه‌ها",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_miveh_sabzi"
     },
     {
       "id": "cat_sabzijat",
       "name": "سبزیجات",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_miveh_sabzi"
     },
     {
       "id": "cat_ghaza",
       "name": "غذاها",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_ghaza"
     },
     {
       "id": "cat_rangha",
       "name": "رنگ‌ها",
       "difficulty": "Kolay",
-      "group": "omoomi"
+      "group": "omoomi_rang"
     },
     {
       "id": "cat_aza_badan",
       "name": "اعضای بدن",
       "difficulty": "Kolay",
-      "group": "ansan"
+      "group": "ansan_badan"
     },
     {
       "id": "cat_poshak",
       "name": "پوشاک",
       "difficulty": "Kolay",
-      "group": "ansan"
+      "group": "ansan_poshak"
     },
     {
       "id": "cat_kheshvarha",
       "name": "کشورها",
       "difficulty": "Orta",
-      "group": "joghrafia"
+      "group": "joghrafia_siyasi"
     },
     {
       "id": "cat_shahrha",
       "name": "شهرها",
       "difficulty": "Orta",
-      "group": "joghrafia"
+      "group": "joghrafia_siyasi"
     },
     {
       "id": "cat_shoghlha",
       "name": "شغل‌ها",
       "difficulty": "Orta",
-      "group": "ejtemai"
+      "group": "ejtemai_shoghl"
     },
     {
       "id": "cat_varzesh",
       "name": "ورزش‌ها",
       "difficulty": "Orta",
-      "group": "ejtemai"
+      "group": "ejtemai_varzesh"
     },
     {
       "id": "cat_goolha",
       "name": "گل‌ها و گیاهان",
       "difficulty": "Orta",
-      "group": "tabiat"
+      "group": "tabiat_giyah"
     },
     {
       "id": "cat_khodro",
       "name": "وسایل نقلیه",
       "difficulty": "Orta",
-      "group": "fanavari"
+      "group": "fanavari_vasileh"
     },
     {
       "id": "cat_abzar",
       "name": "ابزارها",
       "difficulty": "Orta",
-      "group": "fanavari"
+      "group": "fanavari_abzar"
     },
     {
       "id": "cat_ashamashami",
       "name": "نوشیدنی‌ها",
       "difficulty": "Orta",
-      "group": "khoraki"
+      "group": "khoraki_nooshidani"
     },
     {
       "id": "cat_sayarat",
       "name": "سیارات و فضا",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_tabii"
     },
     {
       "id": "cat_lavazem_tahrir",
       "name": "لوازم تحریر",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_daftar"
     },
     {
       "id": "cat_musiki",
       "name": "سازهای موسیقی",
       "difficulty": "Zor",
-      "group": "honar"
+      "group": "honar_saz"
     },
     {
       "id": "cat_tabiat",
       "name": "عناصر طبیعت",
       "difficulty": "Zor",
-      "group": "tabiat"
+      "group": "joghrafia_tabii"
     },
     {
       "id": "cat_shiriniha",
       "name": "شیرینی‌ها و دسرها",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_shirini_nan"
     },
     {
       "id": "cat_ashpazkhaneh",
       "name": "لوازم آشپزخانه",
       "difficulty": "Kolay",
-      "group": "khaneh"
+      "group": "khaneh_ashpaz"
     },
     {
       "id": "cat_mobleman",
       "name": "مبلمان و اثاثیه",
       "difficulty": "Kolay",
-      "group": "khaneh"
+      "group": "khaneh_otagh"
     },
     {
       "id": "cat_hasharat",
       "name": "حشرات",
       "difficulty": "Kolay",
-      "group": "jandar"
+      "group": "jandar_zamini"
     },
     {
       "id": "cat_khanevadeh",
       "name": "اعضای خانواده",
       "difficulty": "Kolay",
-      "group": "ansan"
+      "group": "ansan_khanevadeh"
     },
     {
       "id": "cat_advieh",
       "name": "ادویه‌ها و چاشنی‌ها",
       "difficulty": "Orta",
-      "group": "khoraki"
+      "group": "khoraki_ghaza"
     },
     {
       "id": "cat_cinema",
       "name": "سینما و نمایش",
       "difficulty": "Orta",
-      "group": "honar"
+      "group": "honar_cinema"
     },
     {
       "id": "cat_bana_tarikhi",
       "name": "بناهای تاریخی ایران",
       "difficulty": "Orta",
-      "group": "joghrafia"
+      "group": "joghrafia_bana"
     },
     {
       "id": "cat_shoghl_sonnati",
       "name": "مشاغل سنتی",
       "difficulty": "Orta",
-      "group": "ejtemai"
+      "group": "ejtemai_shoghl"
     },
     {
       "id": "cat_ab_hava",
       "name": "پدیده‌های جوی",
       "difficulty": "Orta",
-      "group": "tabiat"
+      "group": "tabiat_hava"
     },
     {
       "id": "cat_khoshkbar",
       "name": "خشکبار و تنقلات",
       "difficulty": "Orta",
-      "group": "khoraki"
+      "group": "khoraki_miveh_sabzi"
     },
     {
       "id": "cat_estelahat",
       "name": "اصطلاحات عامیانه",
       "difficulty": "Zor",
-      "group": "adabiat"
+      "group": "adabiat_zaban"
     },
     {
       "id": "cat_felezat",
       "name": "فلزات و کانی‌ها",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_tabii"
     },
     {
       "id": "cat_reshte_honar",
       "name": "رشته‌های هنری",
       "difficulty": "Zor",
-      "group": "honar"
+      "group": "honar_tasviri"
     },
     {
       "id": "cat_football_terms",
       "name": "اصطلاحات فوتبال",
       "difficulty": "Zor",
-      "group": "ejtemai"
+      "group": "ejtemai_varzesh"
     },
     {
       "id": "cat_pezeshki",
       "name": "اصطلاحات پزشکی",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_zist"
     },
     {
       "id": "cat_adabiat",
       "name": "آرایه‌های ادبی",
       "difficulty": "Zor",
-      "group": "adabiat"
+      "group": "adabiat_honar"
     },
     {
       "id": "cat_digital",
       "name": "وسایل دیجیتال",
       "difficulty": "Kolay",
-      "group": "fanavari"
+      "group": "fanavari_sakhtafzar"
     },
     {
       "id": "cat_dorehami",
       "name": "سرگرمی‌های دورهمی",
       "difficulty": "Kolay",
-      "group": "ejtemai"
+      "group": "ejtemai_roozmare"
     },
     {
       "id": "cat_behdasht",
       "name": "حمام و بهداشت",
       "difficulty": "Kolay",
-      "group": "omoomi"
+      "group": "omoomi_behdasht"
     },
     {
       "id": "cat_nanha",
       "name": "انواع نان",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_shirini_nan"
     },
     {
       "id": "cat_labaniat",
       "name": "لبنیات",
       "difficulty": "Kolay",
-      "group": "khoraki"
+      "group": "khoraki_shirini_nan"
     },
     {
       "id": "cat_zivaralat",
       "name": "زیورآلات و اکسسوری",
       "difficulty": "Kolay",
-      "group": "ansan"
+      "group": "ansan_poshak"
     },
     {
       "id": "cat_genre_cinema",
       "name": "ژانرهای سینما",
       "difficulty": "Orta",
-      "group": "honar"
+      "group": "honar_cinema"
     },
     {
       "id": "cat_ghataat_khodro",
       "name": "قطعات خودرو",
       "difficulty": "Orta",
-      "group": "fanavari"
+      "group": "fanavari_vasileh"
     },
     {
       "id": "cat_mali_bank",
       "name": "مفاهیم مالی و بانکی",
       "difficulty": "Orta",
-      "group": "ejtemai"
+      "group": "ejtemai_mali"
     },
     {
       "id": "cat_video_games",
       "name": "بازی‌های ویدیویی",
       "difficulty": "Orta",
-      "group": "fanavari"
+      "group": "fanavari_narmafzar"
     },
     {
       "id": "cat_bana_jahan",
       "name": "بناهای مشهور جهان",
       "difficulty": "Orta",
-      "group": "joghrafia"
+      "group": "joghrafia_bana"
     },
     {
       "id": "cat_sanaye_dasti",
       "name": "صنایع دستی ایران",
       "difficulty": "Orta",
-      "group": "honar"
+      "group": "ejtemai_shoghl"
     },
     {
       "id": "cat_varzesh_zemestani",
       "name": "ورزش‌های زمستانی",
       "difficulty": "Orta",
-      "group": "ejtemai"
+      "group": "ejtemai_varzesh"
     },
     {
       "id": "cat_barnamenevisi",
       "name": "فناوری و برنامه‌نویسی",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "fanavari_narmafzar"
     },
     {
       "id": "cat_musiki_jahan",
       "name": "سازهای جهان",
       "difficulty": "Zor",
-      "group": "honar"
+      "group": "honar_saz"
     },
     {
       "id": "cat_falsafeh",
       "name": "مکاتب فلسفی",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_falsafeh"
     },
     {
       "id": "cat_shimi",
       "name": "عناصر شیمیایی",
       "difficulty": "Zor",
-      "group": "danesh"
+      "group": "danesh_tabii"
     },
     {
       "id": "cat_zarbolmasal",
       "name": "ضرب‌المثل‌های کهن",
       "difficulty": "Zor",
-      "group": "adabiat"
+      "group": "adabiat_zaban"
     },
     {
       "id": "cat_memari_sabk",
       "name": "سبک‌های معماری",
       "difficulty": "Zor",
-      "group": "honar"
+      "group": "honar_tasviri"
+    },
+    {
+      "id": "cat_daryayi",
+      "name": "جانوران دریایی",
+      "difficulty": "Orta",
+      "group": "jandar_daryayi"
+    },
+    {
+      "id": "cat_khezandegan",
+      "name": "خزندگان و دوزیستان",
+      "difficulty": "Orta",
+      "group": "jandar_zamini"
+    },
+    {
+      "id": "cat_pestan",
+      "name": "پستانداران",
+      "difficulty": "Orta",
+      "group": "jandar_zamini"
+    },
+    {
+      "id": "cat_morgh_khanegi",
+      "name": "پرندگان خانگی و زینتی",
+      "difficulty": "Kolay",
+      "group": "jandar_parande"
+    },
+    {
+      "id": "cat_mive_khoshk",
+      "name": "میوه‌های استوایی",
+      "difficulty": "Orta",
+      "group": "khoraki_miveh_sabzi"
+    },
+    {
+      "id": "cat_mahsulat_darya",
+      "name": "خوراکی‌های دریایی",
+      "difficulty": "Orta",
+      "group": "khoraki_ghaza"
+    },
+    {
+      "id": "cat_noshidani_garm",
+      "name": "نوشیدنی‌های گرم",
+      "difficulty": "Kolay",
+      "group": "khoraki_nooshidani"
+    },
+    {
+      "id": "cat_fast_food",
+      "name": "فست‌فودها",
+      "difficulty": "Kolay",
+      "group": "khoraki_ghaza"
+    },
+    {
+      "id": "cat_hobubat",
+      "name": "حبوبات و غلات",
+      "difficulty": "Orta",
+      "group": "khoraki_miveh_sabzi"
+    },
+    {
+      "id": "cat_sos",
+      "name": "سس‌ها و طعم‌دهنده‌ها",
+      "difficulty": "Orta",
+      "group": "khoraki_ghaza"
+    },
+    {
+      "id": "cat_abzar_barghi",
+      "name": "ابزارهای برقی",
+      "difficulty": "Orta",
+      "group": "fanavari_abzar"
+    },
+    {
+      "id": "cat_component_pc",
+      "name": "قطعات رایانه",
+      "difficulty": "Zor",
+      "group": "fanavari_sakhtafzar"
+    },
+    {
+      "id": "cat_network",
+      "name": "تجهیزات شبکه",
+      "difficulty": "Zor",
+      "group": "fanavari_sakhtafzar"
+    },
+    {
+      "id": "cat_software",
+      "name": "نرم‌افزارها",
+      "difficulty": "Orta",
+      "group": "fanavari_narmafzar"
+    },
+    {
+      "id": "cat_mobile_apps",
+      "name": "اپلیکیشن‌ موبایل",
+      "difficulty": "Orta",
+      "group": "fanavari_narmafzar"
+    },
+    {
+      "id": "cat_joghrafia_natural",
+      "name": "عوارض جغرافیایی",
+      "difficulty": "Orta",
+      "group": "joghrafia_tabii"
+    },
+    {
+      "id": "cat_ostanha",
+      "name": "استان‌های ایران",
+      "difficulty": "Orta",
+      "group": "joghrafia_siyasi"
+    },
+    {
+      "id": "cat_darya_jahan",
+      "name": "دریاها و اقیانوس‌ها",
+      "difficulty": "Zor",
+      "group": "joghrafia_tabii"
+    },
+    {
+      "id": "cat_safar",
+      "name": "وسایل سفر",
+      "difficulty": "Kolay",
+      "group": "joghrafia_safar"
+    },
+    {
+      "id": "cat_bakhsh_khaneh",
+      "name": "بخش‌های خانه",
+      "difficulty": "Kolay",
+      "group": "khaneh_otagh"
+    },
+    {
+      "id": "cat_lavazem_barghi",
+      "name": "لوازم برقی خانه",
+      "difficulty": "Orta",
+      "group": "khaneh_ashpaz"
+    },
+    {
+      "id": "cat_vasayel_khab",
+      "name": "وسایل خواب",
+      "difficulty": "Kolay",
+      "group": "khaneh_otagh"
+    },
+    {
+      "id": "cat_vasayel_edari",
+      "name": "وسایل اداری",
+      "difficulty": "Orta",
+      "group": "danesh_daftar"
+    },
+    {
+      "id": "cat_matematik",
+      "name": "مفاهیم ریاضی",
+      "difficulty": "Zor",
+      "group": "danesh_riazi"
+    },
+    {
+      "id": "cat_fizik",
+      "name": "مفاهیم فیزیک",
+      "difficulty": "Zor",
+      "group": "danesh_tabii"
+    },
+    {
+      "id": "cat_zist",
+      "name": "زیست‌شناسی",
+      "difficulty": "Zor",
+      "group": "danesh_zist"
+    },
+    {
+      "id": "cat_jahane_atash",
+      "name": "ابزار و تجهیزات آزمایشگاه",
+      "difficulty": "Zor",
+      "group": "danesh_zist"
+    },
+    {
+      "id": "cat_parcheh",
+      "name": "پارچه و جنس لباس",
+      "difficulty": "Orta",
+      "group": "ansan_poshak"
+    },
+    {
+      "id": "cat_halat_rohi",
+      "name": "حالت‌ها و احساسات",
+      "difficulty": "Orta",
+      "group": "ansan_ehsas"
+    },
+    {
+      "id": "cat_havas",
+      "name": "حواس پنج‌گانه",
+      "difficulty": "Kolay",
+      "group": "ansan_badan"
+    },
+    {
+      "id": "cat_sabk_zendegi",
+      "name": "فعالیت‌های روزمره",
+      "difficulty": "Kolay",
+      "group": "ejtemai_roozmare"
+    },
+    {
+      "id": "cat_mosabeghe",
+      "name": "مسابقات و رقابت‌ها",
+      "difficulty": "Orta",
+      "group": "ejtemai_varzesh"
+    },
+    {
+      "id": "cat_shoghl_varzeshi",
+      "name": "شغل‌های ورزشی",
+      "difficulty": "Orta",
+      "group": "ejtemai_shoghl"
+    },
+    {
+      "id": "cat_abzar_mosighi",
+      "name": "تجهیزات موسیقی",
+      "difficulty": "Orta",
+      "group": "honar_saz"
+    },
+    {
+      "id": "cat_adabiyat_genre",
+      "name": "گونه‌های ادبی",
+      "difficulty": "Zor",
+      "group": "adabiat_honar"
+    },
+    {
+      "id": "cat_ketab",
+      "name": "اجزای کتاب",
+      "difficulty": "Kolay",
+      "group": "adabiat_ketab"
+    },
+    {
+      "id": "cat_aks",
+      "name": "عکاسی و تصویربرداری",
+      "difficulty": "Orta",
+      "group": "honar_cinema"
+    },
+    {
+      "id": "cat_honar_tajasomi",
+      "name": "هنرهای تجسمی",
+      "difficulty": "Orta",
+      "group": "honar_tasviri"
+    },
+    {
+      "id": "cat_sakhteman",
+      "name": "مصالح ساختمانی",
+      "difficulty": "Orta",
+      "group": "fanavari_sakhteman"
+    },
+    {
+      "id": "cat_abzar_baghbani",
+      "name": "ابزار باغبانی",
+      "difficulty": "Orta",
+      "group": "tabiat_giyah"
+    },
+    {
+      "id": "cat_parasteshgah",
+      "name": "زیستگاه‌های طبیعی",
+      "difficulty": "Orta",
+      "group": "joghrafia_tabii"
+    },
+    {
+      "id": "cat_mahsol_keshavarzi",
+      "name": "محصولات کشاورزی",
+      "difficulty": "Orta",
+      "group": "khoraki_miveh_sabzi"
+    },
+    {
+      "id": "cat_tajhizat_pezeshki",
+      "name": "تجهیزات پزشکی",
+      "difficulty": "Zor",
+      "group": "danesh_zist"
+    },
+    {
+      "id": "cat_ghaza_donya",
+      "name": "غذاهای بین‌المللی",
+      "difficulty": "Orta",
+      "group": "khoraki_ghaza"
+    },
+    {
+      "id": "cat_vazayef",
+      "name": "واحدهای اندازه‌گیری",
+      "difficulty": "Orta",
+      "group": "danesh_tabii"
     }
   ],
   "words": [
     {
       "id": "w_1",
       "categoryId": "cat_hayvanlar",
-      "wordText": "شیر",
+      "wordText": "ببر",
       "difficulty": "Kolay"
     },
     {
@@ -396,6 +666,18 @@
       "id": "w_10",
       "categoryId": "cat_hayvanlar",
       "wordText": "سگ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_561",
+      "categoryId": "cat_hayvanlar",
+      "wordText": "فیل",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_562",
+      "categoryId": "cat_hayvanlar",
+      "wordText": "زرافه",
       "difficulty": "Kolay"
     },
     {
@@ -459,6 +741,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_563",
+      "categoryId": "cat_parandegan",
+      "wordText": "دارکوب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_564",
+      "categoryId": "cat_parandegan",
+      "wordText": "طاووس",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_21",
       "categoryId": "cat_miveha",
       "wordText": "سیب",
@@ -516,6 +810,18 @@
       "id": "w_30",
       "categoryId": "cat_miveha",
       "wordText": "طالبی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_565",
+      "categoryId": "cat_miveha",
+      "wordText": "آناناس",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_566",
+      "categoryId": "cat_miveha",
+      "wordText": "توت‌فرنگی",
       "difficulty": "Kolay"
     },
     {
@@ -579,6 +885,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_567",
+      "categoryId": "cat_sabzijat",
+      "wordText": "اسفناج",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_568",
+      "categoryId": "cat_sabzijat",
+      "wordText": "شلغم",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_41",
       "categoryId": "cat_ghaza",
       "wordText": "کباب",
@@ -636,6 +954,18 @@
       "id": "w_50",
       "categoryId": "cat_ghaza",
       "wordText": "کتلت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_569",
+      "categoryId": "cat_ghaza",
+      "wordText": "آش رشته",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_570",
+      "categoryId": "cat_ghaza",
+      "wordText": "عدس‌پلو",
       "difficulty": "Kolay"
     },
     {
@@ -699,6 +1029,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_571",
+      "categoryId": "cat_rangha",
+      "wordText": "فیروزه‌ای",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_572",
+      "categoryId": "cat_rangha",
+      "wordText": "زرشکی",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_61",
       "categoryId": "cat_aza_badan",
       "wordText": "چشم",
@@ -756,6 +1098,18 @@
       "id": "w_70",
       "categoryId": "cat_aza_badan",
       "wordText": "زانو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_573",
+      "categoryId": "cat_aza_badan",
+      "wordText": "آرنج",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_574",
+      "categoryId": "cat_aza_badan",
+      "wordText": "مچ",
       "difficulty": "Kolay"
     },
     {
@@ -819,6 +1173,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_575",
+      "categoryId": "cat_poshak",
+      "wordText": "مانتو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_576",
+      "categoryId": "cat_poshak",
+      "wordText": "بارانی",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_81",
       "categoryId": "cat_kheshvarha",
       "wordText": "ایران",
@@ -876,6 +1242,18 @@
       "id": "w_90",
       "categoryId": "cat_kheshvarha",
       "wordText": "هند",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_577",
+      "categoryId": "cat_kheshvarha",
+      "wordText": "مکزیک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_578",
+      "categoryId": "cat_kheshvarha",
+      "wordText": "مصر",
       "difficulty": "Orta"
     },
     {
@@ -939,6 +1317,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_579",
+      "categoryId": "cat_shahrha",
+      "wordText": "کرمانشاه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_580",
+      "categoryId": "cat_shahrha",
+      "wordText": "بندرعباس",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_101",
       "categoryId": "cat_shoghlha",
       "wordText": "پزشک",
@@ -996,6 +1386,18 @@
       "id": "w_110",
       "categoryId": "cat_shoghlha",
       "wordText": "حسابدار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_581",
+      "categoryId": "cat_shoghlha",
+      "wordText": "معمار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_582",
+      "categoryId": "cat_shoghlha",
+      "wordText": "مترجم",
       "difficulty": "Orta"
     },
     {
@@ -1059,6 +1461,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_583",
+      "categoryId": "cat_varzesh",
+      "wordText": "کشتی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_584",
+      "categoryId": "cat_varzesh",
+      "wordText": "هندبال",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_121",
       "categoryId": "cat_goolha",
       "wordText": "رز",
@@ -1116,6 +1530,18 @@
       "id": "w_130",
       "categoryId": "cat_goolha",
       "wordText": "کاکتوس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_585",
+      "categoryId": "cat_goolha",
+      "wordText": "سنبل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_586",
+      "categoryId": "cat_goolha",
+      "wordText": "شمعدانی",
       "difficulty": "Orta"
     },
     {
@@ -1179,6 +1605,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_587",
+      "categoryId": "cat_khodro",
+      "wordText": "لنج",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_588",
+      "categoryId": "cat_khodro",
+      "wordText": "تراموا",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_141",
       "categoryId": "cat_abzar",
       "wordText": "چکش",
@@ -1236,6 +1674,18 @@
       "id": "w_150",
       "categoryId": "cat_abzar",
       "wordText": "متر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_589",
+      "categoryId": "cat_abzar",
+      "wordText": "تیشه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_590",
+      "categoryId": "cat_abzar",
+      "wordText": "گیره",
       "difficulty": "Orta"
     },
     {
@@ -1299,6 +1749,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_591",
+      "categoryId": "cat_ashamashami",
+      "wordText": "کفیر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_592",
+      "categoryId": "cat_ashamashami",
+      "wordText": "موهیتو",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_161",
       "categoryId": "cat_sayarat",
       "wordText": "خورشید",
@@ -1356,6 +1818,18 @@
       "id": "w_170",
       "categoryId": "cat_sayarat",
       "wordText": "شهاب‌سنگ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_593",
+      "categoryId": "cat_sayarat",
+      "wordText": "پلوتو",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_594",
+      "categoryId": "cat_sayarat",
+      "wordText": "کهکشان",
       "difficulty": "Zor"
     },
     {
@@ -1419,6 +1893,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_595",
+      "categoryId": "cat_lavazem_tahrir",
+      "wordText": "کاغذ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_596",
+      "categoryId": "cat_lavazem_tahrir",
+      "wordText": "هایلایتر",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_181",
       "categoryId": "cat_musiki",
       "wordText": "تار",
@@ -1476,6 +1962,18 @@
       "id": "w_190",
       "categoryId": "cat_musiki",
       "wordText": "گیتار",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_597",
+      "categoryId": "cat_musiki",
+      "wordText": "عود",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_598",
+      "categoryId": "cat_musiki",
+      "wordText": "قانون",
       "difficulty": "Zor"
     },
     {
@@ -1539,6 +2037,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_599",
+      "categoryId": "cat_tabiat",
+      "wordText": "دشت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_600",
+      "categoryId": "cat_tabiat",
+      "wordText": "غار",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_201",
       "categoryId": "cat_shiriniha",
       "wordText": "باقلوا",
@@ -1596,6 +2106,18 @@
       "id": "w_210",
       "categoryId": "cat_shiriniha",
       "wordText": "قطاب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_601",
+      "categoryId": "cat_shiriniha",
+      "wordText": "رولت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_602",
+      "categoryId": "cat_shiriniha",
+      "wordText": "پاناکوتا",
       "difficulty": "Kolay"
     },
     {
@@ -1659,6 +2181,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_603",
+      "categoryId": "cat_ashpazkhaneh",
+      "wordText": "رنده",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_604",
+      "categoryId": "cat_ashpazkhaneh",
+      "wordText": "آبکش",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_221",
       "categoryId": "cat_mobleman",
       "wordText": "مبل",
@@ -1716,6 +2250,18 @@
       "id": "w_230",
       "categoryId": "cat_mobleman",
       "wordText": "کتابخانه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_605",
+      "categoryId": "cat_mobleman",
+      "wordText": "میز عسلی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_606",
+      "categoryId": "cat_mobleman",
+      "wordText": "جاکفشی",
       "difficulty": "Kolay"
     },
     {
@@ -1779,6 +2325,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_607",
+      "categoryId": "cat_hasharat",
+      "wordText": "جیرجیرک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_608",
+      "categoryId": "cat_hasharat",
+      "wordText": "کرم شب‌تاب",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_241",
       "categoryId": "cat_khanevadeh",
       "wordText": "پدر",
@@ -1836,6 +2394,18 @@
       "id": "w_250",
       "categoryId": "cat_khanevadeh",
       "wordText": "مادربزرگ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_609",
+      "categoryId": "cat_khanevadeh",
+      "wordText": "نوه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_610",
+      "categoryId": "cat_khanevadeh",
+      "wordText": "داماد",
       "difficulty": "Kolay"
     },
     {
@@ -1899,6 +2469,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_611",
+      "categoryId": "cat_advieh",
+      "wordText": "پاپریکا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_612",
+      "categoryId": "cat_advieh",
+      "wordText": "گلپر",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_261",
       "categoryId": "cat_cinema",
       "wordText": "کارگردان",
@@ -1956,6 +2538,18 @@
       "id": "w_270",
       "categoryId": "cat_cinema",
       "wordText": "دیالوگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_613",
+      "categoryId": "cat_cinema",
+      "wordText": "فیلم‌بردار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_614",
+      "categoryId": "cat_cinema",
+      "wordText": "فیلمنامه‌نویس",
       "difficulty": "Orta"
     },
     {
@@ -2019,6 +2613,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_615",
+      "categoryId": "cat_bana_tarikhi",
+      "wordText": "گنبد سلطانیه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_616",
+      "categoryId": "cat_bana_tarikhi",
+      "wordText": "قلعه رودخان",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_281",
       "categoryId": "cat_shoghl_sonnati",
       "wordText": "مسگری",
@@ -2076,6 +2682,18 @@
       "id": "w_290",
       "categoryId": "cat_shoghl_sonnati",
       "wordText": "دباغی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_617",
+      "categoryId": "cat_shoghl_sonnati",
+      "wordText": "چاقوسازی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_618",
+      "categoryId": "cat_shoghl_sonnati",
+      "wordText": "مسگری‌کاری",
       "difficulty": "Orta"
     },
     {
@@ -2139,6 +2757,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_619",
+      "categoryId": "cat_ab_hava",
+      "wordText": "رگبار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_620",
+      "categoryId": "cat_ab_hava",
+      "wordText": "یخبندان",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_301",
       "categoryId": "cat_khoshkbar",
       "wordText": "پسته",
@@ -2196,6 +2826,18 @@
       "id": "w_310",
       "categoryId": "cat_khoshkbar",
       "wordText": "بادام هندی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_621",
+      "categoryId": "cat_khoshkbar",
+      "wordText": "بادام‌زمینی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_622",
+      "categoryId": "cat_khoshkbar",
+      "wordText": "توت خشک",
       "difficulty": "Orta"
     },
     {
@@ -2259,6 +2901,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_623",
+      "categoryId": "cat_estelahat",
+      "wordText": "خالی‌بندی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_624",
+      "categoryId": "cat_estelahat",
+      "wordText": "آب زیر کاه",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_321",
       "categoryId": "cat_felezat",
       "wordText": "طلا",
@@ -2319,6 +2973,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_625",
+      "categoryId": "cat_felezat",
+      "wordText": "نیکل",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_626",
+      "categoryId": "cat_felezat",
+      "wordText": "کروم",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_331",
       "categoryId": "cat_reshte_honar",
       "wordText": "نقاشی",
@@ -2375,7 +3041,19 @@
     {
       "id": "w_340",
       "categoryId": "cat_reshte_honar",
-      "wordText": "انیمیشن",
+      "wordText": "تصویرسازی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_627",
+      "categoryId": "cat_reshte_honar",
+      "wordText": "تذهیب",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_628",
+      "categoryId": "cat_reshte_honar",
+      "wordText": "طراحی لباس",
       "difficulty": "Zor"
     },
     {
@@ -2439,6 +3117,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_629",
+      "categoryId": "cat_football_terms",
+      "wordText": "ضربه سر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_630",
+      "categoryId": "cat_football_terms",
+      "wordText": "دروازه‌بان",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_351",
       "categoryId": "cat_pezeshki",
       "wordText": "فشار خون",
@@ -2496,6 +3186,18 @@
       "id": "w_360",
       "categoryId": "cat_pezeshki",
       "wordText": "ارتوپدی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_631",
+      "categoryId": "cat_pezeshki",
+      "wordText": "آندوسکوپی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_632",
+      "categoryId": "cat_pezeshki",
+      "wordText": "بخیه",
       "difficulty": "Zor"
     },
     {
@@ -2559,6 +3261,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_633",
+      "categoryId": "cat_adabiat",
+      "wordText": "واج‌آرایی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_634",
+      "categoryId": "cat_adabiat",
+      "wordText": "حس‌آمیزی",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_371",
       "categoryId": "cat_digital",
       "wordText": "موبایل",
@@ -2616,6 +3330,18 @@
       "id": "w_380",
       "categoryId": "cat_digital",
       "wordText": "شارژر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_635",
+      "categoryId": "cat_digital",
+      "wordText": "وب‌کم",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_636",
+      "categoryId": "cat_digital",
+      "wordText": "پاوربانک",
       "difficulty": "Kolay"
     },
     {
@@ -2679,6 +3405,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_637",
+      "categoryId": "cat_dorehami",
+      "wordText": "اسم‌فامیل",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_638",
+      "categoryId": "cat_dorehami",
+      "wordText": "ایروپولی",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_391",
       "categoryId": "cat_behdasht",
       "wordText": "صابون",
@@ -2736,6 +3474,18 @@
       "id": "w_400",
       "categoryId": "cat_behdasht",
       "wordText": "عطر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_639",
+      "categoryId": "cat_behdasht",
+      "wordText": "نخ دندان",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_640",
+      "categoryId": "cat_behdasht",
+      "wordText": "دستمال کاغذی",
       "difficulty": "Kolay"
     },
     {
@@ -2799,6 +3549,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_641",
+      "categoryId": "cat_nanha",
+      "wordText": "نان جو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_642",
+      "categoryId": "cat_nanha",
+      "wordText": "نان پیتا",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_411",
       "categoryId": "cat_labaniat",
       "wordText": "شیر",
@@ -2856,6 +3618,18 @@
       "id": "w_420",
       "categoryId": "cat_labaniat",
       "wordText": "روغن حیوانی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_643",
+      "categoryId": "cat_labaniat",
+      "wordText": "پنیر خامه‌ای",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_644",
+      "categoryId": "cat_labaniat",
+      "wordText": "موسیر",
       "difficulty": "Kolay"
     },
     {
@@ -2919,6 +3693,18 @@
       "difficulty": "Kolay"
     },
     {
+      "id": "w_645",
+      "categoryId": "cat_zivaralat",
+      "wordText": "دکمه سردست",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_646",
+      "categoryId": "cat_zivaralat",
+      "wordText": "تل مو",
+      "difficulty": "Kolay"
+    },
+    {
       "id": "w_431",
       "categoryId": "cat_genre_cinema",
       "wordText": "کمدی",
@@ -2976,6 +3762,18 @@
       "id": "w_440",
       "categoryId": "cat_genre_cinema",
       "wordText": "انیمیشن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_647",
+      "categoryId": "cat_genre_cinema",
+      "wordText": "ماجراجویی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_648",
+      "categoryId": "cat_genre_cinema",
+      "wordText": "فانتزی",
       "difficulty": "Orta"
     },
     {
@@ -3039,6 +3837,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_649",
+      "categoryId": "cat_ghataat_khodro",
+      "wordText": "کمک‌فنر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_650",
+      "categoryId": "cat_ghataat_khodro",
+      "wordText": "تسمه تایم",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_451",
       "categoryId": "cat_mali_bank",
       "wordText": "سپرده",
@@ -3096,6 +3906,18 @@
       "id": "w_460",
       "categoryId": "cat_mali_bank",
       "wordText": "ارز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_651",
+      "categoryId": "cat_mali_bank",
+      "wordText": "وام",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_652",
+      "categoryId": "cat_mali_bank",
+      "wordText": "مالیات",
       "difficulty": "Orta"
     },
     {
@@ -3159,6 +3981,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_653",
+      "categoryId": "cat_video_games",
+      "wordText": "زلدا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_654",
+      "categoryId": "cat_video_games",
+      "wordText": "کلش آف کلنز",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_471",
       "categoryId": "cat_bana_jahan",
       "wordText": "برج ایفل",
@@ -3216,6 +4050,18 @@
       "id": "w_480",
       "categoryId": "cat_bana_jahan",
       "wordText": "برج خلیفه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_655",
+      "categoryId": "cat_bana_jahan",
+      "wordText": "ماچو پیچو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_656",
+      "categoryId": "cat_bana_jahan",
+      "wordText": "اپرای سیدنی",
       "difficulty": "Orta"
     },
     {
@@ -3279,6 +4125,18 @@
       "difficulty": "Orta"
     },
     {
+      "id": "w_657",
+      "categoryId": "cat_sanaye_dasti",
+      "wordText": "لاک‌تراشی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_658",
+      "categoryId": "cat_sanaye_dasti",
+      "wordText": "رودوزی",
+      "difficulty": "Orta"
+    },
+    {
       "id": "w_491",
       "categoryId": "cat_varzesh_zemestani",
       "wordText": "اسکی آلپاین",
@@ -3336,6 +4194,18 @@
       "id": "w_500",
       "categoryId": "cat_varzesh_zemestani",
       "wordText": "اسنوموبیل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_659",
+      "categoryId": "cat_varzesh_zemestani",
+      "wordText": "بابسلد",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_660",
+      "categoryId": "cat_varzesh_zemestani",
+      "wordText": "اسکیت سرعت",
       "difficulty": "Orta"
     },
     {
@@ -3399,6 +4269,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_661",
+      "categoryId": "cat_barnamenevisi",
+      "wordText": "هوش مصنوعی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_662",
+      "categoryId": "cat_barnamenevisi",
+      "wordText": "ای‌پی‌آی",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_511",
       "categoryId": "cat_musiki_jahan",
       "wordText": "ساکسیفون",
@@ -3456,6 +4338,18 @@
       "id": "w_520",
       "categoryId": "cat_musiki_jahan",
       "wordText": "کونگا",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_663",
+      "categoryId": "cat_musiki_jahan",
+      "wordText": "اوبوا",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_664",
+      "categoryId": "cat_musiki_jahan",
+      "wordText": "بانجو",
       "difficulty": "Zor"
     },
     {
@@ -3519,6 +4413,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_665",
+      "categoryId": "cat_falsafeh",
+      "wordText": "ساختارگرایی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_666",
+      "categoryId": "cat_falsafeh",
+      "wordText": "نیهیلیسم",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_531",
       "categoryId": "cat_shimi",
       "wordText": "هیدروژن",
@@ -3576,6 +4482,18 @@
       "id": "w_540",
       "categoryId": "cat_shimi",
       "wordText": "گوگرد",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_667",
+      "categoryId": "cat_shimi",
+      "wordText": "آرگون",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_668",
+      "categoryId": "cat_shimi",
+      "wordText": "کلسیم",
       "difficulty": "Zor"
     },
     {
@@ -3639,6 +4557,18 @@
       "difficulty": "Zor"
     },
     {
+      "id": "w_669",
+      "categoryId": "cat_zarbolmasal",
+      "wordText": "نوشدارو پس از مرگ سهراب",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_670",
+      "categoryId": "cat_zarbolmasal",
+      "wordText": "آب از سر گذشتن",
+      "difficulty": "Zor"
+    },
+    {
       "id": "w_551",
       "categoryId": "cat_memari_sabk",
       "wordText": "گوتیک",
@@ -3697,6 +4627,3216 @@
       "categoryId": "cat_memari_sabk",
       "wordText": "بروتالیسم",
       "difficulty": "Zor"
+    },
+    {
+      "id": "w_671",
+      "categoryId": "cat_memari_sabk",
+      "wordText": "آرت دکو",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_672",
+      "categoryId": "cat_memari_sabk",
+      "wordText": "مینیمالیسم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_673",
+      "categoryId": "cat_daryayi",
+      "wordText": "دلفین",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_674",
+      "categoryId": "cat_daryayi",
+      "wordText": "نهنگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_675",
+      "categoryId": "cat_daryayi",
+      "wordText": "کوسه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_676",
+      "categoryId": "cat_daryayi",
+      "wordText": "اختاپوس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_677",
+      "categoryId": "cat_daryayi",
+      "wordText": "عروس دریایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_678",
+      "categoryId": "cat_daryayi",
+      "wordText": "اسب دریایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_679",
+      "categoryId": "cat_daryayi",
+      "wordText": "ستاره دریایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_680",
+      "categoryId": "cat_daryayi",
+      "wordText": "خرچنگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1033",
+      "categoryId": "cat_daryayi",
+      "wordText": "مارماهی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1034",
+      "categoryId": "cat_daryayi",
+      "wordText": "شیر دریایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1035",
+      "categoryId": "cat_daryayi",
+      "wordText": "ماهی مرکب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1036",
+      "categoryId": "cat_daryayi",
+      "wordText": "سفره‌ماهی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_681",
+      "categoryId": "cat_khezandegan",
+      "wordText": "مار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_682",
+      "categoryId": "cat_khezandegan",
+      "wordText": "لاک‌پشت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_683",
+      "categoryId": "cat_khezandegan",
+      "wordText": "تمساح",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_684",
+      "categoryId": "cat_khezandegan",
+      "wordText": "مارمولک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_685",
+      "categoryId": "cat_khezandegan",
+      "wordText": "قورباغه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_686",
+      "categoryId": "cat_khezandegan",
+      "wordText": "سمندر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_687",
+      "categoryId": "cat_khezandegan",
+      "wordText": "آفتاب‌پرست",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_688",
+      "categoryId": "cat_khezandegan",
+      "wordText": "ایگوانا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1037",
+      "categoryId": "cat_khezandegan",
+      "wordText": "وزغ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1038",
+      "categoryId": "cat_khezandegan",
+      "wordText": "گکو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1039",
+      "categoryId": "cat_khezandegan",
+      "wordText": "کبری",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1040",
+      "categoryId": "cat_khezandegan",
+      "wordText": "بزمجه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_689",
+      "categoryId": "cat_pestan",
+      "wordText": "میمون",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_690",
+      "categoryId": "cat_pestan",
+      "wordText": "گوریل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_691",
+      "categoryId": "cat_pestan",
+      "wordText": "کانگورو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_692",
+      "categoryId": "cat_pestan",
+      "wordText": "خرگوش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_693",
+      "categoryId": "cat_pestan",
+      "wordText": "گوزن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_694",
+      "categoryId": "cat_pestan",
+      "wordText": "گورخر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_695",
+      "categoryId": "cat_pestan",
+      "wordText": "خفاش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_696",
+      "categoryId": "cat_pestan",
+      "wordText": "سنجاب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1041",
+      "categoryId": "cat_pestan",
+      "wordText": "کرگدن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1042",
+      "categoryId": "cat_pestan",
+      "wordText": "کفتار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1043",
+      "categoryId": "cat_pestan",
+      "wordText": "گاومیش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1044",
+      "categoryId": "cat_pestan",
+      "wordText": "راسو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_697",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "مرغ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_698",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "خروس",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_699",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "اردک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_700",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "غاز",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_701",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "بوقلمون",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_702",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "بلدرچین",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_703",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "طوطی برزیلی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_704",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "عروس هلندی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1045",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "مرغ عشق",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1046",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "فنچ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1047",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "کاسکو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1048",
+      "categoryId": "cat_morgh_khanegi",
+      "wordText": "مرغ مینا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_705",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "خرما",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_706",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "انبه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_707",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "پاپایا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_708",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "کیوی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_709",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "آووکادو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_710",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "نارگیل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_711",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "گواوا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_712",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "دوریان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1049",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "لیچی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1050",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "میوه اژدها",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1051",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "تمر هندی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1052",
+      "categoryId": "cat_mive_khoshk",
+      "wordText": "ماراکویا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_713",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_714",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "میگو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_715",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی تن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_716",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "سالمون",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_717",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "صدف",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_718",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "خاویار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_719",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی قزل‌آلا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_720",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ساردین",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1053",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی سفید",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1054",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی کپور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1055",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "کالاماری",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1056",
+      "categoryId": "cat_mahsulat_darya",
+      "wordText": "ماهی حلوا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_721",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "هات‌چاکلت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_722",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "کاپوچینو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_723",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "لاته",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_724",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "اسپرسو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_725",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "ماچا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_726",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "چای ماسالا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_727",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "قهوه ترک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_728",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "قهوه فرانسه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1057",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "موکا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1058",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "آمریکانو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1059",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "چای سبز",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1060",
+      "categoryId": "cat_noshidani_garm",
+      "wordText": "ماکیاتو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_729",
+      "categoryId": "cat_fast_food",
+      "wordText": "همبرگر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_730",
+      "categoryId": "cat_fast_food",
+      "wordText": "پیتزا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_731",
+      "categoryId": "cat_fast_food",
+      "wordText": "هات‌داگ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_732",
+      "categoryId": "cat_fast_food",
+      "wordText": "ساندویچ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_733",
+      "categoryId": "cat_fast_food",
+      "wordText": "سیب‌زمینی سرخ‌کرده",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_734",
+      "categoryId": "cat_fast_food",
+      "wordText": "ناگت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_735",
+      "categoryId": "cat_fast_food",
+      "wordText": "فلافل",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_736",
+      "categoryId": "cat_fast_food",
+      "wordText": "شاورما",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1061",
+      "categoryId": "cat_fast_food",
+      "wordText": "چیزبرگر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1062",
+      "categoryId": "cat_fast_food",
+      "wordText": "سوسیس بندری",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1063",
+      "categoryId": "cat_fast_food",
+      "wordText": "پنینی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1064",
+      "categoryId": "cat_fast_food",
+      "wordText": "بریتو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_737",
+      "categoryId": "cat_hobubat",
+      "wordText": "عدس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_738",
+      "categoryId": "cat_hobubat",
+      "wordText": "نخود",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_739",
+      "categoryId": "cat_hobubat",
+      "wordText": "لوبیا چیتی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_740",
+      "categoryId": "cat_hobubat",
+      "wordText": "لوبیا قرمز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_741",
+      "categoryId": "cat_hobubat",
+      "wordText": "ماش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_742",
+      "categoryId": "cat_hobubat",
+      "wordText": "جو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_743",
+      "categoryId": "cat_hobubat",
+      "wordText": "گندم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_744",
+      "categoryId": "cat_hobubat",
+      "wordText": "بلغور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1065",
+      "categoryId": "cat_hobubat",
+      "wordText": "لپه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1066",
+      "categoryId": "cat_hobubat",
+      "wordText": "لوبیا سفید",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1067",
+      "categoryId": "cat_hobubat",
+      "wordText": "ارزن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1068",
+      "categoryId": "cat_hobubat",
+      "wordText": "کینوا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_745",
+      "categoryId": "cat_sos",
+      "wordText": "سس کچاپ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_746",
+      "categoryId": "cat_sos",
+      "wordText": "سس مایونز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_747",
+      "categoryId": "cat_sos",
+      "wordText": "سس خردل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_748",
+      "categoryId": "cat_sos",
+      "wordText": "رب انار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_749",
+      "categoryId": "cat_sos",
+      "wordText": "سرکه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_750",
+      "categoryId": "cat_sos",
+      "wordText": "آبلیمو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_751",
+      "categoryId": "cat_sos",
+      "wordText": "سس سویا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_752",
+      "categoryId": "cat_sos",
+      "wordText": "سس باربیکیو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1069",
+      "categoryId": "cat_sos",
+      "wordText": "رب گوجه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1070",
+      "categoryId": "cat_sos",
+      "wordText": "آب‌غوره",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1071",
+      "categoryId": "cat_sos",
+      "wordText": "سس چیلی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1072",
+      "categoryId": "cat_sos",
+      "wordText": "سس پستو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_753",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "دریل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_754",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "فرز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_755",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "دستگاه جوش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_756",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "اره برقی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_757",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "پیچ‌بند",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_758",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "کمپرسور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_759",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "کارواش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_760",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "سنباده برقی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1073",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "هویه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1074",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "چکش برقی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1075",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "اره عمودبر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1076",
+      "categoryId": "cat_abzar_barghi",
+      "wordText": "پیچ‌گوشتی برقی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_761",
+      "categoryId": "cat_component_pc",
+      "wordText": "پردازنده",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_762",
+      "categoryId": "cat_component_pc",
+      "wordText": "مادربرد",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_763",
+      "categoryId": "cat_component_pc",
+      "wordText": "رم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_764",
+      "categoryId": "cat_component_pc",
+      "wordText": "کارت گرافیک",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_765",
+      "categoryId": "cat_component_pc",
+      "wordText": "هارد دیسک",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_766",
+      "categoryId": "cat_component_pc",
+      "wordText": "اس‌اس‌دی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_767",
+      "categoryId": "cat_component_pc",
+      "wordText": "منبع تغذیه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_768",
+      "categoryId": "cat_component_pc",
+      "wordText": "خنک‌کننده",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1077",
+      "categoryId": "cat_component_pc",
+      "wordText": "کیس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1078",
+      "categoryId": "cat_component_pc",
+      "wordText": "کارت صدا",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1079",
+      "categoryId": "cat_component_pc",
+      "wordText": "کارت شبکه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1080",
+      "categoryId": "cat_component_pc",
+      "wordText": "خمیر سیلیکون",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_769",
+      "categoryId": "cat_network",
+      "wordText": "مودم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_770",
+      "categoryId": "cat_network",
+      "wordText": "روتر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_771",
+      "categoryId": "cat_network",
+      "wordText": "سوئیچ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_772",
+      "categoryId": "cat_network",
+      "wordText": "اکسس پوینت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_773",
+      "categoryId": "cat_network",
+      "wordText": "کابل شبکه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_774",
+      "categoryId": "cat_network",
+      "wordText": "فایروال",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_775",
+      "categoryId": "cat_network",
+      "wordText": "تکرارکننده",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_776",
+      "categoryId": "cat_network",
+      "wordText": "پچ پنل",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1081",
+      "categoryId": "cat_network",
+      "wordText": "هاب",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1082",
+      "categoryId": "cat_network",
+      "wordText": "رک شبکه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1083",
+      "categoryId": "cat_network",
+      "wordText": "آنتن وای‌فای",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1084",
+      "categoryId": "cat_network",
+      "wordText": "کانکتور",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_777",
+      "categoryId": "cat_software",
+      "wordText": "مرورگر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_778",
+      "categoryId": "cat_software",
+      "wordText": "واژه‌پرداز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_779",
+      "categoryId": "cat_software",
+      "wordText": "صفحه‌گسترده",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_780",
+      "categoryId": "cat_software",
+      "wordText": "آنتی‌ویروس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_781",
+      "categoryId": "cat_software",
+      "wordText": "پیام‌رسان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_782",
+      "categoryId": "cat_software",
+      "wordText": "ویرایشگر عکس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_783",
+      "categoryId": "cat_software",
+      "wordText": "پخش‌کننده",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_784",
+      "categoryId": "cat_software",
+      "wordText": "سیستم‌عامل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1085",
+      "categoryId": "cat_software",
+      "wordText": "فشرده‌ساز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1086",
+      "categoryId": "cat_software",
+      "wordText": "ویرایشگر ویدیو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1087",
+      "categoryId": "cat_software",
+      "wordText": "مدیر دانلود",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1088",
+      "categoryId": "cat_software",
+      "wordText": "نرم‌افزار حسابداری",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_785",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "نقشه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_786",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "تقویم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_787",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "یادداشت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_788",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "بانکداری همراه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_789",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "گالری",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_790",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "پادکست",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_791",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "کتاب‌خوان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_792",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "مدیریت رمز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1089",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "ساعت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1090",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "ماشین‌حساب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1091",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "هواشناسی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1092",
+      "categoryId": "cat_mobile_apps",
+      "wordText": "ضبط صدا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_793",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "فلات",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_794",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "تنگه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_795",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "خلیج",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_796",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "شبه‌جزیره",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_797",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "دماغه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_798",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "تالاب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_799",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "دریاچه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_800",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "یخچال طبیعی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1093",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "بیابان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1094",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "واحه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1095",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "آبراه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1096",
+      "categoryId": "cat_joghrafia_natural",
+      "wordText": "کوهپایه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_801",
+      "categoryId": "cat_ostanha",
+      "wordText": "گیلان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_802",
+      "categoryId": "cat_ostanha",
+      "wordText": "مازندران",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_803",
+      "categoryId": "cat_ostanha",
+      "wordText": "فارس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_804",
+      "categoryId": "cat_ostanha",
+      "wordText": "خوزستان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_805",
+      "categoryId": "cat_ostanha",
+      "wordText": "بوشهر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_806",
+      "categoryId": "cat_ostanha",
+      "wordText": "کردستان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_807",
+      "categoryId": "cat_ostanha",
+      "wordText": "گلستان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_808",
+      "categoryId": "cat_ostanha",
+      "wordText": "هرمزگان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1097",
+      "categoryId": "cat_ostanha",
+      "wordText": "لرستان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1098",
+      "categoryId": "cat_ostanha",
+      "wordText": "سیستان و بلوچستان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1099",
+      "categoryId": "cat_ostanha",
+      "wordText": "ایلام",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1100",
+      "categoryId": "cat_ostanha",
+      "wordText": "زنجان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_809",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "اقیانوس آرام",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_810",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "اقیانوس اطلس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_811",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "اقیانوس هند",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_812",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای خزر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_813",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای سرخ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_814",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای مدیترانه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_815",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای سیاه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_816",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "خلیج فارس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1101",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای عمان",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1102",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "اقیانوس منجمد شمالی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1103",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای بالتیک",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1104",
+      "categoryId": "cat_darya_jahan",
+      "wordText": "دریای مرده",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_817",
+      "categoryId": "cat_safar",
+      "wordText": "چمدان",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_818",
+      "categoryId": "cat_safar",
+      "wordText": "پاسپورت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_819",
+      "categoryId": "cat_safar",
+      "wordText": "بلیط",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_820",
+      "categoryId": "cat_safar",
+      "wordText": "نقشه راه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_821",
+      "categoryId": "cat_safar",
+      "wordText": "چادر مسافرتی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_822",
+      "categoryId": "cat_safar",
+      "wordText": "کیسه خواب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_823",
+      "categoryId": "cat_safar",
+      "wordText": "کوله‌پشتی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_824",
+      "categoryId": "cat_safar",
+      "wordText": "قطب‌نما",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1105",
+      "categoryId": "cat_safar",
+      "wordText": "ویزا",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1106",
+      "categoryId": "cat_safar",
+      "wordText": "کارت پرواز",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1107",
+      "categoryId": "cat_safar",
+      "wordText": "چراغ قوه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1108",
+      "categoryId": "cat_safar",
+      "wordText": "بالش مسافرتی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_825",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "اتاق خواب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_826",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "آشپزخانه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_827",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "حمام",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_828",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "بالکن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_829",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "انباری",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_830",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "پذیرایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_831",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "راهرو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_832",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "زیرزمین",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1109",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "حیاط",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1110",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "پارکینگ",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1111",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "پشت‌بام",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1112",
+      "categoryId": "cat_bakhsh_khaneh",
+      "wordText": "اتاق کودک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_833",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "یخچال",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_834",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "ماشین لباسشویی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_835",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "جاروبرقی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_836",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "مایکروویو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_837",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "پنکه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_838",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "کولر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_839",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "اتو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_840",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "ماشین ظرفشویی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1113",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "بخاری",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1114",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "آبگرمکن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1115",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "پلوپز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1116",
+      "categoryId": "cat_lavazem_barghi",
+      "wordText": "توستر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_841",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "بالش",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_842",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "پتو",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_843",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "ملحفه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_844",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "تشک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_845",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "روتختی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_846",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "لحاف",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_847",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "زیرانداز",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_848",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "خوشخواب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1117",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "تخت‌خواب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1118",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "چراغ خواب",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1119",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "محافظ تشک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1120",
+      "categoryId": "cat_vasayel_khab",
+      "wordText": "روبالشی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_849",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "پرینتر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_850",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "اسکنر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_851",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "کاغذخردکن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_852",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "پانچ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_853",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "زونکن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_854",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "کلاسور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_855",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "کازیه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_856",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "وایت‌برد",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1121",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "مهر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1122",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "لیبل‌زن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1123",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "تلفن رومیزی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1124",
+      "categoryId": "cat_vasayel_edari",
+      "wordText": "دستگاه کپی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_857",
+      "categoryId": "cat_matematik",
+      "wordText": "معادله",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_858",
+      "categoryId": "cat_matematik",
+      "wordText": "تابع",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_859",
+      "categoryId": "cat_matematik",
+      "wordText": "مشتق",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_860",
+      "categoryId": "cat_matematik",
+      "wordText": "انتگرال",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_861",
+      "categoryId": "cat_matematik",
+      "wordText": "ماتریس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_862",
+      "categoryId": "cat_matematik",
+      "wordText": "احتمال",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_863",
+      "categoryId": "cat_matematik",
+      "wordText": "هندسه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_864",
+      "categoryId": "cat_matematik",
+      "wordText": "مثلثات",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1125",
+      "categoryId": "cat_matematik",
+      "wordText": "جبر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1126",
+      "categoryId": "cat_matematik",
+      "wordText": "آمار",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1127",
+      "categoryId": "cat_matematik",
+      "wordText": "لگاریتم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1128",
+      "categoryId": "cat_matematik",
+      "wordText": "دنباله",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_865",
+      "categoryId": "cat_fizik",
+      "wordText": "نیرو",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_866",
+      "categoryId": "cat_fizik",
+      "wordText": "سرعت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_867",
+      "categoryId": "cat_fizik",
+      "wordText": "شتاب",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_868",
+      "categoryId": "cat_fizik",
+      "wordText": "انرژی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_869",
+      "categoryId": "cat_fizik",
+      "wordText": "جرم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_870",
+      "categoryId": "cat_fizik",
+      "wordText": "الکتریسیته",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_871",
+      "categoryId": "cat_fizik",
+      "wordText": "مغناطیس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_872",
+      "categoryId": "cat_fizik",
+      "wordText": "فشار",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1129",
+      "categoryId": "cat_fizik",
+      "wordText": "گرما",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1130",
+      "categoryId": "cat_fizik",
+      "wordText": "نور",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1131",
+      "categoryId": "cat_fizik",
+      "wordText": "صوت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1132",
+      "categoryId": "cat_fizik",
+      "wordText": "اصطکاک",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_873",
+      "categoryId": "cat_zist",
+      "wordText": "سلول",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_874",
+      "categoryId": "cat_zist",
+      "wordText": "ژن",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_875",
+      "categoryId": "cat_zist",
+      "wordText": "دی‌ان‌ای",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_876",
+      "categoryId": "cat_zist",
+      "wordText": "باکتری",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_877",
+      "categoryId": "cat_zist",
+      "wordText": "ویروس",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_878",
+      "categoryId": "cat_zist",
+      "wordText": "فتوسنتز",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_879",
+      "categoryId": "cat_zist",
+      "wordText": "آنزیم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_880",
+      "categoryId": "cat_zist",
+      "wordText": "کروموزوم",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1133",
+      "categoryId": "cat_zist",
+      "wordText": "میتوکندری",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1134",
+      "categoryId": "cat_zist",
+      "wordText": "هسته",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1135",
+      "categoryId": "cat_zist",
+      "wordText": "پروتئین",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1136",
+      "categoryId": "cat_zist",
+      "wordText": "تکامل",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_881",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "میکروسکوپ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_882",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "ارلن",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_883",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "بشر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_884",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "لوله آزمایش",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_885",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "پیپت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_886",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "ترازوی آزمایشگاهی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_887",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "سانتریفیوژ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_888",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "دماسنج",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1137",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "بورت",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1138",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "چراغ بونزن",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1139",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "قیف",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1140",
+      "categoryId": "cat_jahane_atash",
+      "wordText": "لام",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_889",
+      "categoryId": "cat_parcheh",
+      "wordText": "پنبه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_890",
+      "categoryId": "cat_parcheh",
+      "wordText": "پشم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_891",
+      "categoryId": "cat_parcheh",
+      "wordText": "ابریشم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_892",
+      "categoryId": "cat_parcheh",
+      "wordText": "کتان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_893",
+      "categoryId": "cat_parcheh",
+      "wordText": "جین",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_894",
+      "categoryId": "cat_parcheh",
+      "wordText": "چرم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_895",
+      "categoryId": "cat_parcheh",
+      "wordText": "مخمل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_896",
+      "categoryId": "cat_parcheh",
+      "wordText": "حریر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1141",
+      "categoryId": "cat_parcheh",
+      "wordText": "ساتن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1142",
+      "categoryId": "cat_parcheh",
+      "wordText": "ململ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1143",
+      "categoryId": "cat_parcheh",
+      "wordText": "پلی‌استر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1144",
+      "categoryId": "cat_parcheh",
+      "wordText": "اکریلیک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_897",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "شادی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_898",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "غم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_899",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "ترس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_900",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "خشم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_901",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "تعجب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_902",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "امید",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_903",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "حسادت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_904",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "آرامش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1145",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "شرم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1146",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "غرور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1147",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "نگرانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1148",
+      "categoryId": "cat_halat_rohi",
+      "wordText": "هیجان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_905",
+      "categoryId": "cat_havas",
+      "wordText": "بینایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_906",
+      "categoryId": "cat_havas",
+      "wordText": "شنوایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_907",
+      "categoryId": "cat_havas",
+      "wordText": "بویایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_908",
+      "categoryId": "cat_havas",
+      "wordText": "چشایی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_909",
+      "categoryId": "cat_havas",
+      "wordText": "لامسه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_913",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "خوابیدن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_914",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "مطالعه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_915",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "آشپزی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_916",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "پیاده‌روی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_917",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "خرید",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_918",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "نظافت",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_919",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "رانندگی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_920",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "تماشای تلویزیون",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1149",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "دوش گرفتن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1150",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "مسواک زدن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1151",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "صبحانه خوردن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1152",
+      "categoryId": "cat_sabk_zendegi",
+      "wordText": "بیدار شدن",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_921",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "المپیک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_922",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "جام جهانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_923",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "ماراتن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_924",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "لیگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_925",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "فینال",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_926",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "نیمه‌نهایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_927",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "قهرمانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_928",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "رکورد",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1153",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "جام حذفی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1154",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "پلی‌آف",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1155",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "بازی‌های آسیایی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1156",
+      "categoryId": "cat_mosabeghe",
+      "wordText": "مدال",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_929",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "مربی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_930",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "داور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_931",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "بدنساز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_932",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "کاپیتان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_933",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "کمک‌مربی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_934",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "استعدادیاب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_935",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "ورزشکار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_936",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "ماساژور",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1157",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "گزارشگر ورزشی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1158",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "پزشک تیم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1159",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "مدیر تیم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1160",
+      "categoryId": "cat_shoghl_varzeshi",
+      "wordText": "تحلیلگر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_937",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "آمپلی‌فایر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_938",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "میکروفون",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_939",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "میکسر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_940",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "بلندگو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_941",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "پدال افکت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_942",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "پایه نت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_943",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "تیونر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_944",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "کابل صدا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1161",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "مترونوم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1162",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "کاپو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1163",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "پیک گیتار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1164",
+      "categoryId": "cat_abzar_mosighi",
+      "wordText": "جعبه ساز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_945",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "غزل",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_946",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "قصیده",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_947",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "مثنوی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_948",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "رباعی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_949",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "داستان کوتاه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_950",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "رمان",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_951",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "نمایشنامه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_952",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "مرثیه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1165",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "دوبیتی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1166",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "حماسه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1167",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "سفرنامه",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1168",
+      "categoryId": "cat_adabiyat_genre",
+      "wordText": "طنز",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_953",
+      "categoryId": "cat_ketab",
+      "wordText": "عنوان",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_954",
+      "categoryId": "cat_ketab",
+      "wordText": "نویسنده",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_955",
+      "categoryId": "cat_ketab",
+      "wordText": "جلد",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_956",
+      "categoryId": "cat_ketab",
+      "wordText": "ناشر",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_957",
+      "categoryId": "cat_ketab",
+      "wordText": "فهرست",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_958",
+      "categoryId": "cat_ketab",
+      "wordText": "مقدمه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_959",
+      "categoryId": "cat_ketab",
+      "wordText": "پیشگفتار",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_960",
+      "categoryId": "cat_ketab",
+      "wordText": "پاورقی",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1169",
+      "categoryId": "cat_ketab",
+      "wordText": "شابک",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1170",
+      "categoryId": "cat_ketab",
+      "wordText": "فصل",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1171",
+      "categoryId": "cat_ketab",
+      "wordText": "واژه‌نامه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_1172",
+      "categoryId": "cat_ketab",
+      "wordText": "تقدیم‌نامه",
+      "difficulty": "Kolay"
+    },
+    {
+      "id": "w_961",
+      "categoryId": "cat_aks",
+      "wordText": "لنز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_962",
+      "categoryId": "cat_aks",
+      "wordText": "سه‌پایه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_963",
+      "categoryId": "cat_aks",
+      "wordText": "دیافراگم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_964",
+      "categoryId": "cat_aks",
+      "wordText": "شاتر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_965",
+      "categoryId": "cat_aks",
+      "wordText": "فلاش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_966",
+      "categoryId": "cat_aks",
+      "wordText": "فوکوس",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_967",
+      "categoryId": "cat_aks",
+      "wordText": "زوم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_968",
+      "categoryId": "cat_aks",
+      "wordText": "نوردهی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1173",
+      "categoryId": "cat_aks",
+      "wordText": "حسگر تصویر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1174",
+      "categoryId": "cat_aks",
+      "wordText": "فیلتر لنز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1175",
+      "categoryId": "cat_aks",
+      "wordText": "کادربندی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1176",
+      "categoryId": "cat_aks",
+      "wordText": "ایزو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_969",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "آبرنگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_970",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "رنگ روغن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_971",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "مداد رنگی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_972",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "پاستل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_973",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "سیاه‌قلم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_974",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "کلاژ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_975",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "چاپ دستی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_976",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "طراحی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1177",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "گواش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1178",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "مرکب",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1179",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "زغال",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1180",
+      "categoryId": "cat_honar_tajasomi",
+      "wordText": "تمپرا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_977",
+      "categoryId": "cat_sakhteman",
+      "wordText": "آجر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_978",
+      "categoryId": "cat_sakhteman",
+      "wordText": "سیمان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_979",
+      "categoryId": "cat_sakhteman",
+      "wordText": "گچ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_980",
+      "categoryId": "cat_sakhteman",
+      "wordText": "بتن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_981",
+      "categoryId": "cat_sakhteman",
+      "wordText": "سنگ مرمر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_982",
+      "categoryId": "cat_sakhteman",
+      "wordText": "کاشی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_983",
+      "categoryId": "cat_sakhteman",
+      "wordText": "سرامیک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_984",
+      "categoryId": "cat_sakhteman",
+      "wordText": "میلگرد",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1181",
+      "categoryId": "cat_sakhteman",
+      "wordText": "ماسه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1182",
+      "categoryId": "cat_sakhteman",
+      "wordText": "آهک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1183",
+      "categoryId": "cat_sakhteman",
+      "wordText": "تیرآهن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1184",
+      "categoryId": "cat_sakhteman",
+      "wordText": "موزاییک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_985",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "بیل",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_986",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "شن‌کش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_987",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "قیچی باغبانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_988",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "شلنگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_989",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "آبپاش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_990",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "گلدان",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_991",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "بذر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_992",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "کود",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1185",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "فرغون",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1186",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "چنگک",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1187",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "سمپاش",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1188",
+      "categoryId": "cat_abzar_baghbani",
+      "wordText": "دستکش باغبانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_993",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "ساوانا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_994",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "توندرا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_995",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "جنگل بارانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_996",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "صخره مرجانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_997",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "باتلاق",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_998",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "مرتع",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_999",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "مانگرو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1000",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "غار آهکی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1189",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "تایگا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1190",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "استپ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1191",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "دلتا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1192",
+      "categoryId": "cat_parasteshgah",
+      "wordText": "چمنزار",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1001",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "برنج",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1002",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "تنباکو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1003",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "ذرت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1004",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "چغندر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1005",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "نیشکر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1006",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "سویا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1007",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "کنجد",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1008",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "کلزا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1193",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "زیتون",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1194",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "کاکائو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1195",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "گلرنگ",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1196",
+      "categoryId": "cat_mahsol_keshavarzi",
+      "wordText": "لوبیا سبز",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1009",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "فشارسنج",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1010",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "دستگاه سونوگرافی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1011",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "دستگاه اکسیژن",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1012",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "ویلچر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1013",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "عصا",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1014",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "تب‌سنج",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1015",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "گوشی پزشکی",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1016",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "مانیتور قلب",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1197",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "سرنگ",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1198",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "برانکارد",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1199",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "دستگاه شوک",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1200",
+      "categoryId": "cat_tajhizat_pezeshki",
+      "wordText": "پالس اکسیمتر",
+      "difficulty": "Zor"
+    },
+    {
+      "id": "w_1017",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "سوشی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1018",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "لازانیا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1019",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "پاستا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1020",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "تاکو",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1021",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "حمص",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1022",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "راتاتویی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1023",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "پائیا",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1024",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "کاری هندی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1201",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "رامن",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1202",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "کیمچی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1203",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "بریانی",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1204",
+      "categoryId": "cat_ghaza_donya",
+      "wordText": "گوآکاموله",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1025",
+      "categoryId": "cat_vazayef",
+      "wordText": "کیلومتر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1026",
+      "categoryId": "cat_vazayef",
+      "wordText": "کیلوگرم",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1027",
+      "categoryId": "cat_vazayef",
+      "wordText": "ثانیه",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1028",
+      "categoryId": "cat_vazayef",
+      "wordText": "لیتر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1029",
+      "categoryId": "cat_vazayef",
+      "wordText": "آمپر",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1030",
+      "categoryId": "cat_vazayef",
+      "wordText": "کلوین",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1031",
+      "categoryId": "cat_vazayef",
+      "wordText": "مول",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1032",
+      "categoryId": "cat_vazayef",
+      "wordText": "پاسکال",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1205",
+      "categoryId": "cat_vazayef",
+      "wordText": "ولت",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1206",
+      "categoryId": "cat_vazayef",
+      "wordText": "وات",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1207",
+      "categoryId": "cat_vazayef",
+      "wordText": "ژول",
+      "difficulty": "Orta"
+    },
+    {
+      "id": "w_1208",
+      "categoryId": "cat_vazayef",
+      "wordText": "نیوتن",
+      "difficulty": "Orta"
     }
   ]
 }

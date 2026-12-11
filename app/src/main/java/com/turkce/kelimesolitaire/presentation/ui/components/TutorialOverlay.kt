@@ -52,11 +52,11 @@ fun BoosterUnlockDialog(
 
     val title = when (tutorialType) {
         TutorialType.UNDO_UNLOCK ->
-            if (isPersian) "قابلیت بازگشت باز شد!" else "Geri Al Açıldı!"
+            if (isPersian) "قابلیت بازگشت حرکت باز شد" else "Geri Al Açıldı!"
         TutorialType.HINT_UNLOCK ->
-            if (isPersian) "راهنما باز شد!" else "İpucu Açıldı!"
+            if (isPersian) "استفاده از راهنما باز شد" else "İpucu Açıldı!"
         else ->
-            if (isPersian) "کارت جوکر باز شد!" else "Joker Açıldı!"
+            if (isPersian) "کارت جوکر باز شد" else "Joker Açıldı!"
     }
     val description = when (tutorialType) {
         TutorialType.UNDO_UNLOCK ->

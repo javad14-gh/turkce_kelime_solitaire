@@ -83,7 +83,7 @@ fun InGameToastBanner(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 14.dp, start = 18.dp, end = 18.dp)
+            .padding(top = 28.dp, start = 18.dp, end = 18.dp)
             .zIndex(999f),
         contentAlignment = Alignment.TopCenter
     ) {
