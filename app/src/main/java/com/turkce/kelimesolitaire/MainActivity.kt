@@ -51,6 +51,8 @@ import com.turkce.kelimesolitaire.presentation.viewmodel.CoinPurpose
 import android.Manifest
 import android.os.Build
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import com.turkce.kelimesolitaire.notifications.ReminderScheduler
 
 class MainActivity : ComponentActivity() {
@@ -130,6 +132,7 @@ class MainActivity : ComponentActivity() {
                         BoxWithConstraints(
                             modifier = Modifier
                                 .fillMaxSize()
+                                .navigationBarsPadding()
                         ) {
                             val s =
                                 minOf(maxHeight / 740.dp, maxWidth / 380.dp, 1f).coerceAtLeast(0.6f)
