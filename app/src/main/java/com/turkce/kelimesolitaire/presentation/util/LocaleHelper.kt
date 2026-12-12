@@ -121,7 +121,7 @@ object LocaleHelper {
         if (isPersian) "آیا می‌خواهید از این مرحله خارج شوید؟" else "Bu seviyeden çıkmak istiyor musunuz?"
 
     fun exitDialogDesc(isPersian: Boolean): String =
-        if (isPersian) "پیشرفت کلی و سکه‌های شما ذخیره است." else "Genel ilerlemeniz ve altınlarınız kaydedilecektir."
+        if (isPersian) "پیشرفت کلی و سکه‌های شما ذخیره می‌شود." else "Genel ilerlemeniz ve altınlarınız kaydedilecektir."
 
     fun exitStayBtn(isPersian: Boolean): String =
         if (isPersian) "ادامه بازی" else "Devam Et"

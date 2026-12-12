@@ -134,7 +134,7 @@ fun StarterPackDialog(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = if (isPersian) "با خریداری این بسته، می‌توانید مراحل را راحت‌تر پشت سر بگذارید"
+                text = if (isPersian) "با خریداری این بسته، می‌توانید مراحل را راحت‌تر پشت سر بگذارید."
                 else "Bu paketle seviyeleri çok daha kolay tamamlayın!",
                 color = DarkMain,
                 fontSize = fs(15f),

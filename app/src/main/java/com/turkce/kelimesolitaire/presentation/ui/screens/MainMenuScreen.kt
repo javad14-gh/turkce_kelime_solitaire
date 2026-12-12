@@ -212,8 +212,6 @@ fun MainMenuScreen(
                                 }
 
                             )
-
-
                         }
                     }
 
@@ -262,7 +260,6 @@ fun MainMenuScreen(
                             "CokZor" -> MenuRedBack
                             else -> Color(0xFF518F00)
                         }
-
                         Box(
                             modifier = Modifier
                                 .widthIn(min = 200.dp)

@@ -134,9 +134,7 @@ val PopupFrameGradient = listOf(                       // گرادیانت قا�
 val PopupTitleOutline = Color(0xFF3F2410)              // خط دور عنوان روی قاب
 
 // دکمه‌های منو (عریض) و مربعی (صدا/ویبره): یک پالت مشترک
-val MenuBtnTop = Color(0xFFD9A066)                     // بالای گرادیانت
-val MenuBtnMid = Color(0xFFC2803F)                     // میانه
-val MenuBtnBottom = Color(0xFF9C5F2A)                  // پایین
+
 val MenuBtnOutline = Color(0xFF5E3A20)                 // حاشیه و خط دور متن دکمه
 
 // متن‌ها روی سینی روشن

@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 4,
-      "versionName": "1.4.0-myket",
+      "versionCode": 5,
+      "versionName": "1.5.0-myket",
       "outputFile": "app-myket-release.apk"
     }
   ],

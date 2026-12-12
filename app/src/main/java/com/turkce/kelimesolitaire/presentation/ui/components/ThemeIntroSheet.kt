@@ -122,12 +122,12 @@ fun ThemeIntroSheet(
         ) {
             Text(
                 text = if (isPersian)
-                    "یکی از رنگ‌ها رو انتخاب کن و ${
+                    "یکی از رنگ‌ها رو انتخاب کنید و ${
                         LocaleHelper.formatNumber(
                             rewardCoins,
                             true
                         )
-                    } سکه هدیه بگیر\nتغییرات رو روی میز و کارت‌ها می‌تونی ببینی!"
+                    } سکه هدیه بگیریذ\nتغییرات رو روی میز بازی و کارت‌ها می‌تونید ببینید!"
                 else
                     "Bir renge dokun ve masadaki, kartlardaki değişimi hemen gör!",
                 color = DarkMain,

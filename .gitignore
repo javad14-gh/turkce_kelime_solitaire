@@ -28,3 +28,4 @@ key.properties
 
 *.log
 Thumbs.db
+/app/bazaar/debug/output-metadata.json

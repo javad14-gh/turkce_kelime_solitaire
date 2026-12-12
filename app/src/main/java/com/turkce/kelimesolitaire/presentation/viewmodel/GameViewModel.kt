@@ -936,7 +936,7 @@ class GameViewModel : ViewModel() {
             }
             saveCoinsToPrefs(activity, _uiState.value.coins)
             val isPersian = LocaleHelper.isPersian(activity)
-            val msg = if (isPersian) "+${LocaleHelper.formatNumber(rewardAmount, true)} سکه رایگان دریافت شد! ✨" else "+$rewardAmount Altın kazanıldı! ✨"
+            val msg = if (isPersian) "+${LocaleHelper.formatNumber(rewardAmount, true)} سکه رایگان دریافت شد!" else "+$rewardAmount Altın kazanıldı! ✨"
             showUserMessage(msg, MessageType.SUCCESS)
         }
         logAd("store_coins")
@@ -1074,7 +1074,7 @@ class GameViewModel : ViewModel() {
         addCoins(context, amount)
         val isPersian = LocaleHelper.isPersian(context)
         showUserMessage(
-            if (isPersian) "+${LocaleHelper.formatNumber(amount, true)} سکه هدیه گرفتی! 🎨"
+            if (isPersian) "+${LocaleHelper.formatNumber(amount, true)} سکه هدیه گرفتی!"
             else "+$amount Altın hediye kazandın! 🎨",
             MessageType.SUCCESS
         )
@@ -1113,7 +1113,7 @@ class GameViewModel : ViewModel() {
                 prefs.edit().putBoolean("is_ad_free", true).apply()
                 _uiState.update { it.copy(isAdFree = true) }
                 onShowMessage(
-                    if (isPersian) "تبلیغات با موفقیت حذف شدند! 🎉" else "Reklamlar başarıyla kaldırıldı! 🎉",
+                    if (isPersian) "تبلیغات با موفقیت حذف شدند!" else "Reklamlar başarıyla kaldırıldı! 🎉",
                     MessageType.SUCCESS
                 )
             }
@@ -1181,7 +1181,7 @@ class GameViewModel : ViewModel() {
                     )
                 }
                 onShowMessage(
-                    if (isPersian) "بسته مگا فعال شد! ۴۰۰۰ سکه + ۴ کارت کمکی از هر کدام 🌟" else "Mega paket yüklendi! 🌟",
+                    if (isPersian) "بسته مگا فعال شد! ۴۰۰۰ سکه + ۴ کارت کمکی از هر کدام" else "Mega paket yüklendi! 🌟",
                     MessageType.SUCCESS
                 )
             }
@@ -1213,7 +1213,7 @@ class GameViewModel : ViewModel() {
                     )
                 }
                 onShowMessage(
-                    if (isPersian) "بسته ویژه فعال شد! ۱۰۰۰ سکه + ۲ کارت کمکی از هر کدام ⚡" else "Süper paket yüklendi! ⚡",
+                    if (isPersian) "بسته ویژه فعال شد! ۱۰۰۰ سکه + ۲ کارت کمکی از هر کدام" else "Süper paket yüklendi! ⚡",
                     MessageType.SUCCESS
                 )
             }
@@ -1502,7 +1502,7 @@ class GameViewModel : ViewModel() {
         val toastMsg = if (isFree) {
             if (isPersian) "حرکت با استفاده از هدیه رایگان بازگردانده شد! 🎁\u200F" else "Geri alma ücretsiz kullanıldı! 🎁"
         } else {
-            if (isPersian) "حرکت بازگردانده شد! (-۵۰ 🪙)\u200F" else "Geri alındı! (-50 🪙)"
+            if (isPersian) "حرکت بازگردانده شد!\u200F" else "Geri alındı! (-50 🪙)"
         }
         onShowToast(toastMsg)
     }
@@ -1510,7 +1510,7 @@ class GameViewModel : ViewModel() {
     fun showHint(context: Context, onShowToast: (String) -> Unit) {
         val isPersian = LocaleHelper.isPersian(context)
         if (!_uiState.value.isHintUnlocked) {
-            onShowToast(if (isPersian) "قابلیت راهنما در مرحله ۸ (سخت) باز می‌شود!\u200F" else "İpucu özelliği 8. seviyede açılır!")
+            onShowToast(if (isPersian) "قابلیت راهنما در مرحله ۸ باز می‌شود!\u200F" else "İpucu özelliği 8. seviyede açılır!")
             return
         }
         if (_uiState.value.movesRemaining <= 0 || _uiState.value.showOutofMovesDialog) {
@@ -1557,9 +1557,9 @@ class GameViewModel : ViewModel() {
             if (isFree) {
                 onShowToast(if (isPersian) "راهنمایی رایگان فعال شد! 🎁\u200F" else "Ücretsiz ipucu kullanıldı! 🎁")
             } else if (hint.first == "stock_pile") {
-                onShowToast(if (isPersian) "روی دسته کارت بزنید و کارت بکشید! (-۵۰ 🪙)\u200F" else "Desteden kart çekin! (-50 🪙)")
+                onShowToast(if (isPersian) "روی دسته کارت بزنید و کارت بکشید!\u200F" else "Desteden kart çekin! (-50 🪙)")
             } else {
-                onShowToast(if (isPersian) "کارت و جایگاه مناسب با رنگ طلایی درخشان مشخص شدند! (-۵۰ 🪙)\u200F" else "Kart ve hedef altın çerçeveyle gösterildi! (-50 🪙)")
+                onShowToast(if (isPersian) "کارت و جایگاه مناسب با رنگ طلایی درخشان مشخص شدند!\u200F" else "Kart ve hedef altın çerçeveyle gösterildi! (-50 🪙)")
             }
         } else {
             onShowToast(if (isPersian) "هیچ حرکتی ممکن نیست! می‌توانید از جوکر استفاده کنید.\u200F" else "Hamle kalmadı! Joker kartını deneyin.")
@@ -1569,7 +1569,7 @@ class GameViewModel : ViewModel() {
     fun useJoker(context: Context, onShowToast: (String) -> Unit) {
         val isPersian = LocaleHelper.isPersian(context)
         if (!_uiState.value.isJokerUnlocked) {
-            onShowToast(if (isPersian) "کارت جوکر در مرحله ۱۰ (خیلی سخت) باز می‌شود!\u200F" else "Joker kartı 10. seviyede açılır!")
+            onShowToast(if (isPersian) "کارت جوکر در مرحله ۱۰ باز می‌شود!\u200F" else "Joker kartı 10. seviyede açılır!")
             return
         }
         if (_uiState.value.movesRemaining <= 0 || _uiState.value.showOutofMovesDialog) {
@@ -1620,7 +1620,7 @@ class GameViewModel : ViewModel() {
         val toastMsg = if (isFree) {
             if (isPersian) "کارت جوکر با هدیه رایگان کشیده شد! 🃏🎁\u200F" else "Ücretsiz Joker kartı çekildi! 🃏🎁"
         } else {
-            if (isPersian) "کارت جوکر کشیده شد! (-۲۰۰ 🪙)\u200F" else "Joker kartı çekildi! (-200 🪙)"
+            if (isPersian) "کارت جوکر کشیده شد!\u200F" else "Joker kartı çekildi! (-200 🪙)"
         }
         onShowToast(toastMsg)
     }

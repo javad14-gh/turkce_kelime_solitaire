@@ -155,7 +155,7 @@ fun BoosterUnlockDialog(
 private fun BoosterUnlockDialogPreview() {
     BoosterUnlockDialog(
         onDismiss = {},
-        tutorialType = TutorialType.UNDO_UNLOCK,
+        tutorialType = TutorialType.JOKER_UNLOCK,
         isPersian = true,
         fontFamily = rememberNunitoFont()
     )
