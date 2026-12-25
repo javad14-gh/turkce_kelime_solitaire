@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
+import com.turkce.kelimesolitaire.presentation.util.Market
+
 import android.app.Activity
 import android.util.Log
 import android.widget.FrameLayout
@@ -32,11 +34,11 @@ fun AdBannerPlaceholder(
     adUnitId: String = AdManager.TEST_BANNER_ID
 ) {
     val context = LocalContext.current
-    val isPersian = remember(context) { LocaleHelper.isPersian(context) }
+    val isIran = Market.isIran
     val isTapsellConfigured = remember { AdManager.getInstance().isTapsellConfigured() }
 
     // If ad-free or in Persian build without active Tapsell keys yet, hide gracefully
-    if (isAdFree || (isPersian && !isTapsellConfigured)) return
+    if (isAdFree || (isIran && !isTapsellConfigured)) return
 
     Box(
         modifier = modifier
@@ -44,7 +46,7 @@ fun AdBannerPlaceholder(
             .heightIn(min = 50.dp),
         contentAlignment = Alignment.Center
     ) {
-        if (!isPersian) {
+        if (!isIran) {
             // Google AdMob Banner (Google Play build)
             AndroidView(
                 modifier = Modifier.wrapContentSize(Alignment.Center),

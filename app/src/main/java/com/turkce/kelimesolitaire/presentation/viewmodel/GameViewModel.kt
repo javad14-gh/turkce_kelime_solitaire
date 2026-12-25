@@ -1,5 +1,8 @@
 package com.turkce.kelimesolitaire.presentation.viewmodel
 
+import com.turkce.kelimesolitaire.presentation.util.AppLanguage
+import com.turkce.kelimesolitaire.presentation.util.Lang
+
 import android.app.Activity
 import android.content.Context
 import com.turkce.kelimesolitaire.analytics.Analytics
@@ -270,7 +273,7 @@ class GameViewModel : ViewModel() {
         } else {
             emptySet()
         }
-        val isPersianLang = LocaleHelper.isPersian(context)
+        val isPersianLang = AppLanguage.words(context) == Lang.FA
         val generated = withContext(Dispatchers.Default) {
             levelGenerator.generateLevel(db, levelNum, lastCategoryIds, isPersianLang)
         }

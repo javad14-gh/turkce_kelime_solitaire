@@ -32,16 +32,19 @@ android {
             dimension = "market"
             applicationId = "com.persian.kelimesolitaire"
             versionNameSuffix = "-bazaar"
+            buildConfigField("boolean", "IRAN_MARKET", "true")
         }
         create("myket") {
             dimension = "market"
             applicationId = "com.persian.kelimesolitaire"
             versionNameSuffix = "-myket"
+            buildConfigField("boolean", "IRAN_MARKET", "true")
         }
         create("googlePlay") {
             dimension = "market"
             applicationId = "com.turkce.kelimesolitaire"
             versionNameSuffix = "-tr"
+            buildConfigField("boolean", "IRAN_MARKET", "false")
         }
     }
 

@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
+import com.turkce.kelimesolitaire.presentation.util.rememberWordFont
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
@@ -95,6 +97,7 @@ fun WordCard(
     val context = LocalContext.current
     val isPersian = remember(context) { LocaleHelper.isPersian(context) }
     val nunitoFont = rememberNunitoFont()
+    val wordFont = rememberWordFont()
     val fs = rememberFs()
     
     // Wrap callbacks and value arguments in rememberUpdatedState to prevent capturing stale values
@@ -381,7 +384,7 @@ fun WordCard(
                                 maxFont = fs(17f),
                                 minFont = fs(8f),
                                 maxLines = maxLinesCount,
-                                fontFamily = nunitoFont
+                                fontFamily = wordFont
                             )
                         }
                     }
@@ -414,7 +417,7 @@ fun WordCard(
                                 maxFont = fs(17f),
                                 minFont = fs(8f),
                                 maxLines = maxLinesCount,
-                                fontFamily = nunitoFont
+                                fontFamily = wordFont
                             )
                         }
                     }

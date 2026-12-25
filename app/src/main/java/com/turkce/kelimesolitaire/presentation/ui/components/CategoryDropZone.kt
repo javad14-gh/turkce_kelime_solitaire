@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
+import com.turkce.kelimesolitaire.presentation.util.rememberWordFont
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -76,6 +78,7 @@ fun CategoryDropZone(
     val context = LocalContext.current
     val isPersian = remember(context) { LocaleHelper.isPersian(context) }
     val nunitoFont = rememberNunitoFont()
+    val wordFont = rememberWordFont()
     val activeCategory = slot.activeCategory
     val matchedWords = slot.matchedWords
     val isCompleted = matchedWords.size == totalWords && totalWords > 0
@@ -279,7 +282,7 @@ fun CategoryDropZone(
                             maxFont = fs(9f),
                             minFont = fs(6f),
                             maxLines = 2,
-                            fontFamily = nunitoFont,
+                            fontFamily = wordFont,
                         )
                     }
 
@@ -323,7 +326,7 @@ fun CategoryDropZone(
                                     maxFont = fs(12f),
                                     minFont = fs(7f),
                                     maxLines = 1,
-                                    fontFamily = nunitoFont
+                                    fontFamily = wordFont
                                 )
                             } else {
                                 Image(

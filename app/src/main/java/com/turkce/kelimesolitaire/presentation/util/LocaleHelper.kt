@@ -11,17 +11,7 @@ import com.turkce.kelimesolitaire.presentation.viewmodel.GameViewModel
 
 object LocaleHelper {
 
-    fun isPersian(context: Context): Boolean {
-        return context.packageName.contains("persian", ignoreCase = true) ||
-                (try {
-                    val buildConfigClass = Class.forName("com.turkce.kelimesolitaire.BuildConfig")
-                    val flavorField = buildConfigClass.getField("FLAVOR")
-                    val flavor = flavorField.get(null) as? String
-                    flavor == "bazaar" || flavor == "myket"
-                } catch (e: Exception) {
-                    false
-                })
-    }
+    fun isPersian(context: Context): Boolean = AppLanguage.ui(context) == Lang.FA
 
     fun toPersianDigits(text: String): String =
         text.map { char ->

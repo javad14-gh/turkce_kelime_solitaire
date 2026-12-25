@@ -31,9 +31,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.unit.min
 import com.turkce.kelimesolitaire.presentation.ui.screens.outer
 import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
-import com.turkce.kelimesolitaire.presentation.ui.theme.MenuBtnTop
-import com.turkce.kelimesolitaire.presentation.ui.theme.MenuBtnMid
-import com.turkce.kelimesolitaire.presentation.ui.theme.MenuBtnBottom
 import com.turkce.kelimesolitaire.presentation.ui.theme.MenuBtnOutline
 import io.appmetrica.analytics.impl.lo
 

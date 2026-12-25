@@ -1,5 +1,8 @@
 package com.turkce.kelimesolitaire.data.repository
 
+import com.turkce.kelimesolitaire.presentation.util.AppLanguage
+import com.turkce.kelimesolitaire.presentation.util.Lang
+
 import android.content.Context
 import com.turkce.kelimesolitaire.data.model.WordDatabase
 import kotlinx.serialization.json.Json
@@ -13,14 +16,7 @@ class WordRepository {
     }
 
     fun loadDatabase(context: Context): WordDatabase? {
-        val isPersianFlavor = context.packageName.contains("persian", ignoreCase = true) ||
-                (try {
-                    val buildConfigClass = Class.forName("com.turkce.kelimesolitaire.BuildConfig")
-                    val flavorField = buildConfigClass.getField("FLAVOR")
-                    flavorField.get(null) == "bazaar"
-                } catch (e: Exception) {
-                    false
-                })
+        val isPersianFlavor = AppLanguage.words(context) == Lang.FA
 
         val targetFileName = if (isPersianFlavor) "word_database_fa.json" else "word_database.json"
         val fallbackFileName = if (isPersianFlavor) "word_database.json" else "word_database_fa.json"

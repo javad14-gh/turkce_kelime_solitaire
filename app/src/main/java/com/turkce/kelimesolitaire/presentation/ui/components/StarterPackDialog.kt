@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
+import com.turkce.kelimesolitaire.presentation.util.marketPrice
+
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -75,12 +77,9 @@ fun StarterPackDialog(
             .first { it.sku == MyketBillingConfig.SKU_STARTER_PACK }.priceTomans
     }
 
-    fun toman(v: Int) =
-        LocaleHelper.formatNumber(String.format(Locale.US, "%,d", v), true) + " تومان"
-
-    val priceText = if (isPersian) toman(priceTomans) else STARTER_TRY_PRICE
+    val priceText = marketPrice(priceTomans, STARTER_TRY_PRICE, isPersian)
     val oldPriceText =
-        if (isPersian) toman(STARTER_FAKE_OLD_PRICE_TOMANS) else STARTER_TRY_OLD_PRICE
+        marketPrice(STARTER_FAKE_OLD_PRICE_TOMANS, STARTER_TRY_OLD_PRICE, isPersian)
 
     val pulse = rememberInfiniteTransition(label = "starterPulse")
     val fs = rememberFs()

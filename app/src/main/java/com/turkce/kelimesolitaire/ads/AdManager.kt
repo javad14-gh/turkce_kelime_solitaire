@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.ads
 
+import com.turkce.kelimesolitaire.presentation.util.Market
+
 import android.app.Activity
 import android.content.Context
 import android.util.Log
@@ -75,7 +77,7 @@ class AdManager private constructor() {
     }
 
     fun initialize(context: Context, onComplete: () -> Unit = {}) {
-        val isPersian = LocaleHelper.isPersian(context)
+        val isPersian = Market.isIran
         Log.d(TAG, "Initializing AdManager. isPersian=$isPersian")
 
         if (isPersian) {
@@ -120,7 +122,7 @@ class AdManager private constructor() {
     // --- INTERSTITIAL ADS ---
 
     fun loadInterstitial(context: Context, adUnitId: String = TEST_INTERSTITIAL_ID) {
-        if (LocaleHelper.isPersian(context)) {
+        if (Market.isIran) {
             if (isTapsellConfigured()) {
                 try {
                     val activity =
@@ -174,7 +176,7 @@ class AdManager private constructor() {
     }
 
     fun showInterstitial(activity: Activity, onDismissed: () -> Unit) {
-        if (LocaleHelper.isPersian(activity)) {
+        if (Market.isIran) {
             val respId = tapsellInterstitialResponseId
             if (isTapsellConfigured() && isTapsellInitialized && !respId.isNullOrEmpty()) {
                 try {
@@ -243,7 +245,7 @@ class AdManager private constructor() {
     // --- REWARDED ADS ---
 
     fun loadRewarded(context: Context, adUnitId: String = TEST_REWARDED_ID) {
-        if (LocaleHelper.isPersian(context)) {
+        if (Market.isIran) {
             if (isTapsellConfigured()) {
                 try {
                     val activity =
@@ -293,7 +295,7 @@ class AdManager private constructor() {
     }
 
     fun showRewarded(activity: Activity, onRewardEarned: (amount: Int) -> Unit) {
-        if (LocaleHelper.isPersian(activity)) {
+        if (Market.isIran) {
             val respId = tapsellRewardedResponseId
             if (isTapsellConfigured() && !respId.isNullOrEmpty()) {
                 showTapsellRewardedAdInternal(respId, activity, onRewardEarned)
