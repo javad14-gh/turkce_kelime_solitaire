@@ -42,7 +42,7 @@ android {
         }
         create("googlePlay") {
             dimension = "market"
-            applicationId = "com.turkce.kelimesolitaire"
+            applicationId = "com.npstudio.wordsolitaire"
             versionNameSuffix = "-tr"
             buildConfigField("boolean", "IRAN_MARKET", "false")
         }

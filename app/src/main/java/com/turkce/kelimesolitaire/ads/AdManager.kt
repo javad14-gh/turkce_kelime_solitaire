@@ -1,5 +1,8 @@
 package com.turkce.kelimesolitaire.ads
 
+import com.turkce.kelimesolitaire.presentation.util.AppLanguage
+import com.turkce.kelimesolitaire.presentation.util.Lang
+
 import com.turkce.kelimesolitaire.presentation.util.Market
 
 import android.app.Activity
@@ -71,6 +74,9 @@ class AdManager private constructor() {
             ).show()
         }
     }
+
+    private fun msg(activity: Activity, fa: String, tr: String): String =
+        if (AppLanguage.ui(activity) == Lang.TR) tr else fa
 
     fun isTapsellConfigured(): Boolean {
         return TAPSELL_APP_KEY.isNotBlank() && TAPSELL_APP_KEY != "YOUR_TAPSELL_APP_KEY"
@@ -300,7 +306,7 @@ class AdManager private constructor() {
             if (isTapsellConfigured() && !respId.isNullOrEmpty()) {
                 showTapsellRewardedAdInternal(respId, activity, onRewardEarned)
             } else if (isTapsellConfigured()) {
-                showMessage(activity, "در حال دریافت ویدیو تبلیغاتی...", false)
+                showMessage(activity, msg(activity, "در حال دریافت ویدیو تبلیغاتی...", "Reklam videosu yükleniyor..."), false)
                 try {
                     Tapsell.requestRewardedAd(
                         TAPSELL_REWARDED_ZONE_ID,
@@ -316,7 +322,7 @@ class AdManager private constructor() {
                                 Log.e(TAG, "Tapsell Rewarded ad load on demand error: $message")
                                 showMessage(
                                     activity,
-                                    "ویدیویی برای نمایش موجود نیست. لطفاً مجدداً امتحان کنید.",
+                                    msg(activity, "ویدیویی برای نمایش موجود نیست. لطفاً مجدداً امتحان کنید.", "Gösterilecek video yok. Lütfen tekrar deneyin."),
                                     true
                                 )
                             }
@@ -324,10 +330,10 @@ class AdManager private constructor() {
                     )
                 } catch (e: Throwable) {
                     Log.e(TAG, "Tapsell requestRewardedAd exception: ${e.message}")
-                    showMessage(activity, "خطا در اتصال به سرویس تبلیغات", true)
+                    showMessage(activity, msg(activity, "خطا در اتصال به سرویس تبلیغات", "Reklam servisine bağlanılamadı."), true)
                 }
             } else {
-                showMessage(activity, "سرویس تبلیغات پیکربندی نشده است.", true)
+                showMessage(activity, msg(activity, "سرویس تبلیغات پیکربندی نشده است.", "Reklam servisi yapılandırılmamış."), true)
             }
             return
         }
@@ -396,7 +402,7 @@ class AdManager private constructor() {
                         Log.e(TAG, "Tapsell rewarded show error: $message")
                         tapsellRewardedResponseId = null
                         loadRewarded(activity)
-                        showMessage(activity, "خطا در پخش ویدیو: $message", true)
+                        showMessage(activity, msg(activity, "خطا در پخش ویدیو: $message", "Video oynatılamadı: $message"), true)
                     }
                 }
             )

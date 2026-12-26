@@ -1,5 +1,8 @@
 package com.turkce.kelimesolitaire.data.billing
 
+import com.turkce.kelimesolitaire.presentation.util.AppLanguage
+import com.turkce.kelimesolitaire.presentation.util.Lang
+
 import android.app.Activity
 import android.app.PendingIntent
 import android.content.ComponentName
@@ -120,6 +123,9 @@ class InAppBillingManager private constructor() {
         activeDescriptor = "com.android.vending.billing.IInAppBillingService"
     }
 
+    private fun msg(fa: String, tr: String): String =
+        if (appContext?.let { AppLanguage.ui(it) } == Lang.TR) tr else fa
+
     fun isMarketInstalled(context: Context): Boolean {
         return isPackageInstalled(context, activeMarketPackage)
     }
@@ -144,20 +150,20 @@ class InAppBillingManager private constructor() {
         onError: (String) -> Unit
     ) {
         if (!isKnownSku(sku)) {
-            onError("محصول نامعتبر است.")
+            onError(msg("محصول نامعتبر است.", "Geçersiz ürün."))
             return
         }
 
         if (!isMarketInstalled(activity)) {
-            val marketName = if (activeMarketPackage.contains("bazaar")) "کافه بازار" else "مایکت"
-            onError("برنامه $marketName روی گوشی شما نصب نیست. لطفاً ابتدا آن را نصب کنید.")
+            val marketName = if (activeMarketPackage.contains("bazaar")) msg("کافه بازار", "Cafe Bazaar") else msg("مایکت", "Myket")
+            onError(msg("برنامه $marketName روی گوشی شما نصب نیست. لطفاً ابتدا آن را نصب کنید.", "$marketName telefonunuzda yüklü değil. Lütfen önce yükleyin."))
             return
         }
 
         val service = billingService
         if (service == null) {
             initialize(activity)
-            onError("در حال اتصال به مارکت... لطفاً چند ثانیه دیگر دوباره امتحان کنید.")
+            onError(msg("در حال اتصال به مارکت... لطفاً چند ثانیه دیگر دوباره امتحان کنید.", "Mağazaya bağlanılıyor... Lütfen birkaç saniye sonra tekrar deneyin."))
             return
         }
 
@@ -192,13 +198,13 @@ class InAppBillingManager private constructor() {
                                 } catch (e: Exception) {
                                     Log.e(TAG, "Error starting intent sender")
                                     pendingSku = null
-                                    onError("خطا در باز کردن درگاه پرداخت.")
+                                    onError(msg("خطا در باز کردن درگاه پرداخت.", "Ödeme ekranı açılamadı."))
                                 }
                             }
                         } else {
                             pendingSku = null
                             withContext(Dispatchers.Main) {
-                                onError("خطا در دریافت درگاه پرداخت مارکت.")
+                                onError(msg("خطا در دریافت درگاه پرداخت مارکت.", "Mağazadan ödeme ekranı alınamadı."))
                             }
                         }
                     }
@@ -210,13 +216,13 @@ class InAppBillingManager private constructor() {
                             // Stale unconsumed purchase: clear it and ask the user to buy again
                             consumeOwnedSku(service, activity, sku)
                             withContext(Dispatchers.Main) {
-                                onError("خرید قبلی پاک شد. لطفاً دوباره تلاش کنید.")
+                                onError(msg("خرید قبلی پاک شد. لطفاً دوباره تلاش کنید.", "Önceki satın alma temizlendi. Lütfen tekrar deneyin."))
                             }
                         } else {
                             // Non-consumable already owned: RESTORE ONLY. Never grant coins/items again.
                             queryAndRestorePurchases()
                             withContext(Dispatchers.Main) {
-                                onError("این محصول را قبلاً خریده‌اید و بازیابی شد.")
+                                onError(msg("این محصول را قبلاً خریده‌اید و بازیابی شد.", "Bu ürünü daha önce aldınız, geri yüklendi."))
                             }
                         }
                     }
@@ -224,7 +230,7 @@ class InAppBillingManager private constructor() {
                     else -> {
                         pendingSku = null
                         withContext(Dispatchers.Main) {
-                            onError("خطای پرداخت مارکت (کد: $responseCode)")
+                            onError(msg("خطای پرداخت مارکت (کد: $responseCode)", "Mağaza ödeme hatası (kod: $responseCode)"))
                         }
                     }
                 }
@@ -232,7 +238,7 @@ class InAppBillingManager private constructor() {
                 Log.e(TAG, "Error starting purchase")
                 pendingSku = null
                 withContext(Dispatchers.Main) {
-                    onError("خطا در برقراری ارتباط با مارکت.")
+                    onError(msg("خطا در برقراری ارتباط با مارکت.", "Mağazayla bağlantı kurulamadı."))
                 }
             }
         }
@@ -255,13 +261,13 @@ class InAppBillingManager private constructor() {
         pendingSku = null
 
         if (resultCode != Activity.RESULT_OK || data == null) {
-            onError("پرداخت لغو شد.")
+            onError(msg("پرداخت لغو شد.", "Ödeme iptal edildi."))
             return true
         }
 
         val responseCode = data.getIntExtra("RESPONSE_CODE", 0)
         if (responseCode != 0) {
-            onError("خطای پرداخت مارکت (کد: $responseCode)")
+            onError(msg("خطای پرداخت مارکت (کد: $responseCode)", "Mağaza ödeme hatası (kod: $responseCode)"))
             return true
         }
 
@@ -269,13 +275,13 @@ class InAppBillingManager private constructor() {
         val dataSignature = data.getStringExtra("INAPP_DATA_SIGNATURE")
 
         if (purchaseData.isNullOrEmpty()) {
-            onError("اطلاعات خرید دریافت نشد.")
+            onError(msg("اطلاعات خرید دریافت نشد.", "Satın alma bilgisi alınamadı."))
             return true
         }
 
         val purchase = verifyPurchase(purchaseData, dataSignature)
         if (purchase == null) {
-            onError("خرید نامعتبر است.")
+            onError(msg("خرید نامعتبر است.", "Geçersiz satın alma."))
             return true
         }
 
@@ -283,7 +289,7 @@ class InAppBillingManager private constructor() {
         // (expectedSku can be null only if the process was killed while the payment screen was open.)
         if (expectedSku != null && purchase.sku != expectedSku) {
             Log.e(TAG, "SKU mismatch between request and result")
-            onError("خرید نامعتبر است.")
+            onError(msg("خرید نامعتبر است.", "Geçersiz satın alma."))
             return true
         }
 
