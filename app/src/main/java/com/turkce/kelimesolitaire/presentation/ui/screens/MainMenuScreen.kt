@@ -1,5 +1,7 @@
 package com.turkce.kelimesolitaire.presentation.ui.screens
 
+import com.turkce.kelimesolitaire.presentation.ui.components.LanguageDialog
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -145,6 +147,7 @@ fun MainMenuScreen(
 
     var showSettingsMenu by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     var isSoundEnabled by remember {
         mutableStateOf(
             GameSettingsManager.isSoundEnabled(
@@ -409,6 +412,10 @@ fun MainMenuScreen(
                         isHapticEnabled = it
                         GameSettingsManager.setHapticEnabled(context, it)
                     },
+                    onLanguage = {
+                        showSettingsMenu = false
+                        showLanguageDialog = true
+                    },
                     onDismiss = { showSettingsMenu = false },
                     onOpenTheme = { showThemeDialog = true },
                     onOpenStore = {
@@ -436,6 +443,10 @@ fun MainMenuScreen(
                         showSettingsMenu = false
                     }
                 )
+            }
+
+            if (showLanguageDialog) {
+                LanguageDialog(isPersian = isPersian, onDismiss = { showLanguageDialog = false })
             }
 
             // STARTER PACK SPECIAL OFFER MODAL DIALOG

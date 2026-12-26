@@ -36,7 +36,8 @@ fun SettingsDialog(
     onOpenStore: () -> Unit,
     onRestart: (() -> Unit)? = null,
     onMainMenu: (() -> Unit)? = null,
-    onPrivacy: (() -> Unit)? = null
+    onPrivacy: (() -> Unit)? = null,
+    onLanguage: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val greyscale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
@@ -113,6 +114,15 @@ fun SettingsDialog(
                     isPersian = isPersian,
                     onClick = onRestart,
                     icon = { MenuIcon(R.drawable.restart, "Restart") }
+                )
+            }
+
+            if (onLanguage != null) {
+                MenuWideButton(
+                    text = if (isPersian) "زبان" else "Dil",
+                    isPersian = isPersian,
+                    onClick = onLanguage,
+                    icon = { MenuIcon(R.drawable.setting, "Language") }
                 )
             }
 

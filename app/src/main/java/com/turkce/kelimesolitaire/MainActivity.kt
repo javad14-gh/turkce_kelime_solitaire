@@ -1,5 +1,8 @@
 package com.turkce.kelimesolitaire
 
+import com.turkce.kelimesolitaire.presentation.util.AppLanguage
+import com.turkce.kelimesolitaire.presentation.ui.components.LanguageSelectScreen
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -430,6 +433,12 @@ class MainActivity : ComponentActivity() {
                                         },
                                         onDismiss = { viewModel.dismissCoinShortage() }
                                     )
+                                }
+
+                                if (state.screenState !is ScreenState.Splash &&
+                                    AppLanguage.needsChoice(this@MainActivity)
+                                ) {
+                                    LanguageSelectScreen()
                                 }
 
                                 // Global in-game toast banner with unified fonts & smooth animations

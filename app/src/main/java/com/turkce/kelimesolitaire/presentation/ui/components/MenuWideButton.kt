@@ -77,7 +77,7 @@ fun MenuWideButton(
     outline: Color = MenuBtnOutline,
     fontSize: TextUnit = 22.sp,
     icon: @Composable () -> Unit,
-    contentAlignment: Alignment = Alignment.CenterEnd
+    contentAlignment: Alignment = if (isPersian) Alignment.CenterEnd else Alignment.CenterStart
 ) {
     val dims = LocalGameDims.current
 

@@ -1,14 +1,8 @@
 package com.turkce.kelimesolitaire.presentation.ui.components
 
-import android.hardware.camera2.params.Face
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -27,12 +21,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.unit.min
-import com.turkce.kelimesolitaire.presentation.ui.screens.outer
 import com.turkce.kelimesolitaire.presentation.ui.theme.DarkMain
 import com.turkce.kelimesolitaire.presentation.ui.theme.MenuBtnOutline
-import io.appmetrica.analytics.impl.lo
 
 fun Color.darker(f: Float = 0.55f): Color = lerp(this, Color.Black, f)
 

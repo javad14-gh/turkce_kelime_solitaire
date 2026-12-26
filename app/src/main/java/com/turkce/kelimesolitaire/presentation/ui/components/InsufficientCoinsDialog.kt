@@ -59,7 +59,7 @@ fun InsufficientCoinsDialog(
         )
         Spacer(modifier = Modifier.height(12.dp))
         MenuWideButton(
-            text = if (isPersian) "خرید سکه" else "",
+            text = if (isPersian) "خرید سکه" else "Mağazaya Git",
             isPersian = isPersian,
             onClick = {
                 GameSettingsManager.playButtonClickSound(context)

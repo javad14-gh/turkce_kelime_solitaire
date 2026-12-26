@@ -164,6 +164,7 @@ class GameViewModel : ViewModel() {
     private val wordRepository = WordRepository()
     private val levelGenerator = LevelGenerator()
     private var wordDatabase: WordDatabase? = null
+    private var loadedWordLang: Lang? = null
     private val adManager = AdManager.getInstance()
 
     fun showUserMessage(message: String, type: MessageType = MessageType.INFO) {
@@ -197,9 +198,13 @@ class GameViewModel : ViewModel() {
 
     fun initDatabase(context: Context) {
         viewModelScope.launch {
-            if (wordDatabase == null) {
-                val db = wordRepository.loadDatabase(context)
-                wordDatabase = db
+            val lang = AppLanguage.words(context)
+            val firstLoad = wordDatabase == null
+            if (firstLoad || lang != loadedWordLang) {
+                wordDatabase = wordRepository.loadDatabase(context)
+                loadedWordLang = lang
+            }
+            if (firstLoad) {
                 adManager.initialize(context) {
                     adManager.loadInterstitial(context)
                     adManager.loadRewarded(context)
