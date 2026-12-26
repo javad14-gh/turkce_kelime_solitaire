@@ -17,7 +17,6 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
-import com.turkce.kelimesolitaire.presentation.util.LocaleHelper
 import ir.tapsell.mediation.Tapsell
 import ir.tapsell.mediation.ad.AdStateListener
 import ir.tapsell.mediation.ad.request.RequestResultListener
@@ -79,7 +78,7 @@ class AdManager private constructor() {
         if (AppLanguage.ui(activity) == Lang.TR) tr else fa
 
     fun isTapsellConfigured(): Boolean {
-        return TAPSELL_APP_KEY.isNotBlank() && TAPSELL_APP_KEY != "YOUR_TAPSELL_APP_KEY"
+        return TAPSELL_APP_KEY.isNotBlank()
     }
 
     fun initialize(context: Context, onComplete: () -> Unit = {}) {

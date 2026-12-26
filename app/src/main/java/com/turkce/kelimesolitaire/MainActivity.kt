@@ -54,7 +54,6 @@ import com.turkce.kelimesolitaire.presentation.viewmodel.CoinPurpose
 import android.Manifest
 import android.os.Build
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import com.turkce.kelimesolitaire.notifications.ReminderScheduler
 
